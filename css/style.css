@@ -1219,7 +1219,8 @@ a.chapter-card:hover {
 
 .character-gallery {
   width: min(980px, calc(100% - 24px));
-  max-height: calc(100dvh - 24px);
+  height: min(900px, calc(100dvh - 24px));
+  max-height: none;
   margin: auto;
   padding: 0;
   overflow: hidden;
@@ -1231,8 +1232,8 @@ a.chapter-card:hover {
 }
 
 .character-gallery[open] {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
 }
 
 .character-gallery::backdrop {
@@ -1241,8 +1242,7 @@ a.chapter-card:hover {
 }
 
 .character-gallery-header {
-  position: sticky;
-  top: 0;
+  position: relative;
   z-index: 2;
   min-height: 64px;
   padding: 0.85rem 0.9rem 0.85rem 1.1rem;
@@ -1278,20 +1278,21 @@ a.chapter-card:hover {
 }
 
 .character-gallery-grid {
-  flex: 1;
   min-height: 0;
-  max-height: none;
+  width: 100%;
   padding: 1rem;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: max-content;
+  align-content: start;
   gap: 0.9rem;
+  overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
 }
 
 .character-gallery-grid .character-card {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 430px;
+  min-width: 0;
 }
 
 @media (min-width: 861px) {
@@ -1309,7 +1310,7 @@ a.chapter-card:hover {
 @media (max-width: 560px) {
   .character-gallery {
     width: min(420px, calc(100% - 16px));
-    max-height: calc(100dvh - 16px);
+    height: calc(100dvh - 16px);
   }
 
   .character-gallery-header {
