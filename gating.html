@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>(function(){var t,l;try{t=localStorage.getItem('ace-lc-theme')}catch(e){}if(!t){try{t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'}catch(e){t='light'}}document.documentElement.setAttribute('data-theme',t);try{l=localStorage.getItem('ace-lc-lang')}catch(e){}if(!l)l='en';document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; script-src 'self' 'sha256-k0ZV62wF+JSZREr890Ib63/PFbegl7l9/uZWp34oCj8='; base-uri 'none'; form-action 'none'; frame-ancestors 'none';">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Gating — The Lorebook Compendium</title>
+<meta name="description" content="Keeping secrets delayed and explicit content behind a two-layer gate.">
+<meta property="og:title" content="Gating — The Lorebook Compendium">
+<meta property="og:description" content="Keeping secrets delayed and explicit content behind a two-layer gate.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/chapters.css">
+</head>
+<body>
+
+<a href="#main" class="sr-only"><span class="i18n"><span class="lang-en">Skip to content</span><span class="lang-ru">Перейти к содержанию</span></span></a>
+
+<nav class="nav" aria-label="Primary" data-label-ru="Основная навигация">
+  <a href="index.html" class="nav-logo">
+    <svg class="nav-logo-icon" viewBox="0 0 200 240" fill="currentColor" aria-hidden="true"><g transform="rotate(0 100 100)"><path d="M100 100C100 72 80 40 68 40C52 40 50 60 58 76C64 88 84 98 100 100Z"/><path d="M100 100C100 72 120 40 132 40C148 40 150 60 142 76C136 88 116 98 100 100Z"/></g><g transform="rotate(90 100 100)"><path d="M100 100C100 72 80 40 68 40C52 40 50 60 58 76C64 88 84 98 100 100Z"/><path d="M100 100C100 72 120 40 132 40C148 40 150 60 142 76C136 88 116 98 100 100Z"/></g><g transform="rotate(180 100 100)"><path d="M100 100C100 72 80 40 68 40C52 40 50 60 58 76C64 88 84 98 100 100Z"/><path d="M100 100C100 72 120 40 132 40C148 40 150 60 142 76C136 88 116 98 100 100Z"/></g><g transform="rotate(270 100 100)"><path d="M100 100C100 72 80 40 68 40C52 40 50 60 58 76C64 88 84 98 100 100Z"/><path d="M100 100C100 72 120 40 132 40C148 40 150 60 142 76C136 88 116 98 100 100Z"/></g><path d="M97 108Q92 148 90 190Q89 200 100 200Q111 200 110 190Q108 148 103 108Z" opacity="0.5"/></svg>
+    <span class="nav-logo-text">Lorebook Compendium</span>
+  </a>
+  <div class="nav-center">
+        <a href="index.html" class="nav-link"><span class="i18n"><span class="lang-en">Home</span><span class="lang-ru">Главная</span></span></a>
+    <a href="foundations.html" class="nav-link"><span class="i18n"><span class="lang-en">Foundations</span><span class="lang-ru">Основы</span></span></a>
+    <a href="architecture.html" class="nav-link"><span class="i18n"><span class="lang-en">Architecture</span><span class="lang-ru">Структура</span></span></a>
+    <a href="writing.html" class="nav-link"><span class="i18n"><span class="lang-en">Writing</span><span class="lang-ru">Текст</span></span></a>
+    <a href="mechanics.html" class="nav-link"><span class="i18n"><span class="lang-en">Mechanics</span><span class="lang-ru">Механика</span></span></a>
+    <a href="keywords.html" class="nav-link"><span class="i18n"><span class="lang-en">Keywords</span><span class="lang-ru">Ключи</span></span></a>
+    <a href="regex.html" class="nav-link"><span class="i18n"><span class="lang-en">Regex</span><span class="lang-ru">Регексы</span></span></a>
+    <a href="gating.html" class="nav-link active" aria-current="page"><span class="i18n"><span class="lang-en">Gating</span><span class="lang-ru">Гейтинг</span></span></a>
+    <a href="reference.html" class="nav-link"><span class="i18n"><span class="lang-en">Reference</span><span class="lang-ru">Справочник</span></span></a>
+  </div>
+  <div class="nav-right">
+    <a href="https://janitorai.com/profiles/895c6c07-6a53-4420-bff5-b874db870b32_profile-of-aceenvw" class="nav-author" target="_blank" rel="noopener noreferrer external">aceenvw</a>
+    <button class="icon-btn lang-toggle" id="langToggle" type="button" aria-label="Switch language">
+      <span class="i18n"><span class="lang-en">RU</span><span class="lang-ru">EN</span></span>
+    </button>
+    <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Toggle colour theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+    <button class="nav-burger" id="navBurger" type="button" aria-label="Menu" data-label-ru="Меню" aria-expanded="false" aria-controls="navMobile">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<nav class="nav-mobile" id="navMobile" aria-label="Mobile primary" data-label-ru="Основная мобильная навигация">
+    <a href="index.html"><span class="i18n"><span class="lang-en">Home</span><span class="lang-ru">Главная</span></span></a>
+  <a href="foundations.html"><span class="i18n"><span class="lang-en">Foundations</span><span class="lang-ru">Основы</span></span></a>
+  <a href="architecture.html"><span class="i18n"><span class="lang-en">Architecture</span><span class="lang-ru">Структура</span></span></a>
+  <a href="writing.html"><span class="i18n"><span class="lang-en">Writing</span><span class="lang-ru">Текст</span></span></a>
+  <a href="mechanics.html"><span class="i18n"><span class="lang-en">Mechanics</span><span class="lang-ru">Механика</span></span></a>
+  <a href="keywords.html"><span class="i18n"><span class="lang-en">Keywords</span><span class="lang-ru">Ключи</span></span></a>
+  <a href="regex.html"><span class="i18n"><span class="lang-en">Regex</span><span class="lang-ru">Регексы</span></span></a>
+  <a href="gating.html" class="active" aria-current="page"><span class="i18n"><span class="lang-en">Gating</span><span class="lang-ru">Гейтинг</span></span></a>
+  <a href="reference.html"><span class="i18n"><span class="lang-en">Reference</span><span class="lang-ru">Справочник</span></span></a>
+</nav>
+
+
+<dialog class="character-gallery" id="characterGallery" aria-labelledby="characterGalleryTitle">
+  <div class="character-gallery-header">
+    <h2 id="characterGalleryTitle"><span class="i18n"><span class="lang-en">Meet the main characters from the examples</span><span class="lang-ru">Главные персонажи из примеров</span></span></h2>
+    <form method="dialog">
+      <button class="character-gallery-close" type="submit" aria-label="Close character gallery" data-label-ru="Закрыть галерею персонажей">×</button>
+    </form>
+  </div>
+  <div class="character-gallery-grid">
+      <figure class="character-card"><img data-src="assets/nic-01.webp" alt="" width="640" height="1147" loading="lazy" decoding="async"><figcaption class="character-card-caption"><span class="i18n i18n--block"><span class="lang-en"><strong>Nic Ferreira</strong><small>bot character · <code>{{char}}</code></small></span><span class="lang-ru"><strong>Ник Феррейра</strong><small>персонаж бота · <code>{{char}}</code></small></span></span></figcaption></figure>
+      <figure class="character-card"><img data-src="assets/nic-02.webp" alt="" width="640" height="1147" loading="lazy" decoding="async"><figcaption class="character-card-caption"><span class="i18n i18n--block"><span class="lang-en"><strong>Nic Ferreira</strong><small>bot character · <code>{{char}}</code></small></span><span class="lang-ru"><strong>Ник Феррейра</strong><small>персонаж бота · <code>{{char}}</code></small></span></span></figcaption></figure>
+      <figure class="character-card"><img data-src="assets/nic-03.webp" alt="" width="640" height="1147" loading="lazy" decoding="async"><figcaption class="character-card-caption"><span class="i18n i18n--block"><span class="lang-en"><strong>Nic Ferreira</strong><small>bot character · <code>{{char}}</code></small></span><span class="lang-ru"><strong>Ник Феррейра</strong><small>персонаж бота · <code>{{char}}</code></small></span></span></figcaption></figure>
+      <figure class="character-card"><img data-src="assets/nic-04.webp" alt="" width="640" height="1147" loading="lazy" decoding="async"><figcaption class="character-card-caption"><span class="i18n i18n--block"><span class="lang-en"><strong>Nic Ferreira</strong><small>bot character · <code>{{char}}</code></small></span><span class="lang-ru"><strong>Ник Феррейра</strong><small>персонаж бота · <code>{{char}}</code></small></span></span></figcaption></figure>
+      <figure class="character-card"><img data-src="assets/nic-05.webp" alt="" width="640" height="1147" loading="lazy" decoding="async"><figcaption class="character-card-caption"><span class="i18n i18n--block"><span class="lang-en"><strong>Nic Ferreira</strong><small>bot character · <code>{{char}}</code></small></span><span class="lang-ru"><strong>Ник Феррейра</strong><small>персонаж бота · <code>{{char}}</code></small></span></span></figcaption></figure>
+      <figure class="character-card"><img data-src="assets/teddy-01.webp" alt="" width="640" height="1147" loading="lazy" decoding="async"><figcaption class="character-card-caption"><span class="i18n i18n--block"><span class="lang-en"><strong>Teddy Rusk</strong><small>user persona · <code>{{user}}</code></small></span><span class="lang-ru"><strong>Тедди Раск</strong><small>персона юзера · <code>{{user}}</code></small></span></span></figcaption></figure>
+      <figure class="character-card"><img data-src="assets/teddy-02.webp" alt="" width="640" height="1147" loading="lazy" decoding="async"><figcaption class="character-card-caption"><span class="i18n i18n--block"><span class="lang-en"><strong>Teddy Rusk</strong><small>user persona · <code>{{user}}</code></small></span><span class="lang-ru"><strong>Тедди Раск</strong><small>персона юзера · <code>{{user}}</code></small></span></span></figcaption></figure>
+      <figure class="character-card"><img data-src="assets/teddy-03.webp" alt="" width="640" height="1147" loading="lazy" decoding="async"><figcaption class="character-card-caption"><span class="i18n i18n--block"><span class="lang-en"><strong>Teddy Rusk</strong><small>user persona · <code>{{user}}</code></small></span><span class="lang-ru"><strong>Тедди Раск</strong><small>персона юзера · <code>{{user}}</code></small></span></span></figcaption></figure>
+      <figure class="character-card"><img data-src="assets/teddy-04.webp" alt="" width="640" height="1147" loading="lazy" decoding="async"><figcaption class="character-card-caption"><span class="i18n i18n--block"><span class="lang-en"><strong>Teddy Rusk</strong><small>user persona · <code>{{user}}</code></small></span><span class="lang-ru"><strong>Тедди Раск</strong><small>персона юзера · <code>{{user}}</code></small></span></span></figcaption></figure>
+      <figure class="character-card"><img data-src="assets/teddy-05.webp" alt="" width="640" height="1147" loading="lazy" decoding="async"><figcaption class="character-card-caption"><span class="i18n i18n--block"><span class="lang-en"><strong>Teddy Rusk</strong><small>user persona · <code>{{user}}</code></small></span><span class="lang-ru"><strong>Тедди Раск</strong><small>персона юзера · <code>{{user}}</code></small></span></span></figcaption></figure>
+      <figure class="character-card"><img data-src="assets/nic-teddy-01.webp" alt="" width="640" height="1147" loading="lazy" decoding="async"><figcaption class="character-card-caption"><span class="i18n i18n--block"><span class="lang-en"><strong>Nic Ferreira &amp; Teddy Rusk</strong><small><code>{{char}}</code> &amp; <code>{{user}}</code></small></span><span class="lang-ru"><strong>Ник Феррейра и Тедди Раск</strong><small><code>{{char}}</code> и <code>{{user}}</code></small></span></span></figcaption></figure>
+      <figure class="character-card"><img data-src="assets/nic-teddy-02.webp" alt="" width="640" height="1147" loading="lazy" decoding="async"><figcaption class="character-card-caption"><span class="i18n i18n--block"><span class="lang-en"><strong>Nic Ferreira &amp; Teddy Rusk</strong><small><code>{{char}}</code> &amp; <code>{{user}}</code></small></span><span class="lang-ru"><strong>Ник Феррейра и Тедди Раск</strong><small><code>{{char}}</code> и <code>{{user}}</code></small></span></span></figcaption></figure>
+      <figure class="character-card"><img data-src="assets/nic-teddy-03.webp" alt="" width="640" height="1147" loading="lazy" decoding="async"><figcaption class="character-card-caption"><span class="i18n i18n--block"><span class="lang-en"><strong>Nic Ferreira &amp; Teddy Rusk</strong><small><code>{{char}}</code> &amp; <code>{{user}}</code></small></span><span class="lang-ru"><strong>Ник Феррейра и Тедди Раск</strong><small><code>{{char}}</code> и <code>{{user}}</code></small></span></span></figcaption></figure>
+      <figure class="character-card"><img data-src="assets/nic-teddy-04.webp" alt="" width="640" height="1147" loading="lazy" decoding="async"><figcaption class="character-card-caption"><span class="i18n i18n--block"><span class="lang-en"><strong>Nic Ferreira &amp; Teddy Rusk</strong><small><code>{{char}}</code> &amp; <code>{{user}}</code></small></span><span class="lang-ru"><strong>Ник Феррейра и Тедди Раск</strong><small><code>{{char}}</code> и <code>{{user}}</code></small></span></span></figcaption></figure>
+      <figure class="character-card"><img data-src="assets/nic-teddy-05.webp" alt="" width="640" height="1147" loading="lazy" decoding="async"><figcaption class="character-card-caption"><span class="i18n i18n--block"><span class="lang-en"><strong>Nic Ferreira &amp; Teddy Rusk</strong><small><code>{{char}}</code> &amp; <code>{{user}}</code></small></span><span class="lang-ru"><strong>Ник Феррейра и Тедди Раск</strong><small><code>{{char}}</code> и <code>{{user}}</code></small></span></span></figcaption></figure>
+      <figure class="character-card"><img data-src="assets/nic-teddy-06.webp" alt="" width="640" height="1147" loading="lazy" decoding="async"><figcaption class="character-card-caption"><span class="i18n i18n--block"><span class="lang-en"><strong>Nic Ferreira &amp; Teddy Rusk</strong><small><code>{{char}}</code> &amp; <code>{{user}}</code></small></span><span class="lang-ru"><strong>Ник Феррейра и Тедди Раск</strong><small><code>{{char}}</code> и <code>{{user}}</code></small></span></span></figcaption></figure>
+  </div>
+</dialog>
+
+
+<main class="page-content" id="main">
+
+  <header class="page-header page-header--characters">
+    <div class="container">
+      <span class="t-kicker"><span class="i18n"><span class="lang-en">Chapter 07</span><span class="lang-ru">Глава 07</span></span></span>
+      <h1 class="page-title"><span class="i18n"><span class="lang-en">Gating</span><span class="lang-ru">Гейтинг</span></span></h1>
+      <p class="page-lead i18n i18n--block"><span class="lang-en">Secrets and explicit entries need more than a plausible keyword. Their location, matching conditions, timing and recursion settings must work together.</span><span class="lang-ru">Для секретов и откровенных записей мало подходящего ключа. Нужно согласовать место хранения, условия срабатывания, задержку и настройки рекурсии.</span></p>
+      <div class="page-header-actions"><button class="character-gallery-trigger" type="button" data-gallery-open aria-haspopup="dialog" aria-controls="characterGallery"><span class="i18n"><span class="lang-en">Meet Nic &amp; Teddy</span><span class="lang-ru">Ник и Тедди</span></span></button></div>
+    </div>
+  </header>
+
+  <div class="character-rails">
+    <aside class="character-rail character-rail--left" aria-label="Featured character" data-label-ru="Персонаж из примеров">
+      <figure class="character-card character-card--rail"><button class="character-card-open" type="button" data-gallery-open aria-haspopup="dialog" aria-controls="characterGallery" aria-label="Open character gallery: Nic Ferreira" data-label-ru="Открыть галерею персонажей: Ник Феррейра"><img src="assets/nic-05.webp" alt="Nic Ferreira" data-alt-ru="Ник Феррейра" width="640" height="1147" loading="lazy" decoding="async"></button><figcaption class="character-card-caption"><span class="i18n i18n--block"><span class="lang-en"><strong>Nic Ferreira</strong><small>bot character · <code>{{char}}</code></small></span><span class="lang-ru"><strong>Ник Феррейра</strong><small>персонаж бота · <code>{{char}}</code></small></span></span></figcaption></figure>
+    </aside>
+    <aside class="character-rail character-rail--right" aria-label="Featured character" data-label-ru="Персонаж из примеров">
+      <figure class="character-card character-card--rail"><button class="character-card-open" type="button" data-gallery-open aria-haspopup="dialog" aria-controls="characterGallery" aria-label="Open character gallery: Teddy Rusk" data-label-ru="Открыть галерею персонажей: Тедди Раск"><img src="assets/teddy-05.webp" alt="Teddy Rusk" data-alt-ru="Тедди Раск" width="640" height="1147" loading="lazy" decoding="async"></button><figcaption class="character-card-caption"><span class="i18n i18n--block"><span class="lang-en"><strong>Teddy Rusk</strong><small>user persona · <code>{{user}}</code></small></span><span class="lang-ru"><strong>Тедди Раск</strong><small>персона юзера · <code>{{user}}</code></small></span></span></figcaption></figure>
+    </aside>
+  </div>
+
+  <nav class="section-index" aria-label="On this page" data-label-ru="На этой странице">
+    <div class="container section-index-inner">
+      <span class="section-index-label"><span class="i18n"><span class="lang-en">On this page</span><span class="lang-ru">На этой странице</span></span></span>
+        <a href="#h-principle"><span class="i18n"><span class="lang-en">How a gate works</span><span class="lang-ru">Как устроен гейт</span></span></a>
+        <a href="#h-secrets"><span class="i18n"><span class="lang-en">Keeping secrets hidden</span><span class="lang-ru">Как не раскрыть секрет раньше времени</span></span></a>
+        <a href="#h-example"><span class="i18n"><span class="lang-en">Example</span><span class="lang-ru">Пример</span></span></a>
+        <a href="#h-explicit"><span class="i18n"><span class="lang-en">Two-layer gate</span><span class="lang-ru">Двухуровневый гейт</span></span></a>
+        <a href="#h-tests"><span class="i18n"><span class="lang-en">Both outcomes</span><span class="lang-ru">Оба исхода</span></span></a>
+        <a href="#h-platforms"><span class="i18n"><span class="lang-en">Platform differences</span><span class="lang-ru">Различия платформ</span></span></a>
+    </div>
+  </nav>
+  <div class="page-body">
+    <div class="container container--narrow prose">
+
+      <section id="principle" aria-labelledby="h-principle">
+      <h2 id="h-principle"><span class="i18n"><span class="lang-en">How a gate works</span><span class="lang-ru">Как устроен гейт</span></span></h2>
+      <hr class="rule">
+        <p class="i18n i18n--block"><span class="lang-en">A key match only tells the platform that matching text appeared. For sensitive material, I also decide where the information lives, which key groups must match, when the entry becomes eligible and whether another lore entry may activate it.</span><span class="lang-ru">Совпадение по ключу означает лишь то, что платформа нашла нужный текст. Для чувствительного материала я также решаю, где хранить информацию, какие группы ключей должны совпасть, когда запись станет доступна и сможет ли её активировать другая запись лорбука.</span></p>
+      <div class="table-wrap">
+        <table aria-label="The decisions that make up a content gate" data-label-ru="Решения, из которых состоит гейт содержимого">
+          <thead><tr><th><span class="i18n"><span class="lang-en">Decision</span><span class="lang-ru">Решение</span></span></th><th><span class="i18n"><span class="lang-en">Question</span><span class="lang-ru">Вопрос</span></span></th><th><span class="i18n"><span class="lang-en">Control</span><span class="lang-ru">Инструмент</span></span></th></tr></thead>
+          <tbody>
+            <tr><td><span class="i18n"><span class="lang-en">Placement</span><span class="lang-ru">Место</span></span></td><td><span class="i18n"><span class="lang-en">Should the material be present on every turn or only in a relevant scene?</span><span class="lang-ru">Нужен ли материал на каждом ходу или только в подходящей сцене?</span></span></td><td><span class="i18n"><span class="lang-en">Card or lorebook entry</span><span class="lang-ru">Карточка или запись лорбука</span></span></td></tr>
+            <tr><td><span class="i18n"><span class="lang-en">Trigger</span><span class="lang-ru">Триггер</span></span></td><td><span class="i18n"><span class="lang-en">Which words clearly point to this entry?</span><span class="lang-ru">Какие слова ясно указывают на эту запись?</span></span></td><td><span class="i18n"><span class="lang-en">Primary keys</span><span class="lang-ru">Основные ключи</span></span></td></tr>
+            <tr><td><span class="i18n"><span class="lang-en">Condition</span><span class="lang-ru">Условие</span></span></td><td><span class="i18n"><span class="lang-en">Must a key from a second group also appear?</span><span class="lang-ru">Должен ли встретиться ключ ещё и из второй группы?</span></span></td><td><span class="i18n"><span class="lang-en">Optional-filter keys</span><span class="lang-ru">Ключи дополнительного фильтра</span></span></td></tr>
+            <tr><td><span class="i18n"><span class="lang-en">Eligibility</span><span class="lang-ru">Доступность</span></span></td><td><span class="i18n"><span class="lang-en">May the entry activate in the first messages?</span><span class="lang-ru">Может ли запись сработать в первых сообщениях?</span></span></td><td><span class="i18n"><span class="lang-en">Initial delay</span><span class="lang-ru">Начальная задержка</span></span></td></tr>
+            <tr><td><span class="i18n"><span class="lang-en">Source</span><span class="lang-ru">Источник</span></span></td><td><span class="i18n"><span class="lang-en">May text from another lore entry activate it?</span><span class="lang-ru">Может ли её активировать текст другой записи лорбука?</span></span></td><td><span class="i18n"><span class="lang-en">Recursion controls</span><span class="lang-ru">Настройки рекурсии</span></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+        <p class="i18n i18n--block"><span class="lang-en">SillyTavern handles these checks separately. <em>Delay</em> cannot fix an overly broad key. A secondary-key condition cannot hide information stored on the character card. Recursion settings cannot judge whether the story has progressed far enough. Each control has one job.</span><span class="lang-ru">В SillyTavern это отдельные проверки. <em>Задержка</em> не исправит слишком общий ключ. Дополнительный ключ не скроет информацию, записанную в карточке персонажа. Настройки рекурсии не определят, достаточно ли далеко продвинулся сюжет. У каждой настройки своя задача.</span></p>
+      <div class="callout callout--quiet"><span class="callout-title"><span class="i18n"><span class="lang-en">One system, separate jobs</span><span class="lang-ru">Одна система, разные задачи</span></span></span><p class="i18n i18n--block"><span class="lang-en"><a href="mechanics.html#h-triggering">Mechanics</a> explains each control separately. Here they are combined so an entry appears only in an appropriate scene.</span><span class="lang-ru">В разделе <a href="mechanics.html#h-triggering">«Механика»</a> каждая настройка разобрана отдельно. Здесь они объединены так, чтобы запись появлялась только в подходящей сцене.</span></p></div>
+      </section>
+
+      <section id="secrets" aria-labelledby="h-secrets">
+      <h2 id="h-secrets"><span class="i18n"><span class="lang-en">How to keep a secret from surfacing early</span><span class="lang-ru">Как не раскрыть секрет раньше времени</span></span></h2>
+      <hr class="rule">
+        <p class="i18n i18n--block"><span class="lang-en">Hidden truth does not belong on the character card. The card is present from the first message, so the model can use anything written there immediately. Facts meant to emerge through the story belong in separate lorebook entries instead. <a href="foundations.html#h-what-belongs-where">Foundations</a> explains this division in detail.</span><span class="lang-ru">Скрытой правде не место в карточке персонажа: она находится в контексте с первого сообщения, и модель сразу может использовать всё написанное там. Факты, которые должны раскрыться по ходу сюжета, лучше хранить в отдельных записях лорбука. Подробнее это разделение разобрано в <a href="foundations.html#h-what-belongs-where">«Основах»</a>.</span></p>
+        <p class="i18n i18n--block"><span class="lang-en">The clue and its explanation stay separate. One entry describes what others can notice: a new habit, a flinch or an evasive answer. A gated entry holds the cause, why it is hidden, how the truth can be uncovered and what changes after the reveal.</span><span class="lang-ru">Подсказка и объяснение хранятся отдельно. Одна запись описывает то, что могут заметить окружающие: новую привычку, вздрагивание или уклончивый ответ. Запись с гейтом содержит причину, объясняет, почему её скрывают, как докопаться до правды и что изменится после раскрытия.</span></p>
+        <p class="i18n i18n--block"><span class="lang-en">Discovery keys come from the actions and evidence that could uncover the secret. If the answer is hidden in a letter, words such as <em>postmark</em>, <em>handwriting</em> and <em>sender</em> are useful; generic <em>message</em> is not. In my lorebooks, standalone words remain the default; a phrase appears only when one word would activate the secret entry too easily.</span><span class="lang-ru">Ключи раскрытия берутся из действий и улик, которые действительно могут привести к секрету. Если ответ скрыт в письме, подойдут слова <em>штемпель</em>, <em>почерк</em> и <em>отправитель</em>, но не общее слово <em>сообщение</em>. В своих лорбуках я по-прежнему предпочитаю отдельные слова, а фразы использую только тогда, когда один ключ слишком легко активировал бы секретную запись.</span></p>
+        <p class="i18n i18n--block"><span class="lang-en"><em>Delay</em> blocks the entry for a chosen number of opening messages, while recursion controls keep it out of recursive activation. <em>Delay</em> counts messages rather than narrative progress. When it ends, the required keys must still appear. Blocking recursive activation prevents another lore entry from exposing the secret merely by containing one of those keys.</span><span class="lang-ru"><em>Задержка</em> блокирует запись на выбранное число первых сообщений, а настройки рекурсии исключают её из рекурсивной активации. <em>Задержка</em> считает сообщения, а не развитие сюжета. После её окончания нужные ключи всё равно должны появиться в тексте. Запрет рекурсивной активации не позволяет другой записи раскрыть секрет лишь потому, что в ней встретился один из этих ключей.</span></p>
+      <div class="callout callout--ok"><span class="callout-title"><span class="i18n"><span class="lang-en">Clues first, answer later</span><span class="lang-ru">Сначала подсказки, потом разгадка</span></span></span><p class="i18n i18n--block"><span class="lang-en">The intended order is clue first, discovery second, explanation last. Placement, keys and <em>Delay</em> support that order, but no single setting creates it on its own.</span><span class="lang-ru">Нужный порядок таков: сначала подсказка, затем раскрытие и только потом объяснение. Место хранения, ключи и <em>Задержка</em> поддерживают эту последовательность, но ни одна настройка не создаёт её сама по себе.</span></p></div>
+      </section>
+
+      <section id="example" aria-labelledby="h-example">
+      <h2 id="h-example"><span class="i18n"><span class="lang-en">Example</span><span class="lang-ru">Пример</span></span></h2>
+      <hr class="rule">
+      <div class="callout callout--quiet"><span class="callout-title"><span class="i18n"><span class="lang-en">Example scene</span><span class="lang-ru">Пример сцены</span></span></span><p class="i18n i18n--block"><span class="lang-en">A blue envelope addressed to Nic arrives with the afternoon mail at The Lamplighter. He pockets it before anyone can read the return address and tells Teddy that it is only an old bill.</span><span class="lang-ru">Днём в The Lamplighter приносят синий конверт на имя Ника. Он прячет его в карман, прежде чем кто-либо успевает прочитать обратный адрес, и говорит Тедди, что это всего лишь старый счёт.</span></p></div>
+        <p class="i18n i18n--block"><span class="lang-en">This scene also contains two layers. The visible layer is Nic&rsquo;s reaction: blue envelopes make him evasive, and he hides them before anyone can identify the sender. That clue can appear whenever mail reaches the bar. The hidden layer is the truth about the letters: Nic claims that his sister Marisa has not contacted him in two years, but she has been writing for months and asking him to meet. Nic leaves every letter unanswered and hides the evidence that she still reaches out. Separate entries let ordinary scenes show the clue without revealing the sender or the contents.</span><span class="lang-ru">В этой сцене тоже два слоя. Видимый — реакция Ника: при виде синих конвертов он ведёт себя уклончиво и прячет их, прежде чем кто-нибудь сможет определить отправителя. Такую подсказку можно показывать всякий раз, когда в бар приносят почту. Скрытый слой — правда о письмах: по словам Ника, его сестра Мариса не связывалась с ним два года, хотя на самом деле уже несколько месяцев пишет и просит о встрече. Ник оставляет письма без ответа и скрывает доказательства того, что она всё ещё пытается с ним связаться. Разные записи позволяют показать подсказку, не раскрывая отправителя и содержание писем.</span></p>
+      <div class="entry-card">
+        <div class="entry-card-head"><span class="label"><span class="i18n"><span class="lang-en">Visible entry</span><span class="lang-ru">Видимая запись</span></span></span><span class="name"><span class="i18n"><span class="lang-en">Nic hides blue envelopes</span><span class="lang-ru">Ник прячет синие конверты</span></span></span></div>
+        <dl class="entry-field"><dt><span class="i18n"><span class="lang-en">Purpose</span><span class="lang-ru">Назначение</span></span></dt><dd><span class="i18n"><span class="lang-en">A clue that can appear in ordinary mail-related scenes</span><span class="lang-ru">Подсказка для обычных сцен с почтой</span></span></dd></dl>
+        <dl class="entry-field"><dt><span class="i18n"><span class="lang-en">Candidate wording</span><span class="lang-ru">Варианты ключей</span></span></dt><dd><ul class="keys"><li><span class="i18n"><span class="lang-en">envelope</span><span class="lang-ru">конверт</span></span></li><li><span class="i18n"><span class="lang-en">mail</span><span class="lang-ru">почта</span></span></li><li><span class="i18n"><span class="lang-en">letter</span><span class="lang-ru">письмо</span></span></li></ul></dd></dl>
+        <dl class="entry-field"><dt><span class="i18n"><span class="lang-en">Content</span><span class="lang-ru">Содержимое</span></span></dt><dd><span class="i18n"><span class="lang-en">Nic pockets blue envelopes immediately, avoids showing the return address and dismisses questions about the sender.</span><span class="lang-ru">Ник сразу прячет синие конверты, не показывает обратный адрес и уходит от вопросов об отправителе.</span></span></dd></dl>
+        <dl class="entry-field"><dt><span class="i18n"><span class="lang-en">Boundary</span><span class="lang-ru">Граница</span></span></dt><dd><span class="i18n"><span class="lang-en">Does not identify the sender or reveal what the letters say</span><span class="lang-ru">Не называет отправителя и не раскрывает содержание писем</span></span></dd></dl>
+      </div>
+      <div class="entry-card">
+        <div class="entry-card-head"><span class="label"><span class="i18n"><span class="lang-en">Gated entry</span><span class="lang-ru">Защищённая запись</span></span></span><span class="name"><span class="i18n"><span class="lang-en">Who sends the blue letters</span><span class="lang-ru">Кто присылает синие письма</span></span></span></div>
+        <dl class="entry-field"><dt><span class="i18n"><span class="lang-en">Primary candidates: any one</span><span class="lang-ru">Основные ключи: достаточно одного</span></span></dt><dd><ul class="keys"><li><span class="i18n"><span class="lang-en">Marisa</span><span class="lang-ru">Мариса</span></span></li><li><span class="i18n"><span class="lang-en">sister</span><span class="lang-ru">сестра</span></span></li><li><span class="i18n"><span class="lang-en">letter</span><span class="lang-ru">письмо</span></span></li></ul></dd></dl>
+        <dl class="entry-field"><dt><span class="i18n"><span class="lang-en">Discovery candidates: any one</span><span class="lang-ru">Ключи раскрытия: достаточно одного</span></span></dt><dd><ul class="keys"><li><span class="i18n"><span class="lang-en">postmark</span><span class="lang-ru">штемпель</span></span></li><li><span class="i18n"><span class="lang-en">handwriting</span><span class="lang-ru">почерк</span></span></li><li><span class="i18n"><span class="lang-en">address</span><span class="lang-ru">адрес</span></span></li></ul></dd></dl>
+        <dl class="entry-field"><dt><span class="i18n"><span class="lang-en">Eligibility</span><span class="lang-ru">Доступность</span></span></dt><dd><span class="i18n"><span class="lang-en">Blocked during the opening exchange; cannot activate through recursive scanning</span><span class="lang-ru">Заблокирована в первых репликах; не активируется при рекурсивном сканировании</span></span></dd></dl>
+        <dl class="entry-field"><dt><span class="i18n"><span class="lang-en">Content</span><span class="lang-ru">Содержимое</span></span></dt><dd><span class="i18n"><span class="lang-en">Marisa has written to Nic for months, asking him to meet. He leaves every letter unanswered and tells others that his sister has made no contact.</span><span class="lang-ru">Мариса уже несколько месяцев пишет Нику и просит о встрече. Он оставляет все письма без ответа, а остальным говорит, что сестра с ним не связывалась.</span></span></dd></dl>
+      </div>
+        <p class="i18n i18n--block"><span class="lang-en">A casual mention of mail can match the visible entry. The secret needs any one primary candidate and any one discovery candidate: OR within each group, AND between the groups. Even then, it stays blocked until the delay has passed, and recursive matches cannot activate it. If these candidates are implemented as regexes, give them the boundaries described in <a href="regex.html#word-boundaries">Regex</a>.</span><span class="lang-ru">Обычного упоминания почты достаточно для видимой записи. Секретной записи нужен любой один основной ключ и любой один ключ раскрытия: внутри каждой группы действует ИЛИ, между группами — И. Но даже при обоих совпадениях запись не сработает до окончания задержки, а рекурсивные совпадения её не активируют. Если эти варианты оформлены как регексы, добавьте границы, описанные в главе <a href="regex.html#word-boundaries">«Регексы»</a>.</span></p>
+      <div class="table-wrap">
+        <table aria-label="Schematic behavior of the letter gate in three scenes" data-label-ru="Схема работы гейта с письмами в трёх сценах">
+          <thead><tr><th><span class="i18n"><span class="lang-en">Scene text</span><span class="lang-ru">Текст сцены</span></span></th><th><span class="i18n"><span class="lang-en">Gate result</span><span class="lang-ru">Результат гейта</span></span></th><th><span class="i18n"><span class="lang-en">What appears</span><span class="lang-ru">Что появляется</span></span></th></tr></thead>
+          <tbody>
+            <tr><td><span class="i18n"><span class="lang-en">A blue envelope arrives for Nic</span><span class="lang-ru">Нику приносят синий конверт</span></span></td><td><span class="i18n"><span class="lang-en">Only the visible entry has a matching key</span><span class="lang-ru">Совпал только ключ видимой записи</span></span></td><td><span class="i18n"><span class="lang-en">Visible entry only</span><span class="lang-ru">Только видимая запись</span></span></td></tr>
+            <tr><td><span class="i18n"><span class="lang-en">During the opening exchange, Teddy sees &ldquo;Marisa&rdquo; on the return-address line</span><span class="lang-ru">В первых репликах Тедди видит имя «Мариса» в строке «Обратный адрес»</span></span></td><td><span class="i18n"><span class="lang-en">Both key groups match, but the delay still blocks the secret</span><span class="lang-ru">Совпали обе группы ключей, но задержка ещё блокирует секрет</span></span></td><td><span class="i18n"><span class="lang-en">The secret stays off</span><span class="lang-ru">Секретная запись не срабатывает</span></span></td></tr>
+            <tr><td><span class="i18n"><span class="lang-en">After the delay, Teddy recognizes the handwriting; the letter is signed &ldquo;Marisa&rdquo;</span><span class="lang-ru">После задержки Тедди узнаёт почерк; письмо подписано именем «Мариса»</span></span></td><td><span class="i18n"><span class="lang-en">Both key groups match, and the delay has passed</span><span class="lang-ru">Совпали обе группы ключей, и задержка уже закончилась</span></span></td><td><span class="i18n"><span class="lang-en">The visible entry appears, and the secret can fire</span><span class="lang-ru">Появляется видимая запись, и секретная запись может сработать</span></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+        <p class="i18n i18n--block"><span class="lang-en">The second and third rows show two schematic moments from the same story. During the opening exchange, the configured <em>Delay</em> has not ended, so the secret remains ineligible even though both key groups match. In the later scene, enough messages have passed for the entry to become eligible, but the required keys must still match again. <em>Delay</em> counts messages, not narrative progress, and no keyword match can bypass it.</span><span class="lang-ru">Вторая и третья строки показывают две условные сцены одной истории. В первых репликах настроенная <em>Задержка</em> ещё не закончилась, поэтому секретная запись недоступна, хотя ключи обеих групп совпали. В более поздней сцене прошло достаточно сообщений, запись стала доступна, но нужные ключи всё равно должны совпасть снова. <em>Задержка</em> считает сообщения, а не развитие сюжета, и совпадение ключей не может её обойти.</span></p>
+      <div class="callout callout--warn"><span class="callout-title"><span class="i18n"><span class="lang-en">Broad words do not prove discovery</span><span class="lang-ru">Общие слова не означают раскрытие</span></span></span><p class="i18n i18n--block"><span class="lang-en">Words such as <code>blue</code>, <code>paper</code> and generic <code>message</code> describe the object, not the discovery. They occur too often to guard this secret safely. See <a href="keywords.html#h-ambient">broad keys</a> and the <a href="keywords.html#h-collisions">collision audit</a>.</span><span class="lang-ru">Слова <code>синий</code>, <code>бумага</code> и слишком общее <code>сообщение</code> описывают предмет, а не раскрытие секрета. Они встречаются слишком часто, чтобы безопасно использовать их здесь. См. <a href="keywords.html#h-ambient">слишком общие ключи</a> и <a href="keywords.html#h-collisions">проверку коллизий</a>.</span></p></div>
+      </section>
+
+      <section id="explicit" aria-labelledby="h-explicit">
+      <h2 id="h-explicit"><span class="i18n"><span class="lang-en">The two-layer gate</span><span class="lang-ru">Двухуровневый гейт</span></span></h2>
+      <hr class="rule">
+        <p class="i18n i18n--block"><span class="lang-en">I require two non-empty key groups for every explicit entry. The primary group marks sexual context; the secondary group confirms an explicit action. Keys within each group use OR, while the groups are joined by AND. At least one key from each group must match.</span><span class="lang-ru">Для каждой откровенной записи я обязательно использую две непустые группы ключей. Основная группа обозначает сексуальный контекст, а дополнительная подтверждает откровенное действие. Внутри каждой группы действует ИЛИ, между группами — И. Должно совпасть хотя бы по одному ключу из каждой группы.</span></p>
+        <p class="i18n i18n--block"><span class="lang-en">In SillyTavern, enable <code>selective</code>, populate <code>keysecondary</code> and set <code>selectiveLogic: 0</code> to require one primary key plus any secondary key. I also enable both recursion-isolation controls so the entry cannot be activated by another lore entry or trigger further sensitive entries.</span><span class="lang-ru">В SillyTavern я включаю <code>selective</code>, заполняю <code>keysecondary</code> и задаю <code>selectiveLogic: 0</code>: тогда потребуется один основной и любой дополнительный ключ. Также я включаю обе настройки изоляции от рекурсии, чтобы запись не могла активироваться через другую запись лорбука или запустить дальнейшие чувствительные записи.</span></p>
+      <div class="i18n i18n--block"><div class="lang-en">      <div class="codeblock">
+        <div class="codeblock-bar"><span><span class="i18n"><span class="lang-en">Two-key and recursion fields; Delay is configured separately</span><span class="lang-ru">Two-key and recursion fields; Delay is configured separately</span></span></span><button class="copy-btn" type="button"><span class="i18n"><span class="lang-en">Copy</span><span class="lang-ru">Копировать</span></span></button></div>
+        <pre><code>{
+  "key": ["/\\bmoan(?:ed|ing)?\\b/i"],
+  "keysecondary": ["/\\bthrust\\s+into\\b/i"],
+  "selective": true,
+  "selectiveLogic": 0,
+  "excludeRecursion": true,
+  "preventRecursion": true
+}</code></pre>
+      </div></div><div class="lang-ru">      <div class="codeblock">
+        <div class="codeblock-bar"><span><span class="i18n"><span class="lang-en">Два слоя ключей и настройки рекурсии; Задержка задаётся отдельно</span><span class="lang-ru">Два слоя ключей и настройки рекурсии; Задержка задаётся отдельно</span></span></span><button class="copy-btn" type="button"><span class="i18n"><span class="lang-en">Copy</span><span class="lang-ru">Копировать</span></span></button></div>
+        <pre><code>{
+  "key": ["/(?&lt;![А-Яа-яЁё])простонал(?:а|и)?(?![А-Яа-яЁё])/i"],
+  "keysecondary": ["/(?&lt;![А-Яа-яЁё])проникновени(?:е|я|ю|ем|и)(?![А-Яа-яЁё])/i"],
+  "selective": true,
+  "selectiveLogic": 0,
+  "excludeRecursion": true,
+  "preventRecursion": true
+}</code></pre>
+      </div></div></div>
+      <div class="callout callout--bad"><span class="callout-title"><span class="i18n"><span class="lang-en">The empty-secondary trap</span><span class="lang-ru">Ловушка пустого дополнительного списка</span></span></span><p class="i18n i18n--block"><span class="lang-en">An empty <code>keysecondary</code> list does not create a second layer. SillyTavern applies secondary filtering only when <code>selective</code> is enabled and secondary keys are present. If the list is empty, a primary key can activate the entry by itself.</span><span class="lang-ru">Пустой список <code>keysecondary</code> не создаёт второй уровень. SillyTavern применяет дополнительную фильтрацию, только если <code>selective</code> включён и список дополнительных ключей заполнен. Если список пуст, запись может активироваться по одному основному ключу.</span></p></div>
+        <p class="i18n i18n--block"><span class="lang-en">The entry can contain character-specific preferences, boundaries, physical reactions, responses and aftercare. This example shows only the activation logic. The <em>Delay</em> value and entry content depend on the character and are configured separately.</span><span class="lang-ru">В самой записи можно описать предпочтения и границы персонажа, телесные реакции, поведение и заботу после близости. Здесь показана только логика активации. Значение <em>Задержки</em> и содержимое записи зависят от персонажа и задаются отдельно.</span></p>
+      </section>
+
+      <section id="tests" aria-labelledby="h-tests">
+      <h2 id="h-tests"><span class="i18n"><span class="lang-en">Test both outcomes</span><span class="lang-ru">Проверьте оба исхода</span></span></h2>
+      <hr class="rule">
+        <p class="i18n i18n--block"><span class="lang-en">A positive test shows that the gate can open, but not that it stays closed when it should. Pair it with an ordinary affectionate scene that must not activate the entry. This is the same principle used in <a href="regex.html#h-testing">regex testing</a>.</span><span class="lang-ru">Положительный тест показывает, что гейт открывается, но не доказывает, что он не сработает лишний раз. Добавьте обычную сцену с проявлением нежности, которая не должна активировать запись. Тот же принцип используется при <a href="regex.html#h-testing">тестировании регексов</a>.</span></p>
+      <div class="test-sentence test-sentence--safe">
+        <div class="test-sentence-head"><span class="i18n"><span class="lang-en">Must stay off</span><span class="lang-ru">Не должно сработать</span></span></div>
+        <blockquote><span class="i18n i18n--block"><span class="lang-en">&ldquo;She kissed his cheek and held him close.&rdquo;</span><span class="lang-ru">«Она поцеловала его в щёку и крепко обняла.»</span></span></blockquote>
+        <p><span class="i18n i18n--block"><span class="lang-en">Neither key group matches, so the entry stays off.</span><span class="lang-ru">Не совпала ни одна группа ключей, поэтому запись не срабатывает.</span></span></p>
+      </div>
+      <div class="test-sentence test-sentence--fires">
+        <div class="test-sentence-head"><span class="i18n"><span class="lang-en">Must fire</span><span class="lang-ru">Должно сработать</span></span></div>
+        <blockquote><span class="i18n i18n--block"><span class="lang-en">&ldquo;He thrust into her, groaning as she moaned his name.&rdquo;</span><span class="lang-ru">«Во время проникновения он глухо застонал, а она простонала его имя.»</span></span></blockquote>
+        <p><span class="i18n i18n--block"><span class="lang-en">The primary key <code>moaned</code> and secondary phrase <code>thrust into</code> both match, so the entry can fire.</span><span class="lang-ru">Совпали основной ключ <code>простонала</code> и дополнительный ключ <code>проникновения</code>, поэтому запись может сработать.</span></span></p>
+      </div>
+        <p class="i18n i18n--block"><span class="lang-en">Then apply the usual <a href="keywords.html#h-the-test">relevance test</a> to the complete entry: every key should point clearly enough to the entry&rsquo;s subject to justify adding it to the prompt.</span><span class="lang-ru">Затем примените к полной записи обычный <a href="keywords.html#h-the-test">тест релевантности</a>: каждый ключ должен достаточно ясно указывать на тему записи, чтобы её добавление в промпт было оправдано.</span></p>
+      </section>
+
+      <section id="platforms" aria-labelledby="h-platforms">
+      <h2 id="h-platforms"><span class="i18n"><span class="lang-en">Same idea, different controls</span><span class="lang-ru">Один принцип, разные настройки</span></span></h2>
+      <hr class="rule">
+        <p class="i18n i18n--block"><span class="lang-en">The testing goal carries across platforms, but the controls differ. SillyTavern provides built-in lorebook settings. JanitorAI Lorebook scripts use the gate fields shown in the right column, while an Advanced Script may add its own logic around them.</span><span class="lang-ru">Цель проверки на разных платформах одна, но настройки отличаются. В SillyTavern они встроены в лорбук. В Lorebook Scripts для JanitorAI используются поля гейта из правой колонки, а Advanced Script может дополнять их собственной логикой.</span></p>
+      <div class="table-wrap">
+        <table aria-label="Gate controls in SillyTavern and JanitorAI Lorebook scripts" data-label-ru="Настройки гейта в SillyTavern и JanitorAI Lorebook Scripts">
+          <thead><tr><th><span class="i18n"><span class="lang-en">Gate concept</span><span class="lang-ru">Элемент гейта</span></span></th><th><span class="i18n"><span class="lang-en">SillyTavern</span><span class="lang-ru">SillyTavern</span></span></th><th><span class="i18n"><span class="lang-en">JanitorAI Lorebook scripts</span><span class="lang-ru">JanitorAI Lorebook Scripts</span></span></th></tr></thead>
+          <tbody>
+            <tr><td><span class="i18n"><span class="lang-en">Require a second layer</span><span class="lang-ru">Потребовать второй слой</span></span></td><td><code>selective</code> + <code>keysecondary</code></td><td><code>requireAny</code> / <code>requireAll</code></td></tr>
+            <tr><td><span class="i18n"><span class="lang-en">Wait before initial eligibility</span><span class="lang-ru">Отложить начальную доступность</span></span></td><td><code>delay</code></td><td><code>minMessages</code></td></tr>
+            <tr><td><span class="i18n"><span class="lang-en">Reject blocked terms</span><span class="lang-ru">Блокировать при стоп-словах</span></span></td><td><code>keysecondary</code> + <code>NOT_ANY</code></td><td><code>requireNone</code> / <code>notAny</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+        <p class="i18n i18n--block"><span class="lang-en">The field names are not direct replacements for SillyTavern fields, and a script may combine them with additional conditions. <a href="mechanics.html#h-timed">Timed effects</a> and <a href="mechanics.html#h-cascade">recursion controls</a> still require separate decisions. One complete third-party implementation is explained in <a href="regex.html#jai-regex">Regex on JanitorAI</a>.</span><span class="lang-ru">Эти поля не являются прямыми заменами полей SillyTavern, а конкретный скрипт может сочетать их с дополнительными условиями. <a href="mechanics.html#h-timed">Временные эффекты</a> и <a href="mechanics.html#h-cascade">настройки рекурсии</a> всё равно задаются отдельно. Один полный сторонний пример разобран в разделе <a href="regex.html#jai-regex">«Регексы в JanitorAI»</a>.</span></p>
+      <div class="callout callout--quiet"><span class="callout-title"><span class="i18n"><span class="lang-en">Test the behavior</span><span class="lang-ru">Проверяйте поведение</span></span></span><p class="i18n i18n--block"><span class="lang-en">Test the result instead of trusting a familiar field name: ordinary scenes must leave the gate closed, the intended scene must open it, and the secret must remain unavailable at the beginning.</span><span class="lang-ru">Проверяйте результат, а не знакомое название поля: в обычной сцене гейт должен оставаться закрытым, в нужной — открываться, а в начале разговора секрет должен быть недоступен.</span></p></div>
+      </section>
+
+<nav class="pager" aria-label="Chapter navigation" data-label-ru="Навигация по главам">
+      <a class="prev" href="regex.html"><span class="dir i18n"><span class="lang-en">Previous</span><span class="lang-ru">Назад</span></span><span class="name i18n"><span class="lang-en">Regex</span><span class="lang-ru">Регексы</span></span></a>
+      <a class="next" href="reference.html"><span class="dir i18n"><span class="lang-en">Next</span><span class="lang-ru">Далее</span></span><span class="name i18n"><span class="lang-en">Reference</span><span class="lang-ru">Справочник</span></span></a>
+    </nav>
+    </div>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <svg class="footer-clover" viewBox="0 0 200 240" fill="currentColor" aria-hidden="true"><g transform="rotate(0 100 100)"><path d="M100 100C100 72 80 40 68 40C52 40 50 60 58 76C64 88 84 98 100 100Z"/><path d="M100 100C100 72 120 40 132 40C148 40 150 60 142 76C136 88 116 98 100 100Z"/></g><g transform="rotate(90 100 100)"><path d="M100 100C100 72 80 40 68 40C52 40 50 60 58 76C64 88 84 98 100 100Z"/><path d="M100 100C100 72 120 40 132 40C148 40 150 60 142 76C136 88 116 98 100 100Z"/></g><g transform="rotate(180 100 100)"><path d="M100 100C100 72 80 40 68 40C52 40 50 60 58 76C64 88 84 98 100 100Z"/><path d="M100 100C100 72 120 40 132 40C148 40 150 60 142 76C136 88 116 98 100 100Z"/></g><g transform="rotate(270 100 100)"><path d="M100 100C100 72 80 40 68 40C52 40 50 60 58 76C64 88 84 98 100 100Z"/><path d="M100 100C100 72 120 40 132 40C148 40 150 60 142 76C136 88 116 98 100 100Z"/></g><path d="M97 108Q92 148 90 190Q89 200 100 200Q111 200 110 190Q108 148 103 108Z" opacity="0.5"/></svg>
+  <p class="footer-title">The Lorebook Compendium</p>
+  <p class="footer-text">
+    <span class="i18n"><span class="lang-en">written by</span><span class="lang-ru">автор</span></span>
+    <a href="https://janitorai.com/profiles/895c6c07-6a53-4420-bff5-b874db870b32_profile-of-aceenvw" target="_blank" rel="noopener noreferrer external">aceenvw</a>
+  </p>
+  <p class="footer-meta"><a href="archive.html"><span class="i18n"><span class="lang-en">Archive</span><span class="lang-ru">Архив</span></span></a></p>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

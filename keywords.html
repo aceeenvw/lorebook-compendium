@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>(function(){var t,l;try{t=localStorage.getItem('ace-lc-theme')}catch(e){}if(!t){try{t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'}catch(e){t='light'}}document.documentElement.setAttribute('data-theme',t);try{l=localStorage.getItem('ace-lc-lang')}catch(e){}if(!l)l='en';document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; script-src 'self' 'sha256-k0ZV62wF+JSZREr890Ib63/PFbegl7l9/uZWp34oCj8='; base-uri 'none'; form-action 'none'; frame-ancestors 'none';">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Keywords — The Lorebook Compendium</title>
+<meta name="description" content="The keyword test, specificity tiers, overly broad keys, and collision checks.">
+<meta property="og:title" content="Keywords — The Lorebook Compendium">
+<meta property="og:description" content="The keyword test, specificity tiers, overly broad keys, and collision checks.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/chapters.css">
+</head>
+<body>
+
+<a href="#main" class="sr-only"><span class="i18n"><span class="lang-en">Skip to content</span><span class="lang-ru">Перейти к содержанию</span></span></a>
+
+<nav class="nav" aria-label="Primary" data-label-ru="Основная навигация">
+  <a href="index.html" class="nav-logo">
+    <svg class="nav-logo-icon" viewBox="0 0 200 240" fill="currentColor" aria-hidden="true"><g transform="rotate(0 100 100)"><path d="M100 100C100 72 80 40 68 40C52 40 50 60 58 76C64 88 84 98 100 100Z"/><path d="M100 100C100 72 120 40 132 40C148 40 150 60 142 76C136 88 116 98 100 100Z"/></g><g transform="rotate(90 100 100)"><path d="M100 100C100 72 80 40 68 40C52 40 50 60 58 76C64 88 84 98 100 100Z"/><path d="M100 100C100 72 120 40 132 40C148 40 150 60 142 76C136 88 116 98 100 100Z"/></g><g transform="rotate(180 100 100)"><path d="M100 100C100 72 80 40 68 40C52 40 50 60 58 76C64 88 84 98 100 100Z"/><path d="M100 100C100 72 120 40 132 40C148 40 150 60 142 76C136 88 116 98 100 100Z"/></g><g transform="rotate(270 100 100)"><path d="M100 100C100 72 80 40 68 40C52 40 50 60 58 76C64 88 84 98 100 100Z"/><path d="M100 100C100 72 120 40 132 40C148 40 150 60 142 76C136 88 116 98 100 100Z"/></g><path d="M97 108Q92 148 90 190Q89 200 100 200Q111 200 110 190Q108 148 103 108Z" opacity="0.5"/></svg>
+    <span class="nav-logo-text">Lorebook Compendium</span>
+  </a>
+  <div class="nav-center">
+        <a href="index.html" class="nav-link"><span class="i18n"><span class="lang-en">Home</span><span class="lang-ru">Главная</span></span></a>
+    <a href="foundations.html" class="nav-link"><span class="i18n"><span class="lang-en">Foundations</span><span class="lang-ru">Основы</span></span></a>
+    <a href="architecture.html" class="nav-link"><span class="i18n"><span class="lang-en">Architecture</span><span class="lang-ru">Структура</span></span></a>
+    <a href="writing.html" class="nav-link"><span class="i18n"><span class="lang-en">Writing</span><span class="lang-ru">Текст</span></span></a>
+    <a href="mechanics.html" class="nav-link"><span class="i18n"><span class="lang-en">Mechanics</span><span class="lang-ru">Механика</span></span></a>
+    <a href="keywords.html" class="nav-link active" aria-current="page"><span class="i18n"><span class="lang-en">Keywords</span><span class="lang-ru">Ключи</span></span></a>
+    <a href="regex.html" class="nav-link"><span class="i18n"><span class="lang-en">Regex</span><span class="lang-ru">Регексы</span></span></a>
+    <a href="gating.html" class="nav-link"><span class="i18n"><span class="lang-en">Gating</span><span class="lang-ru">Гейтинг</span></span></a>
+    <a href="reference.html" class="nav-link"><span class="i18n"><span class="lang-en">Reference</span><span class="lang-ru">Справочник</span></span></a>
+  </div>
+  <div class="nav-right">
+    <a href="https://janitorai.com/profiles/895c6c07-6a53-4420-bff5-b874db870b32_profile-of-aceenvw" class="nav-author" target="_blank" rel="noopener noreferrer external">aceenvw</a>
+    <button class="icon-btn lang-toggle" id="langToggle" type="button" aria-label="Switch language">
+      <span class="i18n"><span class="lang-en">RU</span><span class="lang-ru">EN</span></span>
+    </button>
+    <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Toggle colour theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+    <button class="nav-burger" id="navBurger" type="button" aria-label="Menu" data-label-ru="Меню" aria-expanded="false" aria-controls="navMobile">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<nav class="nav-mobile" id="navMobile" aria-label="Mobile primary" data-label-ru="Основная мобильная навигация">
+    <a href="index.html"><span class="i18n"><span class="lang-en">Home</span><span class="lang-ru">Главная</span></span></a>
+  <a href="foundations.html"><span class="i18n"><span class="lang-en">Foundations</span><span class="lang-ru">Основы</span></span></a>
+  <a href="architecture.html"><span class="i18n"><span class="lang-en">Architecture</span><span class="lang-ru">Структура</span></span></a>
+  <a href="writing.html"><span class="i18n"><span class="lang-en">Writing</span><span class="lang-ru">Текст</span></span></a>
+  <a href="mechanics.html"><span class="i18n"><span class="lang-en">Mechanics</span><span class="lang-ru">Механика</span></span></a>
+  <a href="keywords.html" class="active" aria-current="page"><span class="i18n"><span class="lang-en">Keywords</span><span class="lang-ru">Ключи</span></span></a>
+  <a href="regex.html"><span class="i18n"><span class="lang-en">Regex</span><span class="lang-ru">Регексы</span></span></a>
+  <a href="gating.html"><span class="i18n"><span class="lang-en">Gating</span><span class="lang-ru">Гейтинг</span></span></a>
+  <a href="reference.html"><span class="i18n"><span class="lang-en">Reference</span><span class="lang-ru">Справочник</span></span></a>
+</nav>
+
+
+<dialog class="character-gallery" id="characterGallery" aria-labelledby="characterGalleryTitle">
+  <div class="character-gallery-header">
+    <h2 id="characterGalleryTitle"><span class="i18n"><span class="lang-en">Meet the main characters from the examples</span><span class="lang-ru">Главные персонажи из примеров</span></span></h2>
+    <form method="dialog">
+      <button class="character-gallery-close" type="submit" aria-label="Close character gallery" data-label-ru="Закрыть галерею персонажей">×</button>
+    </form>
+  </div>
+  <div class="character-gallery-grid">
+      <figure class="character-card"><img data-src="assets/nic-01.webp" alt="" width="640" height="1147" loading="lazy" decoding="async"><figcaption class="character-card-caption"><span class="i18n i18n--block"><span class="lang-en"><strong>Nic Ferreira</strong><small>bot character · <code>{{char}}</code></small></span><span class="lang-ru"><strong>Ник Феррейра</strong><small>персонаж бота · <code>{{char}}</code></small></span></span></figcaption></figure>
+      <figure class="character-card"><img data-src="assets/nic-02.webp" alt="" width="640" height="1147" loading="lazy" decoding="async"><figcaption class="character-card-caption"><span class="i18n i18n--block"><span class="lang-en"><strong>Nic Ferreira</strong><small>bot character · <code>{{char}}</code></small></span><span class="lang-ru"><strong>Ник Феррейра</strong><small>персонаж бота · <code>{{char}}</code></small></span></span></figcaption></figure>
+      <figure class="character-card"><img data-src="assets/nic-03.webp" alt="" width="640" height="1147" loading="lazy" decoding="async"><figcaption class="character-card-caption"><span class="i18n i18n--block"><span class="lang-en"><strong>Nic Ferreira</strong><small>bot character · <code>{{char}}</code></small></span><span class="lang-ru"><strong>Ник Феррейра</strong><small>персонаж бота · <code>{{char}}</code></small></span></span></figcaption></figure>
+      <figure class="character-card"><img data-src="assets/nic-04.webp" alt="" width="640" height="1147" loading="lazy" decoding="async"><figcaption class="character-card-caption"><span class="i18n i18n--block"><span class="lang-en"><strong>Nic Ferreira</strong><small>bot character · <code>{{char}}</code></small></span><span class="lang-ru"><strong>Ник Феррейра</strong><small>персонаж бота · <code>{{char}}</code></small></span></span></figcaption></figure>
+      <figure class="character-card"><img data-src="assets/nic-05.webp" alt="" width="640" height="1147" loading="lazy" decoding="async"><figcaption class="character-card-caption"><span class="i18n i18n--block"><span class="lang-en"><strong>Nic Ferreira</strong><small>bot character · <code>{{char}}</code></small></span><span class="lang-ru"><strong>Ник Феррейра</strong><small>персонаж бота · <code>{{char}}</code></small></span></span></figcaption></figure>
+      <figure class="character-card"><img data-src="assets/teddy-01.webp" alt="" width="640" height="1147" loading="lazy" decoding="async"><figcaption class="character-card-caption"><span class="i18n i18n--block"><span class="lang-en"><strong>Teddy Rusk</strong><small>user persona · <code>{{user}}</code></small></span><span class="lang-ru"><strong>Тедди Раск</strong><small>персона юзера · <code>{{user}}</code></small></span></span></figcaption></figure>
+      <figure class="character-card"><img data-src="assets/teddy-02.webp" alt="" width="640" height="1147" loading="lazy" decoding="async"><figcaption class="character-card-caption"><span class="i18n i18n--block"><span class="lang-en"><strong>Teddy Rusk</strong><small>user persona · <code>{{user}}</code></small></span><span class="lang-ru"><strong>Тедди Раск</strong><small>персона юзера · <code>{{user}}</code></small></span></span></figcaption></figure>
+      <figure class="character-card"><img data-src="assets/teddy-03.webp" alt="" width="640" height="1147" loading="lazy" decoding="async"><figcaption class="character-card-caption"><span class="i18n i18n--block"><span class="lang-en"><strong>Teddy Rusk</strong><small>user persona · <code>{{user}}</code></small></span><span class="lang-ru"><strong>Тедди Раск</strong><small>персона юзера · <code>{{user}}</code></small></span></span></figcaption></figure>
+      <figure class="character-card"><img data-src="assets/teddy-04.webp" alt="" width="640" height="1147" loading="lazy" decoding="async"><figcaption class="character-card-caption"><span class="i18n i18n--block"><span class="lang-en"><strong>Teddy Rusk</strong><small>user persona · <code>{{user}}</code></small></span><span class="lang-ru"><strong>Тедди Раск</strong><small>персона юзера · <code>{{user}}</code></small></span></span></figcaption></figure>
+      <figure class="character-card"><img data-src="assets/teddy-05.webp" alt="" width="640" height="1147" loading="lazy" decoding="async"><figcaption class="character-card-caption"><span class="i18n i18n--block"><span class="lang-en"><strong>Teddy Rusk</strong><small>user persona · <code>{{user}}</code></small></span><span class="lang-ru"><strong>Тедди Раск</strong><small>персона юзера · <code>{{user}}</code></small></span></span></figcaption></figure>
+      <figure class="character-card"><img data-src="assets/nic-teddy-01.webp" alt="" width="640" height="1147" loading="lazy" decoding="async"><figcaption class="character-card-caption"><span class="i18n i18n--block"><span class="lang-en"><strong>Nic Ferreira &amp; Teddy Rusk</strong><small><code>{{char}}</code> &amp; <code>{{user}}</code></small></span><span class="lang-ru"><strong>Ник Феррейра и Тедди Раск</strong><small><code>{{char}}</code> и <code>{{user}}</code></small></span></span></figcaption></figure>
+      <figure class="character-card"><img data-src="assets/nic-teddy-02.webp" alt="" width="640" height="1147" loading="lazy" decoding="async"><figcaption class="character-card-caption"><span class="i18n i18n--block"><span class="lang-en"><strong>Nic Ferreira &amp; Teddy Rusk</strong><small><code>{{char}}</code> &amp; <code>{{user}}</code></small></span><span class="lang-ru"><strong>Ник Феррейра и Тедди Раск</strong><small><code>{{char}}</code> и <code>{{user}}</code></small></span></span></figcaption></figure>
+      <figure class="character-card"><img data-src="assets/nic-teddy-03.webp" alt="" width="640" height="1147" loading="lazy" decoding="async"><figcaption class="character-card-caption"><span class="i18n i18n--block"><span class="lang-en"><strong>Nic Ferreira &amp; Teddy Rusk</strong><small><code>{{char}}</code> &amp; <code>{{user}}</code></small></span><span class="lang-ru"><strong>Ник Феррейра и Тедди Раск</strong><small><code>{{char}}</code> и <code>{{user}}</code></small></span></span></figcaption></figure>
+      <figure class="character-card"><img data-src="assets/nic-teddy-04.webp" alt="" width="640" height="1147" loading="lazy" decoding="async"><figcaption class="character-card-caption"><span class="i18n i18n--block"><span class="lang-en"><strong>Nic Ferreira &amp; Teddy Rusk</strong><small><code>{{char}}</code> &amp; <code>{{user}}</code></small></span><span class="lang-ru"><strong>Ник Феррейра и Тедди Раск</strong><small><code>{{char}}</code> и <code>{{user}}</code></small></span></span></figcaption></figure>
+      <figure class="character-card"><img data-src="assets/nic-teddy-05.webp" alt="" width="640" height="1147" loading="lazy" decoding="async"><figcaption class="character-card-caption"><span class="i18n i18n--block"><span class="lang-en"><strong>Nic Ferreira &amp; Teddy Rusk</strong><small><code>{{char}}</code> &amp; <code>{{user}}</code></small></span><span class="lang-ru"><strong>Ник Феррейра и Тедди Раск</strong><small><code>{{char}}</code> и <code>{{user}}</code></small></span></span></figcaption></figure>
+      <figure class="character-card"><img data-src="assets/nic-teddy-06.webp" alt="" width="640" height="1147" loading="lazy" decoding="async"><figcaption class="character-card-caption"><span class="i18n i18n--block"><span class="lang-en"><strong>Nic Ferreira &amp; Teddy Rusk</strong><small><code>{{char}}</code> &amp; <code>{{user}}</code></small></span><span class="lang-ru"><strong>Ник Феррейра и Тедди Раск</strong><small><code>{{char}}</code> и <code>{{user}}</code></small></span></span></figcaption></figure>
+  </div>
+</dialog>
+
+
+<main class="page-content" id="main">
+
+  <header class="page-header page-header--characters">
+    <div class="container">
+      <span class="t-kicker"><span class="i18n"><span class="lang-en">Chapter 05</span><span class="lang-ru">Глава 05</span></span></span>
+      <h1 class="page-title"><span class="i18n"><span class="lang-en">Keywords</span><span class="lang-ru">Ключи</span></span></h1>
+      <p class="page-lead i18n i18n--block"><span class="lang-en">A useful keyword appears naturally in conversation and activates the right entry at the right moment.</span><span class="lang-ru">Хороший ключ естественно появляется в разговоре и активирует нужную запись в подходящий момент.</span></p>
+      <div class="page-header-actions"><button class="character-gallery-trigger" type="button" data-gallery-open aria-haspopup="dialog" aria-controls="characterGallery"><span class="i18n"><span class="lang-en">Meet Nic &amp; Teddy</span><span class="lang-ru">Ник и Тедди</span></span></button></div>
+    </div>
+  </header>
+
+  <div class="character-rails">
+    <aside class="character-rail character-rail--left" aria-label="Featured character" data-label-ru="Персонаж из примеров">
+      <figure class="character-card character-card--rail"><button class="character-card-open" type="button" data-gallery-open aria-haspopup="dialog" aria-controls="characterGallery" aria-label="Open character gallery: Nic Ferreira and Teddy Rusk" data-label-ru="Открыть галерею персонажей: Ник Феррейра и Тедди Раск"><img src="assets/nic-teddy-03.webp" alt="Nic Ferreira and Teddy Rusk" data-alt-ru="Ник Феррейра и Тедди Раск" width="640" height="1147" loading="lazy" decoding="async"></button><figcaption class="character-card-caption"><span class="i18n i18n--block"><span class="lang-en"><strong>Nic Ferreira &amp; Teddy Rusk</strong><small><code>{{char}}</code> &amp; <code>{{user}}</code></small></span><span class="lang-ru"><strong>Ник Феррейра и Тедди Раск</strong><small><code>{{char}}</code> и <code>{{user}}</code></small></span></span></figcaption></figure>
+    </aside>
+    <aside class="character-rail character-rail--right" aria-label="Featured character" data-label-ru="Персонаж из примеров">
+      <figure class="character-card character-card--rail"><button class="character-card-open" type="button" data-gallery-open aria-haspopup="dialog" aria-controls="characterGallery" aria-label="Open character gallery: Nic Ferreira" data-label-ru="Открыть галерею персонажей: Ник Феррейра"><img src="assets/nic-04.webp" alt="Nic Ferreira" data-alt-ru="Ник Феррейра" width="640" height="1147" loading="lazy" decoding="async"></button><figcaption class="character-card-caption"><span class="i18n i18n--block"><span class="lang-en"><strong>Nic Ferreira</strong><small>bot character · <code>{{char}}</code></small></span><span class="lang-ru"><strong>Ник Феррейра</strong><small>персонаж бота · <code>{{char}}</code></small></span></span></figcaption></figure>
+    </aside>
+  </div>
+
+  <nav class="section-index" aria-label="On this page" data-label-ru="На этой странице">
+    <div class="container section-index-inner">
+      <span class="section-index-label"><span class="i18n"><span class="lang-en">On this page</span><span class="lang-ru">На этой странице</span></span></span>
+        <a href="#h-the-test"><span class="i18n"><span class="lang-en">Choosing keys</span><span class="lang-ru">Выбор ключей</span></span></a>
+        <a href="#h-tiers"><span class="i18n"><span class="lang-en">From specific to broad</span><span class="lang-ru">От конкретных к общим</span></span></a>
+        <a href="#h-ambient"><span class="i18n"><span class="lang-en">Overly broad keys</span><span class="lang-ru">Слишком общие ключи</span></span></a>
+        <a href="#h-npcs"><span class="i18n"><span class="lang-en">Names and roles</span><span class="lang-ru">Имена и роли</span></span></a>
+        <a href="#h-collisions"><span class="i18n"><span class="lang-en">Shared keys</span><span class="lang-ru">Общие ключи</span></span></a>
+    </div>
+  </nav>
+  <div class="page-body">
+    <div class="container container--narrow prose">
+
+      <section id="the-test" aria-labelledby="h-the-test">
+      <h2 id="h-the-test"><span class="i18n"><span class="lang-en">How I choose keys</span><span class="lang-ru">Как я выбираю ключи</span></span></h2>
+      <hr class="rule">
+        <p class="i18n i18n--block"><span class="lang-en">The platform does not judge whether a keyword is useful; it simply compares the scanned text with the list attached to an entry. Deciding what belongs in that list is the author&rsquo;s job.</span><span class="lang-ru">Платформа не оценивает, подходит ли ключ, а просто сверяет текст из окна сканирования со списком ключей в записи. Что включать в этот список, решает автор.</span></p>
+      <div class="callout callout--ok"><span class="callout-title"><span class="i18n"><span class="lang-en">A simple check</span><span class="lang-ru">Простая проверка</span></span></span><p class="i18n i18n--block"><span class="lang-en">Would this candidate come up naturally in chat? If it did, would <strong>this entry</strong> actually be useful?</span><span class="lang-ru">Может ли этот вариант естественно появиться в чате? И если появится, будет ли <strong>эта запись</strong> действительно полезна?</span></p></div>
+        <p class="i18n i18n--block"><span class="lang-en">A good key passes both checks. Wording that is too rare leaves the entry silent, while wording that is too common activates it in unrelated scenes. My usual choice is a natural standalone word that points clearly to the entry&rsquo;s subject.</span><span class="lang-ru">Хороший ключ проходит обе проверки. Слишком редкая формулировка оставит запись без дела, а слишком частая будет активировать её в посторонних сценах. Обычно я выбираю естественное отдельное слово, которое ясно указывает на тему записи.</span></p>
+      <div class="callout callout--quiet"><span class="callout-title"><span class="i18n"><span class="lang-en">My default</span><span class="lang-ru">Мой основной принцип</span></span></span><p class="i18n i18n--block"><span class="lang-en">For my own lorebooks, I still prefer standalone words to whole phrases. Multi-word proper names such as <em>The Lamplighter</em> still identify one subject; other phrases are exceptions used when one word would be ambiguous or unsafe.</span><span class="lang-ru">Сама я всё же предпочитаю отдельные слова, а не целые фразы. Составные имена собственные вроде <em>The Lamplighter</em> всё равно обозначают одну тему; другие фразы использую только тогда, когда одного слова недостаточно для точности или безопасности.</span></p></div>
+      <h3 id="what-mattered"><span class="i18n"><span class="lang-en">Key the subject, not the scenery</span><span class="lang-ru">Ключ должен указывать на суть, а не на обстановку</span></span></h3>
+      <div class="callout callout--quiet"><span class="callout-title"><span class="i18n"><span class="lang-en">Example scene</span><span class="lang-ru">Пример сцены</span></span></span><p class="i18n i18n--block"><span class="lang-en">Teddy notices that Nic still carries the spare key to her old flat. Nic pockets the keyring without explaining himself and closes the conversation.</span><span class="lang-ru">Тедди замечает, что Ник всё ещё носит запасной ключ от её прежней квартиры. Ник молча прячет связку в карман и заканчивает разговор.</span></p></div>
+        <p class="i18n i18n--block"><span class="lang-en">The memory is about a relationship neither of them has fully left behind, not the bar where it happened.</span><span class="lang-ru">Это воспоминание об отношениях, которые ни один из них так и не оставил в прошлом, а не о баре, где всё произошло.</span></p>
+      <div class="compare">
+        <div class="compare-col compare-col--do">
+          <p class="compare-head"><span class="i18n"><span class="lang-en">I key to the subject</span><span class="lang-ru">Привязываю к сути</span></span></p>
+          <ul>
+            <li><span class="i18n"><span class="lang-en">Breakup, separation</span><span class="lang-ru">Расставание, разрыв</span></span></li>
+            <li><span class="i18n"><span class="lang-en">Keyring, spare key</span><span class="lang-ru">Связка, запасной ключ</span></span></li>
+          </ul>
+        </div>
+        <div class="compare-col compare-col--dont">
+          <p class="compare-head"><span class="i18n"><span class="lang-en">I avoid incidental scenery</span><span class="lang-ru">Не привязываю к случайным деталям</span></span></p>
+          <ul>
+            <li><span class="i18n"><span class="lang-en">Bar, drink, glass</span><span class="lang-ru">Бар, выпивка, стакан</span></span></li>
+            <li><span class="i18n"><span class="lang-en">Phone, shift, closing</span><span class="lang-ru">Телефон, смена, закрытие</span></span></li>
+            <li><span class="i18n"><span class="lang-en">Looked, said, left</span><span class="lang-ru">Посмотрел, сказал, ушёл</span></span></li>
+          </ul>
+        </div>
+      </div>
+        <p class="i18n i18n--block"><span class="lang-en">The words on the right describe what happens around the memory, not what the memory is about. The bar appears in almost every scene at The Lamplighter, so using <em>bar</em> would bring this relationship memory into unrelated conversations. <em>Spare key</em> is one of the few phrases I keep because <em>key</em> alone is too broad: the full phrase points to the object at the centre of the moment and to what remains unresolved between Teddy and Nic.</span><span class="lang-ru">Слова справа описывают обстановку вокруг воспоминания, а не его суть. Бар упоминается почти в каждой сцене в The Lamplighter, поэтому такой ключ будет возвращать воспоминание об отношениях даже в посторонних разговорах. <em>Запасной ключ</em> — одна из немногих фраз, которые я сохраняю, потому что слово <em>ключ</em> само по себе слишком общее. Полная фраза указывает и на важный предмет, и на то, что между Тедди и Ником осталось незавершённым.</span></p>
+      </section>
+
+      <section id="tiers" aria-labelledby="h-tiers">
+      <h2 id="h-tiers"><span class="i18n"><span class="lang-en">From specific keys to broad ones</span><span class="lang-ru">От конкретных ключей к общим</span></span></h2>
+      <hr class="rule">
+        <p class="i18n i18n--block"><span class="lang-en">For review, I group candidate keys into four rough tiers, from specific names to common everyday words. Broader keys need more testing for unrelated matches.</span><span class="lang-ru">Для проверки я делю возможные ключи на четыре примерных уровня: от конкретных имён до обычных повседневных слов. Чем ключ шире, тем внимательнее я проверяю его на посторонние совпадения.</span></p>
+      <div class="tier-ladder">
+        <article class="tier">
+          <span class="tier-num">01</span>
+          <div class="tier-body">
+            <h3><span class="i18n"><span class="lang-en">Proper nouns</span><span class="lang-ru">Имена собственные</span></span></h3>
+            <p class="i18n i18n--block"><span class="lang-en">NPCs, places, organisations and named events. These are my strongest anchors because they usually make it clear which entry they belong to. Shared names still need a collision check.</span><span class="lang-ru">NPC, места, организации и события с собственными названиями. Это мои самые надёжные ориентиры: обычно они чётко показывают, к какой записи принадлежат. Совпадающие имена всё равно требуют проверки коллизий.</span></p>
+            <span class="tier-examples"><span class="i18n"><span class="lang-en">Marisa · Odile · The Lamplighter · Pike Street Barbecue</span><span class="lang-ru">Мариса · Одиль · The Lamplighter · Pike Street Barbecue</span></span></span>
+          </div>
+        </article>
+        <article class="tier">
+          <span class="tier-num">02</span>
+          <div class="tier-body">
+            <h3><span class="i18n"><span class="lang-en">Setting-specific terms</span><span class="lang-ru">Термины сеттинга</span></span></h3>
+            <p class="i18n i18n--block"><span class="lang-en">Vocabulary specific to this world or occupation rather than to ordinary conversation. Setting-specific vocabulary provides strong coverage unless a term becomes too common within that world.</span><span class="lang-ru">Лексика, характерная для этого мира или рода занятий, а не для повседневной речи. Лексика сеттинга даёт хороший охват, пока отдельный термин не становится в нём слишком частым.</span></p>
+            <span class="tier-examples"><span class="i18n"><span class="lang-en">till · receipts · rota · tab</span><span class="lang-ru">касса · чеки · график · счёт</span></span></span>
+          </div>
+        </article>
+        <article class="tier">
+          <span class="tier-num">03</span>
+          <div class="tier-body">
+            <h3><span class="i18n"><span class="lang-en">Context words</span><span class="lang-ru">Контекстные слова</span></span></h3>
+            <p class="i18n i18n--block"><span class="lang-en">States, actions and relationship terms that can summon the right entry in a relevant scene. Such terms stay when the occasional extra activation is useful and harmless.</span><span class="lang-ru">Состояния, действия и слова об отношениях, способные вызвать нужную запись в подходящей сцене. Такие слова остаются, если редкое лишнее срабатывание полезно и безвредно.</span></p>
+            <span class="tier-examples"><span class="i18n"><span class="lang-en">jealous · eviction · breakup · keyring</span><span class="lang-ru">ревность · выселение · расставание · связка</span></span></span>
+          </div>
+        </article>
+        <article class="tier">
+          <span class="tier-num">04</span>
+          <div class="tier-body">
+            <h3><span class="i18n"><span class="lang-en">Everyday language</span><span class="lang-ru">Повседневные слова</span></span></h3>
+            <p class="i18n i18n--block"><span class="lang-en">Words that appear almost everywhere. An everyday word stays only when the repeatedly injected entry is short, relevant and safe.</span><span class="lang-ru">Слова, встречающиеся почти везде. Повседневное слово остаётся ключом, только если повторно вставляемая запись короткая, уместная и безопасная.</span></p>
+            <span class="tier-examples"><span class="i18n"><span class="lang-en">bar · drink · phone · shift · glass</span><span class="lang-ru">бар · выпивка · телефон · смена · стакан</span></span></span>
+          </div>
+        </article>
+      </div>
+      <h3 id="short-words"><span class="i18n"><span class="lang-en">Short words are exceptions</span><span class="lang-ru">Короткие слова — исключения</span></span></h3>
+        <p class="i18n i18n--block"><span class="lang-en">Short keys need extra care because they can match inside unrelated words. With case-insensitive substring matching, <em>Ann</em> also matches <em>annoyed</em>. For a short name, I use whole-word matching or a regex with explicit boundaries. <a href="regex.html#word-boundaries">Regex</a> explains word boundaries and stem matching.</span><span class="lang-ru">Короткие ключи требуют особой осторожности: они могут совпасть с частью постороннего слова. Если поиск не учитывает регистр и не требует полного совпадения, ключ <em>Лев</em> сработает и внутри слова <em>слева</em>. Для короткого имени я использую полное совпадение или регекс-ключ с явными границами. Границы слов и сопоставление основ разобраны в главе <a href="regex.html#word-boundaries">«Регексы»</a>.</span></p>
+      <div class="callout"><span class="callout-title"><span class="i18n"><span class="lang-en">Risk, not quality</span><span class="lang-ru">Риск, а не качество</span></span></span><p class="i18n i18n--block"><span class="lang-en">The tiers measure false-positive risk, not quality. A specific key can still be wrong, while a broad key can suit a short, safe entry. Judge each key by its activation frequency, context cost and effect when it fires out of place.</span><span class="lang-ru">Уровни оценивают риск ложного срабатывания, а не качество. Конкретный ключ тоже может быть неверным, а общий — подходить короткой безопасной записи. Оценивайте частоту срабатывания, расход контекста и последствия неуместной активации.</span></p></div>
+      </section>
+
+      <section id="ambient" aria-labelledby="h-ambient">
+      <h2 id="h-ambient"><span class="i18n"><span class="lang-en">How I review overly broad keys</span><span class="lang-ru">Как я проверяю слишком общие ключи</span></span></h2>
+      <hr class="rule">
+        <p class="i18n i18n--block"><span class="lang-en">A broad word is not automatically a bad key. Natural activation matters: <em>shift</em> will appear far more often in this setting than an engineered phrase like <em>handover between bartenders</em>. The question is whether repeated activation helps or merely takes space.</span><span class="lang-ru">Общее слово не обязательно будет плохим ключом. Важно, чтобы ключ срабатывал естественно: <em>смена</em> появится в этом сеттинге гораздо чаще, чем искусственная фраза вроде <em>передача дел между барменами</em>. Вопрос в том, помогает ли повторное срабатывание или лишь занимает место.</span></p>
+        <p class="i18n i18n--block"><span class="lang-en">A broad or frequently used key stays only when all four conditions are met:</span><span class="lang-ru">Слишком общий или часто встречающийся ключ остаётся только при выполнении всех четырёх условий:</span></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th><span class="i18n"><span class="lang-en">Question</span><span class="lang-ru">Вопрос</span></span></th><th><span class="i18n"><span class="lang-en">The key passes when</span><span class="lang-ru">Ключ проходит, если</span></span></th></tr></thead>
+          <tbody>
+            <tr><td><span class="i18n"><span class="lang-en"><strong>Is the entry short?</strong></span><span class="lang-ru"><strong>Запись короткая?</strong></span></span></td><td><span class="i18n"><span class="lang-en">Repeated injection will not crowd the conversation.</span><span class="lang-ru">Повторная вставка не перегрузит контекст разговора.</span></span></td></tr>
+            <tr><td><span class="i18n"><span class="lang-en"><strong>Is the entry always relevant?</strong></span><span class="lang-ru"><strong>Запись всегда уместна?</strong></span></span></td><td><span class="i18n"><span class="lang-en">The entry helps whenever this word appears in ordinary chat.</span><span class="lang-ru">Запись помогает всякий раз, когда слово появляется в обычном чате.</span></span></td></tr>
+            <tr><td><span class="i18n"><span class="lang-en"><strong>Does it improve the reply?</strong></span><span class="lang-ru"><strong>Она улучшает ответ?</strong></span></span></td><td><span class="i18n"><span class="lang-en">It adds behaviour or useful texture, not repeated trivia.</span><span class="lang-ru">Она добавляет сведения о поведении или полезные детали, а не повторяет справочную информацию.</span></span></td></tr>
+            <tr><td><span class="i18n"><span class="lang-en"><strong>Are extra activations harmless?</strong></span><span class="lang-ru"><strong>Лишние срабатывания безвредны?</strong></span></span></td><td><span class="i18n"><span class="lang-en">It cannot expose a secret, explicit material or unrelated instructions.</span><span class="lang-ru">Оно не может раскрыть секрет, откровенный контент или посторонние инструкции.</span></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+        <p class="i18n i18n--block"><span class="lang-en">If any answer is no, I remove or narrow the key. I use a second-key filter only when the entry truly needs broad coverage.</span><span class="lang-ru">Если хотя бы один ответ отрицательный, я убираю или сужаю ключ. Фильтр по второму ключу использую только тогда, когда записи действительно нужен широкий охват.</span></p>
+      <h3 id="five-message-audit"><span class="i18n"><span class="lang-en">The five-message audit</span><span class="lang-ru">Проверка на пяти сообщениях</span></span></h3>
+        <p class="i18n i18n--block"><span class="lang-en">To identify overly broad words before they become a problem, I write five ordinary messages typical of the setting, without dramatic revelations or scenes contrived around a lorebook entry.</span><span class="lang-ru">Чтобы выявить слишком общие слова до того, как они станут проблемой, я пишу пять обычных сообщений, типичных для этого сеттинга, без громких откровений и сцен, специально подогнанных под запись лорбука.</span></p>
+        <ol class="audit-messages">
+          <li><span class="i18n"><span class="lang-en">Nic puts his <strong>phone</strong> under the <strong>bar</strong> before the <strong>shift</strong>.</span><span class="lang-ru">Перед <strong>сменой</strong> Ник кладёт <strong>телефон</strong> под <strong>стойку</strong>.</span></span></li>
+          <li><span class="i18n"><span class="lang-en">Nic takes over the <strong>shift</strong> while Dez leaves his <strong>phone</strong> behind the <strong>bar</strong>.</span><span class="lang-ru">Ник принимает <strong>смену</strong>, а Дез оставляет <strong>телефон</strong> за <strong>стойкой</strong>.</span></span></li>
+          <li><span class="i18n"><span class="lang-en">Nic serves Teddy at the <strong>bar</strong> as she checks her <strong>phone</strong>.</span><span class="lang-ru">Ник обслуживает Тедди за <strong>стойкой</strong>, пока она проверяет <strong>телефон</strong>.</span></span></li>
+          <li><span class="i18n"><span class="lang-en">Nic finishes the <strong>shift</strong> behind the <strong>bar</strong>.</span><span class="lang-ru">Ник заканчивает <strong>смену</strong> за <strong>стойкой</strong>.</span></span></li>
+          <li><span class="i18n"><span class="lang-en">Nic locks away his <strong>phone</strong> and cleans the <strong>bar</strong> after the <strong>shift</strong>.</span><span class="lang-ru">После <strong>смены</strong> Ник убирает <strong>телефон</strong> в запирающийся ящик и протирает <strong>стойку</strong>.</span></span></li>
+        </ol>
+      <div class="word-tally"><span class="i18n i18n--block"><span class="lang-en"><span>bar <b>5/5</b></span><span>phone <b>4/5</b></span><span>shift <b>4/5</b></span><span>Nic <b>5/5</b></span></span><span class="lang-ru"><span>стойка <b>5/5</b></span><span>телефон <b>4/5</b></span><span>смена <b>4/5</b></span><span>Ник <b>5/5</b></span></span></span></div>
+        <p class="i18n i18n--block"><span class="lang-en">The three ordinary words need review before becoming keys. <em>Bar</em> appears too often to safely trigger a long location entry. <em>Phone</em> is incidental here and should not summon a memory by itself. <em>Shift</em> can work for a short staff-routine entry if that entry helps every time. <em>Nic</em> is different: it is the bot&rsquo;s own name, so I never use it as a key. Speaker-name scanning may also repeat it in every reply header.</span><span class="lang-ru">Три обычных слова нужно проверить до добавления в ключи. <em>Стойка</em> встречается слишком часто, чтобы безопасно активировать длинную запись о локации. <em>Телефон</em> здесь случаен и сам по себе не должен вызывать воспоминание. <em>Смена</em> может подойти короткой записи о рабочем распорядке, если та полезна при каждом срабатывании. <em>Ник</em> — другой случай: это имя самого бота, поэтому я никогда не использую его как ключ. При сканировании имён говорящих оно также может повторяться в заголовке каждого ответа.</span></p>
+      </section>
+
+      <section id="npcs" aria-labelledby="h-npcs">
+      <h2 id="h-npcs"><span class="i18n"><span class="lang-en">Names, roles, and grouped characters</span><span class="lang-ru">Имена, роли и группы персонажей</span></span></h2>
+      <hr class="rule">
+        <p class="i18n i18n--block"><span class="lang-en">An NPC portrait entry should respond to the names and roles people naturally use. I add established first names, nicknames and surnames separately; a full name alone is rarely enough.</span><span class="lang-ru">Запись-портрет NPC должна срабатывать на имена и роли, которые естественно используют в разговоре. Устоявшиеся имена, прозвища и фамилии я добавляю отдельно: одного полного имени обычно недостаточно.</span></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th><span class="i18n"><span class="lang-en">Entry</span><span class="lang-ru">Запись</span></span></th><th><span class="i18n"><span class="lang-en">Name keys</span><span class="lang-ru">Ключи по именам</span></span></th><th><span class="i18n"><span class="lang-en">Natural role keys</span><span class="lang-ru">Естественные ролевые ключи</span></span></th></tr></thead>
+          <tbody>
+            <tr><td><span class="i18n"><span class="lang-en"><strong>Odile Cross</strong></span><span class="lang-ru"><strong>Одиль Кросс</strong></span></span></td><td><span class="i18n"><span class="lang-en"><code>Odile</code> · <code>Cross</code></span><span class="lang-ru"><code>Одиль</code> · <code>Кросс</code></span></span></td><td><span class="i18n"><span class="lang-en"><code>owner</code> · <code>boss</code> · <code>landlady</code></span><span class="lang-ru"><code>владелица</code> · <code>босс</code> · <code>хозяйка</code></span></span></td></tr>
+            <tr><td><span class="i18n"><span class="lang-en"><strong>Dez Okonkwo</strong></span><span class="lang-ru"><strong>Дез Оконкво</strong></span></span></td><td><span class="i18n"><span class="lang-en"><code>Dez</code> · <code>Okonkwo</code></span><span class="lang-ru"><code>Дез</code> · <code>Оконкво</code></span></span></td><td><span class="i18n"><span class="lang-en"><code>bartender</code></span><span class="lang-ru"><code>бармен</code></span></span></td></tr>
+            <tr><td><span class="i18n"><span class="lang-en"><strong>Marisa</strong></span><span class="lang-ru"><strong>Мариса</strong></span></span></td><td><span class="i18n"><span class="lang-en"><code>Marisa</code></span><span class="lang-ru"><code>Мариса</code></span></span></td><td><span class="i18n"><span class="lang-en"><code>sister</code></span><span class="lang-ru"><code>сестра</code></span></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+        <p class="i18n i18n--block"><span class="lang-en">Role keys help when someone is mentioned without a name. <em>Landlady</em> can identify Odile; <em>woman</em> cannot.</span><span class="lang-ru">Ролевые ключи помогают, когда персонажа упоминают без имени. <em>Хозяйка</em> может указывать на Одиль, а <em>женщина</em> — нет.</span></p>
+        <p class="i18n i18n--block"><span class="lang-en">The table shows candidate wording, not finished regex. Add boundaries or variants only after the words pass this relevance test; <a href="regex.html#h-building">Regex</a> covers the syntax.</span><span class="lang-ru">В таблице показаны варианты формулировок, а не готовые регексы. Добавляйте границы и варианты только после того, как слова пройдут проверку на уместность; синтаксис разобран в главе <a href="regex.html#h-building">«Регексы»</a>.</span></p>
+      <h3 id="grouped-people"><span class="i18n"><span class="lang-en">Grouped characters</span><span class="lang-ru">Группы персонажей</span></span></h3>
+        <p class="i18n i18n--block"><span class="lang-en">When several minor characters share one entry, I include each person&rsquo;s names plus group terms that should activate the whole entry. A staff entry can answer to <em>Dez</em>, <em>Okonkwo</em> and <em>staff</em>. If a minor character later gets a separate entry, I move their personal keys to it.</span><span class="lang-ru">Когда одна запись описывает нескольких второстепенных персонажей, я включаю имена каждого и групповые термины, при которых должна срабатывать запись обо всей группе. Запись о персонале может срабатывать на <em>Дез</em>, <em>Оконкво</em> и <em>персонал</em>. Если позже персонаж получает отдельную запись, я переношу туда его личные ключи.</span></p>
+      <div class="callout callout--warn"><span class="callout-title"><span class="i18n"><span class="lang-en">Main names stay out</span><span class="lang-ru">Главные имена не используются</span></span></span><p class="i18n i18n--block"><span class="lang-en">The bot&rsquo;s first name and surname are never keys in my lorebooks. The same applies to the active persona&rsquo;s first name and surname, represented by <code>{{user}}</code>. Speaker-name scanning can repeat them in every reply header. Even in family entries tied to the bot or persona, I avoid their surnames and prefer relationship terms such as <em>sister</em>, <em>father</em> or <em>family</em>. This restriction does not apply to NPC names, although NPC names still need collision checks.</span><span class="lang-ru">Имя и фамилия самого бота никогда не становятся ключами в моих лорбуках. То же относится к имени и фамилии активной персоны, которые подставляются через <code>{{user}}</code>. При сканировании имён говорящих они могут повторяться в заголовке каждого ответа. Даже в семейных записях бота или персоны я избегаю их фамилий и предпочитаю слова о родстве: <em>сестра</em>, <em>отец</em>, <em>семья</em>. На имена NPC это ограничение не распространяется, хотя их всё равно нужно проверять на коллизии.</span></p></div>
+      </section>
+
+      <section id="collisions" aria-labelledby="h-collisions">
+      <h2 id="h-collisions"><span class="i18n"><span class="lang-en">Checking shared keys</span><span class="lang-ru">Проверка общих ключей</span></span></h2>
+      <hr class="rule">
+        <p class="i18n i18n--block"><span class="lang-en">A key may fit one entry but still cause problems elsewhere. A <strong>collision</strong> occurs when several entries share it and activate together. That overlap remains only when all resulting entries help the same scene.</span><span class="lang-ru">Ключ может подходить одной записи, но создавать проблемы в других. <strong>Коллизия</strong> возникает, когда несколько записей используют один ключ и срабатывают вместе. Такое пересечение сохраняется, только если все эти записи помогают одной сцене.</span></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th><span class="i18n"><span class="lang-en">Shared key</span><span class="lang-ru">Общий ключ</span></span></th><th><span class="i18n"><span class="lang-en">Entries that fire</span><span class="lang-ru">Какие записи срабатывают</span></span></th><th><span class="i18n"><span class="lang-en">Verdict</span><span class="lang-ru">Решение</span></span></th></tr></thead>
+          <tbody>
+            <tr><td><code>Lamplighter</code></td><td><span class="i18n"><span class="lang-en">The location + the bar-staff group</span><span class="lang-ru">Локация + группа персонала бара</span></span></td><td><span class="i18n"><span class="lang-en"><strong>Keep.</strong> Both entries help in a scene set there.</span><span class="lang-ru"><strong>Оставить.</strong> Обе записи полезны для сцены, происходящей там.</span></span></td></tr>
+            <tr><td><span class="i18n"><span class="lang-en"><code>sister</code></span><span class="lang-ru"><code>сестра</code></span></span></td><td><span class="i18n"><span class="lang-en">Marisa's portrait + the hidden-letter secret</span><span class="lang-ru">Портрет Марисы + секрет о скрытых письмах</span></span></td><td><span class="i18n"><span class="lang-en"><strong>Review.</strong> Keep only if both entries help whenever the family relationship comes up.</span><span class="lang-ru"><strong>Проверить.</strong> Оставить, только если обе записи полезны при каждом упоминании родства.</span></span></td></tr>
+            <tr><td><code>phone</code></td><td><span class="i18n"><span class="lang-en">A missed-call event + an unrelated secret about the till</span><span class="lang-ru">Событие с пропущенным звонком + не связанный с ним секрет о кассе</span></span></td><td><span class="i18n"><span class="lang-en"><strong>Fix.</strong> Remove it from both and key each entry to what actually matters.</span><span class="lang-ru"><strong>Исправить.</strong> Убрать из обеих и привязать каждую запись к тому, что действительно важно.</span></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+        <p class="i18n i18n--block"><span class="lang-en">My audit is mechanical: I collect every key, group identical ones, and inspect every group used by more than one entry. If those entries improve the same scene, I keep the shared activation. If not, the most useful entry keeps the key, and I remove, replace or filter it in the others. This is separate from checking whether a key fits one entry: the collision audit checks its effect across the whole lorebook.</span><span class="lang-ru">Моя проверка простая: я собираю все ключи, группирую одинаковые и просматриваю каждую группу, используемую в нескольких записях. Если эти записи помогают одной сцене, я сохраняю совместное срабатывание. Если нет, ключ остаётся у самой полезной записи, а в остальных я его убираю, заменяю или дополняю фильтром. Это отдельная проверка: здесь важно влияние ключа на весь лорбук, а не только его уместность в одной записи.</span></p>
+        <p class="i18n i18n--block"><span class="lang-en">Choosing the words is a judgement call. Making each key match exactly the intended text is the technical half, which the next chapter, <a href="regex.html">Regex</a>, covers.</span><span class="lang-ru">Выбор слов требует авторской оценки. Настроить каждый ключ так, чтобы он точно совпадал с нужным текстом, — техническая задача; ей посвящена следующая глава, <a href="regex.html">«Регексы»</a>.</span></p>
+      </section>
+
+<nav class="pager" aria-label="Chapter navigation" data-label-ru="Навигация по главам">
+      <a class="prev" href="mechanics.html"><span class="dir i18n"><span class="lang-en">Previous</span><span class="lang-ru">Назад</span></span><span class="name i18n"><span class="lang-en">Mechanics</span><span class="lang-ru">Механика</span></span></a>
+      <a class="next" href="regex.html"><span class="dir i18n"><span class="lang-en">Next</span><span class="lang-ru">Далее</span></span><span class="name i18n"><span class="lang-en">Regex</span><span class="lang-ru">Регексы</span></span></a>
+    </nav>
+    </div>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <svg class="footer-clover" viewBox="0 0 200 240" fill="currentColor" aria-hidden="true"><g transform="rotate(0 100 100)"><path d="M100 100C100 72 80 40 68 40C52 40 50 60 58 76C64 88 84 98 100 100Z"/><path d="M100 100C100 72 120 40 132 40C148 40 150 60 142 76C136 88 116 98 100 100Z"/></g><g transform="rotate(90 100 100)"><path d="M100 100C100 72 80 40 68 40C52 40 50 60 58 76C64 88 84 98 100 100Z"/><path d="M100 100C100 72 120 40 132 40C148 40 150 60 142 76C136 88 116 98 100 100Z"/></g><g transform="rotate(180 100 100)"><path d="M100 100C100 72 80 40 68 40C52 40 50 60 58 76C64 88 84 98 100 100Z"/><path d="M100 100C100 72 120 40 132 40C148 40 150 60 142 76C136 88 116 98 100 100Z"/></g><g transform="rotate(270 100 100)"><path d="M100 100C100 72 80 40 68 40C52 40 50 60 58 76C64 88 84 98 100 100Z"/><path d="M100 100C100 72 120 40 132 40C148 40 150 60 142 76C136 88 116 98 100 100Z"/></g><path d="M97 108Q92 148 90 190Q89 200 100 200Q111 200 110 190Q108 148 103 108Z" opacity="0.5"/></svg>
+  <p class="footer-title">The Lorebook Compendium</p>
+  <p class="footer-text">
+    <span class="i18n"><span class="lang-en">written by</span><span class="lang-ru">автор</span></span>
+    <a href="https://janitorai.com/profiles/895c6c07-6a53-4420-bff5-b874db870b32_profile-of-aceenvw" target="_blank" rel="noopener noreferrer external">aceenvw</a>
+  </p>
+  <p class="footer-meta"><a href="archive.html"><span class="i18n"><span class="lang-en">Archive</span><span class="lang-ru">Архив</span></span></a></p>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

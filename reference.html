@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>(function(){var t,l;try{t=localStorage.getItem('ace-lc-theme')}catch(e){}if(!t){try{t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'}catch(e){t='light'}}document.documentElement.setAttribute('data-theme',t);try{l=localStorage.getItem('ace-lc-lang')}catch(e){}if(!l)l='en';document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; script-src 'self' 'sha256-k0ZV62wF+JSZREr890Ib63/PFbegl7l9/uZWp34oCj8='; base-uri 'none'; form-action 'none'; frame-ancestors 'none';">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Reference — The Lorebook Compendium</title>
+<meta name="description" content="Troubleshooting, glossary, and further reading.">
+<meta property="og:title" content="Reference — The Lorebook Compendium">
+<meta property="og:description" content="Troubleshooting, glossary, and further reading.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<a href="#main" class="sr-only"><span class="i18n"><span class="lang-en">Skip to content</span><span class="lang-ru">Перейти к содержанию</span></span></a>
+
+<nav class="nav" aria-label="Primary" data-label-ru="Основная навигация">
+  <a href="index.html" class="nav-logo">
+    <svg class="nav-logo-icon" viewBox="0 0 200 240" fill="currentColor" aria-hidden="true"><g transform="rotate(0 100 100)"><path d="M100 100C100 72 80 40 68 40C52 40 50 60 58 76C64 88 84 98 100 100Z"/><path d="M100 100C100 72 120 40 132 40C148 40 150 60 142 76C136 88 116 98 100 100Z"/></g><g transform="rotate(90 100 100)"><path d="M100 100C100 72 80 40 68 40C52 40 50 60 58 76C64 88 84 98 100 100Z"/><path d="M100 100C100 72 120 40 132 40C148 40 150 60 142 76C136 88 116 98 100 100Z"/></g><g transform="rotate(180 100 100)"><path d="M100 100C100 72 80 40 68 40C52 40 50 60 58 76C64 88 84 98 100 100Z"/><path d="M100 100C100 72 120 40 132 40C148 40 150 60 142 76C136 88 116 98 100 100Z"/></g><g transform="rotate(270 100 100)"><path d="M100 100C100 72 80 40 68 40C52 40 50 60 58 76C64 88 84 98 100 100Z"/><path d="M100 100C100 72 120 40 132 40C148 40 150 60 142 76C136 88 116 98 100 100Z"/></g><path d="M97 108Q92 148 90 190Q89 200 100 200Q111 200 110 190Q108 148 103 108Z" opacity="0.5"/></svg>
+    <span class="nav-logo-text">Lorebook Compendium</span>
+  </a>
+  <div class="nav-center">
+        <a href="index.html" class="nav-link"><span class="i18n"><span class="lang-en">Home</span><span class="lang-ru">Главная</span></span></a>
+    <a href="foundations.html" class="nav-link"><span class="i18n"><span class="lang-en">Foundations</span><span class="lang-ru">Основы</span></span></a>
+    <a href="architecture.html" class="nav-link"><span class="i18n"><span class="lang-en">Architecture</span><span class="lang-ru">Структура</span></span></a>
+    <a href="writing.html" class="nav-link"><span class="i18n"><span class="lang-en">Writing</span><span class="lang-ru">Текст</span></span></a>
+    <a href="mechanics.html" class="nav-link"><span class="i18n"><span class="lang-en">Mechanics</span><span class="lang-ru">Механика</span></span></a>
+    <a href="keywords.html" class="nav-link"><span class="i18n"><span class="lang-en">Keywords</span><span class="lang-ru">Ключи</span></span></a>
+    <a href="regex.html" class="nav-link"><span class="i18n"><span class="lang-en">Regex</span><span class="lang-ru">Регексы</span></span></a>
+    <a href="gating.html" class="nav-link"><span class="i18n"><span class="lang-en">Gating</span><span class="lang-ru">Гейтинг</span></span></a>
+    <a href="reference.html" class="nav-link active" aria-current="page"><span class="i18n"><span class="lang-en">Reference</span><span class="lang-ru">Справочник</span></span></a>
+  </div>
+  <div class="nav-right">
+    <a href="https://janitorai.com/profiles/895c6c07-6a53-4420-bff5-b874db870b32_profile-of-aceenvw" class="nav-author" target="_blank" rel="noopener noreferrer external">aceenvw</a>
+    <button class="icon-btn lang-toggle" id="langToggle" type="button" aria-label="Switch language">
+      <span class="i18n"><span class="lang-en">RU</span><span class="lang-ru">EN</span></span>
+    </button>
+    <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Toggle colour theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+    <button class="nav-burger" id="navBurger" type="button" aria-label="Menu" data-label-ru="Меню" aria-expanded="false" aria-controls="navMobile">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<nav class="nav-mobile" id="navMobile" aria-label="Mobile primary" data-label-ru="Основная мобильная навигация">
+    <a href="index.html"><span class="i18n"><span class="lang-en">Home</span><span class="lang-ru">Главная</span></span></a>
+  <a href="foundations.html"><span class="i18n"><span class="lang-en">Foundations</span><span class="lang-ru">Основы</span></span></a>
+  <a href="architecture.html"><span class="i18n"><span class="lang-en">Architecture</span><span class="lang-ru">Структура</span></span></a>
+  <a href="writing.html"><span class="i18n"><span class="lang-en">Writing</span><span class="lang-ru">Текст</span></span></a>
+  <a href="mechanics.html"><span class="i18n"><span class="lang-en">Mechanics</span><span class="lang-ru">Механика</span></span></a>
+  <a href="keywords.html"><span class="i18n"><span class="lang-en">Keywords</span><span class="lang-ru">Ключи</span></span></a>
+  <a href="regex.html"><span class="i18n"><span class="lang-en">Regex</span><span class="lang-ru">Регексы</span></span></a>
+  <a href="gating.html"><span class="i18n"><span class="lang-en">Gating</span><span class="lang-ru">Гейтинг</span></span></a>
+  <a href="reference.html" class="active" aria-current="page"><span class="i18n"><span class="lang-en">Reference</span><span class="lang-ru">Справочник</span></span></a>
+</nav>
+
+
+<dialog class="character-gallery" id="characterGallery" aria-labelledby="characterGalleryTitle">
+  <div class="character-gallery-header">
+    <h2 id="characterGalleryTitle"><span class="i18n"><span class="lang-en">Meet the main characters from the examples</span><span class="lang-ru">Главные персонажи из примеров</span></span></h2>
+    <form method="dialog">
+      <button class="character-gallery-close" type="submit" aria-label="Close character gallery" data-label-ru="Закрыть галерею персонажей">×</button>
+    </form>
+  </div>
+  <div class="character-gallery-grid">
+      <figure class="character-card"><img data-src="assets/nic-01.webp" alt="" width="640" height="1147" loading="lazy" decoding="async"><figcaption class="character-card-caption"><span class="i18n i18n--block"><span class="lang-en"><strong>Nic Ferreira</strong><small>bot character · <code>{{char}}</code></small></span><span class="lang-ru"><strong>Ник Феррейра</strong><small>персонаж бота · <code>{{char}}</code></small></span></span></figcaption></figure>
+      <figure class="character-card"><img data-src="assets/nic-02.webp" alt="" width="640" height="1147" loading="lazy" decoding="async"><figcaption class="character-card-caption"><span class="i18n i18n--block"><span class="lang-en"><strong>Nic Ferreira</strong><small>bot character · <code>{{char}}</code></small></span><span class="lang-ru"><strong>Ник Феррейра</strong><small>персонаж бота · <code>{{char}}</code></small></span></span></figcaption></figure>
+      <figure class="character-card"><img data-src="assets/nic-03.webp" alt="" width="640" height="1147" loading="lazy" decoding="async"><figcaption class="character-card-caption"><span class="i18n i18n--block"><span class="lang-en"><strong>Nic Ferreira</strong><small>bot character · <code>{{char}}</code></small></span><span class="lang-ru"><strong>Ник Феррейра</strong><small>персонаж бота · <code>{{char}}</code></small></span></span></figcaption></figure>
+      <figure class="character-card"><img data-src="assets/nic-04.webp" alt="" width="640" height="1147" loading="lazy" decoding="async"><figcaption class="character-card-caption"><span class="i18n i18n--block"><span class="lang-en"><strong>Nic Ferreira</strong><small>bot character · <code>{{char}}</code></small></span><span class="lang-ru"><strong>Ник Феррейра</strong><small>персонаж бота · <code>{{char}}</code></small></span></span></figcaption></figure>
+      <figure class="character-card"><img data-src="assets/nic-05.webp" alt="" width="640" height="1147" loading="lazy" decoding="async"><figcaption class="character-card-caption"><span class="i18n i18n--block"><span class="lang-en"><strong>Nic Ferreira</strong><small>bot character · <code>{{char}}</code></small></span><span class="lang-ru"><strong>Ник Феррейра</strong><small>персонаж бота · <code>{{char}}</code></small></span></span></figcaption></figure>
+      <figure class="character-card"><img data-src="assets/teddy-01.webp" alt="" width="640" height="1147" loading="lazy" decoding="async"><figcaption class="character-card-caption"><span class="i18n i18n--block"><span class="lang-en"><strong>Teddy Rusk</strong><small>user persona · <code>{{user}}</code></small></span><span class="lang-ru"><strong>Тедди Раск</strong><small>персона юзера · <code>{{user}}</code></small></span></span></figcaption></figure>
+      <figure class="character-card"><img data-src="assets/teddy-02.webp" alt="" width="640" height="1147" loading="lazy" decoding="async"><figcaption class="character-card-caption"><span class="i18n i18n--block"><span class="lang-en"><strong>Teddy Rusk</strong><small>user persona · <code>{{user}}</code></small></span><span class="lang-ru"><strong>Тедди Раск</strong><small>персона юзера · <code>{{user}}</code></small></span></span></figcaption></figure>
+      <figure class="character-card"><img data-src="assets/teddy-03.webp" alt="" width="640" height="1147" loading="lazy" decoding="async"><figcaption class="character-card-caption"><span class="i18n i18n--block"><span class="lang-en"><strong>Teddy Rusk</strong><small>user persona · <code>{{user}}</code></small></span><span class="lang-ru"><strong>Тедди Раск</strong><small>персона юзера · <code>{{user}}</code></small></span></span></figcaption></figure>
+      <figure class="character-card"><img data-src="assets/teddy-04.webp" alt="" width="640" height="1147" loading="lazy" decoding="async"><figcaption class="character-card-caption"><span class="i18n i18n--block"><span class="lang-en"><strong>Teddy Rusk</strong><small>user persona · <code>{{user}}</code></small></span><span class="lang-ru"><strong>Тедди Раск</strong><small>персона юзера · <code>{{user}}</code></small></span></span></figcaption></figure>
+      <figure class="character-card"><img data-src="assets/teddy-05.webp" alt="" width="640" height="1147" loading="lazy" decoding="async"><figcaption class="character-card-caption"><span class="i18n i18n--block"><span class="lang-en"><strong>Teddy Rusk</strong><small>user persona · <code>{{user}}</code></small></span><span class="lang-ru"><strong>Тедди Раск</strong><small>персона юзера · <code>{{user}}</code></small></span></span></figcaption></figure>
+      <figure class="character-card"><img data-src="assets/nic-teddy-01.webp" alt="" width="640" height="1147" loading="lazy" decoding="async"><figcaption class="character-card-caption"><span class="i18n i18n--block"><span class="lang-en"><strong>Nic Ferreira &amp; Teddy Rusk</strong><small><code>{{char}}</code> &amp; <code>{{user}}</code></small></span><span class="lang-ru"><strong>Ник Феррейра и Тедди Раск</strong><small><code>{{char}}</code> и <code>{{user}}</code></small></span></span></figcaption></figure>
+      <figure class="character-card"><img data-src="assets/nic-teddy-02.webp" alt="" width="640" height="1147" loading="lazy" decoding="async"><figcaption class="character-card-caption"><span class="i18n i18n--block"><span class="lang-en"><strong>Nic Ferreira &amp; Teddy Rusk</strong><small><code>{{char}}</code> &amp; <code>{{user}}</code></small></span><span class="lang-ru"><strong>Ник Феррейра и Тедди Раск</strong><small><code>{{char}}</code> и <code>{{user}}</code></small></span></span></figcaption></figure>
+      <figure class="character-card"><img data-src="assets/nic-teddy-03.webp" alt="" width="640" height="1147" loading="lazy" decoding="async"><figcaption class="character-card-caption"><span class="i18n i18n--block"><span class="lang-en"><strong>Nic Ferreira &amp; Teddy Rusk</strong><small><code>{{char}}</code> &amp; <code>{{user}}</code></small></span><span class="lang-ru"><strong>Ник Феррейра и Тедди Раск</strong><small><code>{{char}}</code> и <code>{{user}}</code></small></span></span></figcaption></figure>
+      <figure class="character-card"><img data-src="assets/nic-teddy-04.webp" alt="" width="640" height="1147" loading="lazy" decoding="async"><figcaption class="character-card-caption"><span class="i18n i18n--block"><span class="lang-en"><strong>Nic Ferreira &amp; Teddy Rusk</strong><small><code>{{char}}</code> &amp; <code>{{user}}</code></small></span><span class="lang-ru"><strong>Ник Феррейра и Тедди Раск</strong><small><code>{{char}}</code> и <code>{{user}}</code></small></span></span></figcaption></figure>
+      <figure class="character-card"><img data-src="assets/nic-teddy-05.webp" alt="" width="640" height="1147" loading="lazy" decoding="async"><figcaption class="character-card-caption"><span class="i18n i18n--block"><span class="lang-en"><strong>Nic Ferreira &amp; Teddy Rusk</strong><small><code>{{char}}</code> &amp; <code>{{user}}</code></small></span><span class="lang-ru"><strong>Ник Феррейра и Тедди Раск</strong><small><code>{{char}}</code> и <code>{{user}}</code></small></span></span></figcaption></figure>
+      <figure class="character-card"><img data-src="assets/nic-teddy-06.webp" alt="" width="640" height="1147" loading="lazy" decoding="async"><figcaption class="character-card-caption"><span class="i18n i18n--block"><span class="lang-en"><strong>Nic Ferreira &amp; Teddy Rusk</strong><small><code>{{char}}</code> &amp; <code>{{user}}</code></small></span><span class="lang-ru"><strong>Ник Феррейра и Тедди Раск</strong><small><code>{{char}}</code> и <code>{{user}}</code></small></span></span></figcaption></figure>
+  </div>
+</dialog>
+
+
+<main class="page-content" id="main">
+
+  <header class="page-header page-header--characters">
+    <div class="container">
+      <span class="t-kicker"><span class="i18n"><span class="lang-en">Chapter 08</span><span class="lang-ru">Глава 08</span></span></span>
+      <h1 class="page-title"><span class="i18n"><span class="lang-en">Reference</span><span class="lang-ru">Справочник</span></span></h1>
+      <p class="page-lead i18n i18n--block"><span class="lang-en">A short route from a familiar problem to the next useful check, followed by the terms and links used across the guide.</span><span class="lang-ru">Краткие шаги для решения типичных проблем, а также термины и ссылки, используемые во всём руководстве.</span></p>
+      <div class="page-header-actions"><button class="character-gallery-trigger" type="button" data-gallery-open aria-haspopup="dialog" aria-controls="characterGallery"><span class="i18n"><span class="lang-en">Meet Nic &amp; Teddy</span><span class="lang-ru">Ник и Тедди</span></span></button></div>
+    </div>
+  </header>
+
+  <div class="character-rails">
+    <aside class="character-rail character-rail--left" aria-label="Featured character" data-label-ru="Персонаж из примеров">
+      <figure class="character-card character-card--rail"><button class="character-card-open" type="button" data-gallery-open aria-haspopup="dialog" aria-controls="characterGallery" aria-label="Open character gallery: Nic Ferreira and Teddy Rusk" data-label-ru="Открыть галерею персонажей: Ник Феррейра и Тедди Раск"><img src="assets/nic-teddy-05.webp" alt="Nic Ferreira and Teddy Rusk" data-alt-ru="Ник Феррейра и Тедди Раск" width="640" height="1147" loading="lazy" decoding="async"></button><figcaption class="character-card-caption"><span class="i18n i18n--block"><span class="lang-en"><strong>Nic Ferreira &amp; Teddy Rusk</strong><small><code>{{char}}</code> &amp; <code>{{user}}</code></small></span><span class="lang-ru"><strong>Ник Феррейра и Тедди Раск</strong><small><code>{{char}}</code> и <code>{{user}}</code></small></span></span></figcaption></figure>
+    </aside>
+    <aside class="character-rail character-rail--right" aria-label="Featured character" data-label-ru="Персонаж из примеров">
+      <figure class="character-card character-card--rail"><button class="character-card-open" type="button" data-gallery-open aria-haspopup="dialog" aria-controls="characterGallery" aria-label="Open character gallery: Nic Ferreira and Teddy Rusk" data-label-ru="Открыть галерею персонажей: Ник Феррейра и Тедди Раск"><img src="assets/nic-teddy-06.webp" alt="Nic Ferreira and Teddy Rusk" data-alt-ru="Ник Феррейра и Тедди Раск" width="640" height="1147" loading="lazy" decoding="async"></button><figcaption class="character-card-caption"><span class="i18n i18n--block"><span class="lang-en"><strong>Nic Ferreira &amp; Teddy Rusk</strong><small><code>{{char}}</code> &amp; <code>{{user}}</code></small></span><span class="lang-ru"><strong>Ник Феррейра и Тедди Раск</strong><small><code>{{char}}</code> и <code>{{user}}</code></small></span></span></figcaption></figure>
+    </aside>
+  </div>
+
+  <nav class="section-index" aria-label="On this page" data-label-ru="На этой странице">
+    <div class="container section-index-inner">
+      <span class="section-index-label"><span class="i18n"><span class="lang-en">On this page</span><span class="lang-ru">На этой странице</span></span></span>
+        <a href="#h-troubleshooting"><span class="i18n"><span class="lang-en">Troubleshooting</span><span class="lang-ru">Решение проблем</span></span></a>
+        <a href="#h-glossary"><span class="i18n"><span class="lang-en">Glossary</span><span class="lang-ru">Глоссарий</span></span></a>
+        <a href="#h-further-reading"><span class="i18n"><span class="lang-en">Further reading</span><span class="lang-ru">Что читать дальше</span></span></a>
+    </div>
+  </nav>
+  <div class="page-body">
+    <div class="container container--narrow prose">
+
+      <section id="troubleshooting" aria-labelledby="h-troubleshooting">
+      <h2 id="h-troubleshooting"><span class="i18n"><span class="lang-en">Troubleshooting</span><span class="lang-ru">Решение проблем</span></span></h2>
+      <hr class="rule">
+        <p class="i18n i18n--block"><span class="lang-en">Start with the smallest check that separates one cause from another; each fix links to the relevant explanation.</span><span class="lang-ru">Начните с самой простой проверки, которая позволяет отличить одну причину от другой; каждый пункт ведёт к соответствующему объяснению.</span></p>
+      <div class="accordion">
+        <details class="acc-item">
+          <summary><span class="i18n"><span class="lang-en">An entry never fires</span><span class="lang-ru">Запись никогда не срабатывает</span></span></summary>
+          <div class="acc-body">
+        <p class="i18n i18n--block"><span class="lang-en"><strong>Check:</strong> With the entry enabled, send a plain message containing one exact key, then repeat the test with another key from the same entry.</span><span class="lang-ru"><strong>Проверка:</strong> Включите запись, отправьте обычное сообщение с одним ключом в точном написании, а затем повторите проверку с другим ключом той же записи.</span></p>
+            <div class="acc-fix">
+              <p class="i18n i18n--block"><span class="lang-en"><strong>Next:</strong> If another key works, check the failing one with <a href="regex.html#h-testing">the regex test</a> and correct its backslashes or special characters. If none work, recreate the entry with one plain key and test it before restoring its other settings.</span><span class="lang-ru"><strong>Дальше:</strong> Если другой ключ срабатывает, проведите для проблемного ключа <a href="regex.html#h-testing">проверку регекса</a> и исправьте обратные слэши или специальные символы. Если не работает ни один ключ, создайте запись заново с одним простым ключом и проверьте её, прежде чем возвращать остальные настройки.</span></p>
+            </div>
+          </div>
+        </details>
+        <details class="acc-item">
+          <summary><span class="i18n"><span class="lang-en">An entry fires too often</span><span class="lang-ru">Запись срабатывает слишком часто</span></span></summary>
+          <div class="acc-body">
+        <p class="i18n i18n--block"><span class="lang-en"><strong>Check:</strong> First confirm that the entry does not have Constant status (the blue circle). Then test the broadest key in an ordinary message unrelated to the entry.</span><span class="lang-ru"><strong>Проверка:</strong> Сначала убедитесь, что у записи не выбран статус <em>Постоянная</em> (синий кружок). Затем проверьте самый общий ключ в обычном сообщении, не связанном с этой записью.</span></p>
+            <div class="acc-fix">
+              <p class="i18n i18n--block"><span class="lang-en"><strong>Next:</strong> If the entry activates, replace that key with a narrower standalone word or proper name. Use a phrase only when specificity or safe gating requires one; see <a href="keywords.html#h-ambient">overly broad keys</a>.</span><span class="lang-ru"><strong>Дальше:</strong> Если запись срабатывает, замените ключ более точным отдельным словом или именем собственным. Используйте фразу только тогда, когда она нужна для точности или безопасного гейтинга; см. рекомендации по <a href="keywords.html#h-ambient">слишком общим ключам</a>.</span></p>
+            </div>
+          </div>
+        </details>
+        <details class="acc-item">
+          <summary><span class="i18n"><span class="lang-en">Sensitive material appears too early</span><span class="lang-ru">Чувствительный материал появляется слишком рано</span></span></summary>
+          <div class="acc-body">
+        <p class="i18n i18n--block"><span class="lang-en"><strong>Check:</strong> Check whether the hidden information appears in the character card instead of only in a gated entry.</span><span class="lang-ru"><strong>Проверка:</strong> Проверьте, не указана ли скрытая информация в карточке персонажа вместо записи с условиями активации.</span></p>
+            <div class="acc-fix">
+              <p class="i18n i18n--block"><span class="lang-en"><strong>Next:</strong> Remove it from the card and keep it only in the gated entry; see <a href="gating.html#h-principle">Gating</a>.</span><span class="lang-ru"><strong>Дальше:</strong> Удалите её из карточки и оставьте только в записи с условиями активации; см. главу <a href="gating.html#h-principle">«Гейтинг»</a>.</span></p>
+            </div>
+          </div>
+        </details>
+        <details class="acc-item">
+          <summary><span class="i18n"><span class="lang-en">Expected lore disappears</span><span class="lang-ru">Нужный лор пропадает</span></span></summary>
+          <div class="acc-body">
+        <p class="i18n i18n--block"><span class="lang-en"><strong>Check:</strong> Check whether the entry disappears only when many other entries activate at the same time.</span><span class="lang-ru"><strong>Проверка:</strong> Проверьте, пропадает ли запись только тогда, когда одновременно срабатывает много других записей.</span></p>
+            <div class="acc-fix">
+              <p class="i18n i18n--block"><span class="lang-en"><strong>Next:</strong> Reduce unnecessary activations using the <a href="mechanics.html#h-budget">budget explanation</a> before adding more text.</span><span class="lang-ru"><strong>Дальше:</strong> Прежде чем добавлять текст, сократите лишние срабатывания с помощью раздела о <a href="mechanics.html#h-budget">бюджете</a>.</span></p>
+            </div>
+          </div>
+        </details>
+        <details class="acc-item">
+          <summary><span class="i18n"><span class="lang-en">Old chat events disappear</span><span class="lang-ru">Пропадают давние события чата</span></span></summary>
+          <div class="acc-body">
+        <p class="i18n i18n--block"><span class="lang-en"><strong>Check:</strong> Check whether the missing information comes from old chat history rather than a lorebook entry.</span><span class="lang-ru"><strong>Проверка:</strong> Проверьте, относятся ли пропавшие сведения к давней истории чата, а не к записи лорбука.</span></p>
+            <div class="acc-fix">
+              <p class="i18n i18n--block"><span class="lang-en"><strong>Next:</strong> In SillyTavern, <a href="https://github.com/aikohanasaki/SillyTavern-MemoryBooks" target="_blank" rel="noopener noreferrer external">Memory Books</a> can automatically turn completed scenes into summarized lorebook memories. In JanitorAI, keep a short, updated summary in the chat&rsquo;s dedicated summary field.</span><span class="lang-ru"><strong>Дальше:</strong> В SillyTavern расширение <a href="https://github.com/aikohanasaki/SillyTavern-MemoryBooks" target="_blank" rel="noopener noreferrer external">Memory Books</a> может автоматически превращать завершённые сцены в краткие записи-воспоминания. В JanitorAI можно вести короткое обновляемое саммари в специальном поле для сводки чата.</span></p>
+            </div>
+          </div>
+        </details>
+        <details class="acc-item">
+          <summary><span class="i18n"><span class="lang-en">A location does not activate from Scenario</span><span class="lang-ru">Локация не активируется из Scenario</span></span></summary>
+          <div class="acc-body">
+        <p class="i18n i18n--block"><span class="lang-en"><strong>Check:</strong> With Scenario matching enabled, check whether the location name exactly matches the entry key.</span><span class="lang-ru"><strong>Проверка:</strong> Включите проверку поля Scenario и убедитесь, что название локации полностью совпадает с ключом записи.</span></p>
+            <div class="acc-fix">
+              <p class="i18n i18n--block"><span class="lang-en"><strong>Next:</strong> Make the names identical; <a href="mechanics.html#h-scenario">matching sources</a> explains how Scenario can activate an entry before the name appears in chat.</span><span class="lang-ru"><strong>Дальше:</strong> Исправьте название или ключ, чтобы они совпадали; в разделе об <a href="mechanics.html#h-scenario">источниках совпадений</a> объясняется, как Scenario может активировать запись до упоминания названия в чате.</span></p>
+            </div>
+          </div>
+        </details>
+        <details class="acc-item">
+          <summary><span class="i18n"><span class="lang-en">An import fails</span><span class="lang-ru">Импорт завершается ошибкой</span></span></summary>
+          <div class="acc-body">
+        <p class="i18n i18n--block"><span class="lang-en"><strong>Check:</strong> Validate the file as JSON before changing its fields or content.</span><span class="lang-ru"><strong>Проверка:</strong> Проверьте синтаксис файла как JSON, прежде чем менять его поля или содержимое.</span></p>
+            <div class="acc-fix">
+              <p class="i18n i18n--block"><span class="lang-en"><strong>Next:</strong> Fix the first syntax error. If the JSON is valid, retry with the destination platform&rsquo;s documented format.</span><span class="lang-ru"><strong>Дальше:</strong> Исправьте первую синтаксическую ошибку. Если JSON корректен, повторите импорт в формате из документации целевой платформы.</span></p>
+            </div>
+          </div>
+        </details>
+      </div>
+      </section>
+
+      <section id="glossary" aria-labelledby="h-glossary">
+      <h2 id="h-glossary"><span class="i18n"><span class="lang-en">Glossary</span><span class="lang-ru">Глоссарий</span></span></h2>
+      <hr class="rule">
+        <p class="i18n i18n--block"><span class="lang-en">These are the meanings used throughout this guide. The linked chapters carry the examples and platform-specific details.</span><span class="lang-ru">Ниже приведены значения терминов, используемые в этом руководстве. Примеры и сведения об особенностях отдельных платформ приведены в соответствующих главах по ссылкам.</span></p>
+      <dl class="glossary">
+        <dt><span class="i18n"><span class="lang-en">Character card</span><span class="lang-ru">Карточка персонажа</span></span></dt>
+        <dd><span class="i18n i18n--block"><span class="lang-en">The always-present description of the character, opening situation and core behavior; see <a href="foundations.html#h-what-belongs-where">Foundations</a>.</span><span class="lang-ru">Постоянно присутствующее описание персонажа, начальной ситуации и основного поведения; см. <a href="foundations.html#h-what-belongs-where">«Основы»</a>.</span></span></dd>
+        <dt><span class="i18n"><span class="lang-en">Lorebook</span><span class="lang-ru">Лорбук</span></span></dt>
+        <dd><span class="i18n i18n--block"><span class="lang-en">A collection of entries that adds context when their activation conditions are met.</span><span class="lang-ru">Набор записей, добавляющих контекст при выполнении условий активации.</span></span></dd>
+        <dt><span class="i18n"><span class="lang-en">Entry</span><span class="lang-ru">Запись</span></span></dt>
+        <dd><span class="i18n i18n--block"><span class="lang-en">One block of inserted content together with the controls that decide when and where it appears.</span><span class="lang-ru">Один блок добавляемого содержимого вместе с настройками, определяющими, когда и где он появляется.</span></span></dd>
+        <dt><span class="i18n"><span class="lang-en">Keyword / trigger</span><span class="lang-ru">Ключ / триггер</span></span></dt>
+        <dd><span class="i18n i18n--block"><span class="lang-en">A word, phrase or regex whose match can make an entry eligible to activate; see <a href="keywords.html#h-the-test">Keywords</a>.</span><span class="lang-ru">Слово, фраза или регекс, при совпадении с которым запись может стать доступной для активации; см. <a href="keywords.html#h-the-test">«Ключи»</a>.</span></span></dd>
+        <dt><span class="i18n"><span class="lang-en">Constant</span><span class="lang-ru">Постоянная запись</span></span></dt>
+        <dd><span class="i18n i18n--block"><span class="lang-en">An entry inserted without waiting for a keyword match.</span><span class="lang-ru">Запись, которая добавляется без ожидания совпадения по ключу.</span></span></dd>
+        <dt><span class="i18n"><span class="lang-en">Primary / secondary key</span><span class="lang-ru">Основной / дополнительный ключ</span></span></dt>
+        <dd><span class="i18n i18n--block"><span class="lang-en">Two key groups that can require a subject match plus a second condition; see <a href="gating.html#h-explicit">Gating</a>.</span><span class="lang-ru">Две группы ключей, позволяющие потребовать совпадение по теме вместе со вторым условием; см. <a href="gating.html#h-explicit">«Гейтинг»</a>.</span></span></dd>
+        <dt><span class="i18n"><span class="lang-en">Scan depth</span><span class="lang-ru">Глубина сканирования</span></span></dt>
+        <dd><span class="i18n i18n--block"><span class="lang-en">How many recent messages are searched for matching keys; global defaults may be overridden per entry in SillyTavern.</span><span class="lang-ru">Количество последних сообщений, в которых ищутся совпадения по ключам; в SillyTavern глобальное значение можно переопределить для отдельной записи.</span></span></dd>
+        <dt><span class="i18n"><span class="lang-en">Injection depth</span><span class="lang-ru">Глубина вставки</span></span></dt>
+        <dd><span class="i18n i18n--block"><span class="lang-en">How close to the newest message an activated entry is placed; see <a href="mechanics.html#h-position">Mechanics</a>.</span><span class="lang-ru">Насколько близко к последнему сообщению помещается сработавшая запись; см. <a href="mechanics.html#h-position">«Механика»</a>.</span></span></dd>
+        <dt><span class="i18n"><span class="lang-en">Priority / order</span><span class="lang-ru">Приоритет / порядок</span></span></dt>
+        <dd><span class="i18n i18n--block"><span class="lang-en">A platform-specific value that affects which activated entries are selected when space is limited and, in some systems, where they are placed.</span><span class="lang-ru">Зависящее от платформы значение, которое влияет на выбор записей при нехватке места, а в некоторых системах — и на порядок их вставки.</span></span></dd>
+        <dt><span class="i18n"><span class="lang-en">Budget</span><span class="lang-ru">Бюджет</span></span></dt>
+        <dd><span class="i18n i18n--block"><span class="lang-en">The part of the available context that lorebook entries may occupy.</span><span class="lang-ru">Часть доступного контекста, которую могут занимать записи лорбука.</span></span></dd>
+        <dt><span class="i18n"><span class="lang-en">Recursive scanning</span><span class="lang-ru">Рекурсивное сканирование</span></span></dt>
+        <dd><span class="i18n i18n--block"><span class="lang-en">In SillyTavern, an additional keyword pass over newly activated entry content that can activate more entries.</span><span class="lang-ru">В SillyTavern — дополнительный проход поиска ключей по содержимому только что активированных записей, который может активировать другие записи.</span></span></dd>
+        <dt><span class="i18n"><span class="lang-en">Delay</span><span class="lang-ru">Задержка</span></span></dt>
+        <dd><span class="i18n i18n--block"><span class="lang-en">In SillyTavern, a setting that keeps an entry ineligible until the chat contains the specified number of messages.</span><span class="lang-ru">В SillyTavern — настройка, не позволяющая активировать запись, пока в чате не появится указанное количество сообщений.</span></span></dd>
+        <dt><span class="i18n"><span class="lang-en">Cooldown</span><span class="lang-ru">Кулдаун</span></span></dt>
+        <dd><span class="i18n i18n--block"><span class="lang-en">In SillyTavern, a setting that blocks reactivation for a specified number of messages.</span><span class="lang-ru">В SillyTavern — настройка, блокирующая повторную активацию на указанное количество сообщений.</span></span></dd>
+        <dt><span class="i18n"><span class="lang-en">Sticky</span><span class="lang-ru">Липучка</span></span></dt>
+        <dd><span class="i18n i18n--block"><span class="lang-en">In SillyTavern, a setting that keeps an activated entry in the prompt for a specified number of messages.</span><span class="lang-ru">В SillyTavern — настройка, удерживающая активированную запись в промпте в течение указанного количества сообщений.</span></span></dd>
+        <dt><span class="i18n"><span class="lang-en">Scenario matching</span><span class="lang-ru">Проверка Scenario</span></span></dt>
+        <dd><span class="i18n i18n--block"><span class="lang-en">Checking entry keys against the character card&rsquo;s Scenario field as well as chat messages.</span><span class="lang-ru">Поиск ключей записи не только в сообщениях чата, но и в поле Scenario карточки персонажа.</span></span></dd>
+        <dt><span class="i18n"><span class="lang-en">Persona</span><span class="lang-ru">Персона</span></span></dt>
+        <dd><span class="i18n i18n--block"><span class="lang-en">The role or identity through which the user speaks to the character; it may have its own linked lorebook.</span><span class="lang-ru">Роль или образ, от лица которого юзер говорит с персонажем; к персоне может быть привязан отдельный лорбук.</span></span></dd>
+      </dl>
+      </section>
+
+      <section id="further-reading" aria-labelledby="h-further-reading">
+      <h2 id="h-further-reading"><span class="i18n"><span class="lang-en">Further reading</span><span class="lang-ru">Что читать дальше</span></span></h2>
+      <hr class="rule">
+        <p class="i18n i18n--block"><span class="lang-en">For platform behavior, I check the current official documentation first. For regex syntax, I test the exact regex rather than trusting a remembered rule.</span><span class="lang-ru">Поведение платформ я сначала сверяю с актуальной официальной документацией. Синтаксис регекса проверяю на самом регексе, а не полагаюсь на правило по памяти.</span></p>
+        <ul class="path">
+          <li><span class="i18n i18n--block"><span class="lang-en"><a href="https://github.com/aceeenvw/ace-entry-track" target="_blank" rel="noopener noreferrer external">ACE ENTRY TRACK</a> — my SillyTavern extension for seeing confirmed World Info activations, matched keys, scan sources and token-budget status in one live panel.</span><span class="lang-ru"><a href="https://github.com/aceeenvw/ace-entry-track" target="_blank" rel="noopener noreferrer external">ACE ENTRY TRACK</a> — моё расширение для SillyTavern: подтверждённые срабатывания Информации о мире, совпавшие ключи, источники сканирования и состояние бюджета токенов в одной панели, обновляемой в реальном времени.</span></span></li>
+          <li><span class="i18n i18n--block"><span class="lang-en"><a href="https://docs.sillytavern.app/usage/core-concepts/worldinfo/" target="_blank" rel="noopener noreferrer external">SillyTavern World Info</a> — official lorebook fields and activation behavior.</span><span class="lang-ru"><a href="https://docs.sillytavern.app/usage/core-concepts/worldinfo/" target="_blank" rel="noopener noreferrer external">Информация о мире в SillyTavern</a> — официальное описание полей лорбука и механики активации.</span></span></li>
+          <li><span class="i18n i18n--block"><span class="lang-en"><a href="https://help.janitorai.com/en/category/scripts-1qzakwc/" target="_blank" rel="noopener noreferrer external">JanitorAI Scripts</a> — official help for the platform feature.</span><span class="lang-ru"><a href="https://help.janitorai.com/en/category/scripts-1qzakwc/" target="_blank" rel="noopener noreferrer external">JanitorAI Scripts</a> — официальная справка по функции платформы.</span></span></li>
+          <li><span class="i18n i18n--block"><span class="lang-en"><a href="https://help.janitorai.com/en/article/what-are-scripts-a-beginner-friendly-overview-1s89w2x/" target="_blank" rel="noopener noreferrer external">What Are Scripts?</a> — an official beginner-friendly overview.</span><span class="lang-ru"><a href="https://help.janitorai.com/en/article/what-are-scripts-a-beginner-friendly-overview-1s89w2x/" target="_blank" rel="noopener noreferrer external">What Are Scripts?</a> — официальное введение для начинающих.</span></span></li>
+          <li><span class="i18n i18n--block"><span class="lang-en"><a href="https://help.janitorai.com/en/article/how-to-use-scripts-your-beginner-friendly-step-by-step-guide-1bdk5hc/" target="_blank" rel="noopener noreferrer external">How to Use Scripts</a> — the official step-by-step beginner guide.</span><span class="lang-ru"><a href="https://help.janitorai.com/en/article/how-to-use-scripts-your-beginner-friendly-step-by-step-guide-1bdk5hc/" target="_blank" rel="noopener noreferrer external">How to Use Scripts</a> — официальное пошаговое руководство для начинающих.</span></span></li>
+          <li><span class="i18n i18n--block"><span class="lang-en"><a href="https://fcgod.github.io/JanitorAI-Scripts-Centralized-Repository/GuideBookSite/book/" target="_blank" rel="noopener noreferrer external">Icehellionx Script Guide</a> by Icehellionx — a community guide to creating JanitorAI scripts.</span><span class="lang-ru"><a href="https://fcgod.github.io/JanitorAI-Scripts-Centralized-Repository/GuideBookSite/book/" target="_blank" rel="noopener noreferrer external">Icehellionx Script Guide</a> от Icehellionx — руководство сообщества по созданию скриптов JanitorAI.</span></span></li>
+          <li><span class="i18n i18n--block"><span class="lang-en"><a href="https://regex101.com/" target="_blank" rel="noopener noreferrer external">regex101</a> — compile and test regexes in JavaScript mode.</span><span class="lang-ru"><a href="https://regex101.com/" target="_blank" rel="noopener noreferrer external">regex101</a> — компиляция и проверка регексов в режиме JavaScript.</span></span></li>
+        </ul>
+      </section>
+
+<nav class="pager" aria-label="Chapter navigation" data-label-ru="Навигация по главам">
+      <a class="prev" href="gating.html"><span class="dir i18n"><span class="lang-en">Previous</span><span class="lang-ru">Назад</span></span><span class="name i18n"><span class="lang-en">Gating</span><span class="lang-ru">Гейтинг</span></span></a>
+      <div class="spacer"></div>
+    </nav>
+    </div>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <svg class="footer-clover" viewBox="0 0 200 240" fill="currentColor" aria-hidden="true"><g transform="rotate(0 100 100)"><path d="M100 100C100 72 80 40 68 40C52 40 50 60 58 76C64 88 84 98 100 100Z"/><path d="M100 100C100 72 120 40 132 40C148 40 150 60 142 76C136 88 116 98 100 100Z"/></g><g transform="rotate(90 100 100)"><path d="M100 100C100 72 80 40 68 40C52 40 50 60 58 76C64 88 84 98 100 100Z"/><path d="M100 100C100 72 120 40 132 40C148 40 150 60 142 76C136 88 116 98 100 100Z"/></g><g transform="rotate(180 100 100)"><path d="M100 100C100 72 80 40 68 40C52 40 50 60 58 76C64 88 84 98 100 100Z"/><path d="M100 100C100 72 120 40 132 40C148 40 150 60 142 76C136 88 116 98 100 100Z"/></g><g transform="rotate(270 100 100)"><path d="M100 100C100 72 80 40 68 40C52 40 50 60 58 76C64 88 84 98 100 100Z"/><path d="M100 100C100 72 120 40 132 40C148 40 150 60 142 76C136 88 116 98 100 100Z"/></g><path d="M97 108Q92 148 90 190Q89 200 100 200Q111 200 110 190Q108 148 103 108Z" opacity="0.5"/></svg>
+  <p class="footer-title">The Lorebook Compendium</p>
+  <p class="footer-text">
+    <span class="i18n"><span class="lang-en">written by</span><span class="lang-ru">автор</span></span>
+    <a href="https://janitorai.com/profiles/895c6c07-6a53-4420-bff5-b874db870b32_profile-of-aceenvw" target="_blank" rel="noopener noreferrer external">aceenvw</a>
+  </p>
+  <p class="footer-meta"><a href="archive.html"><span class="i18n"><span class="lang-en">Archive</span><span class="lang-ru">Архив</span></span></a></p>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

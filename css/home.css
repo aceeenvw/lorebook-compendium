@@ -1,0 +1,154 @@
+/* ═══════════════════════════════════════════════
+   THE LOREBOOK COMPENDIUM — HOME
+   aceenvw
+   ═══════════════════════════════════════════════ */
+
+.hero {
+  padding: 5.5rem 0 4rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-inner { max-width: 900px; }
+
+.hero .ornament {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 1.6rem;
+}
+
+.hero .ornament::before,
+.hero .ornament::after {
+  content: '';
+  width: 32px;
+  height: 1px;
+  background: var(--border-hover);
+}
+
+.hero h1 { margin-bottom: 1.5rem; }
+
+.hero-lead {
+  max-width: 60ch;
+  font-size: 1.15rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.hero-lead strong { color: var(--text); font-weight: 600; }
+
+/* ─── two books ─── */
+.two-books {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 2.25rem 0;
+}
+
+.book {
+  position: relative;
+  padding: 1.5rem 1.5rem 1.6rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  overflow: hidden;
+}
+
+.book::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: var(--accent);
+}
+
+.book--persona::before { background: var(--accent-2); }
+
+.book .tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.7rem;
+}
+
+.book--persona .tag { color: var(--accent-2); }
+
+.book h3 { font-size: 1.3rem; margin: 0 0 0.5rem; }
+
+.book p {
+  margin: 0 0 0.85rem;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.book ul { list-style: none; margin: 0; padding: 0; }
+
+.book li {
+  position: relative;
+  padding: 0.3rem 0 0.3rem 1.1rem;
+  font-size: 0.89rem;
+  color: var(--text-secondary);
+}
+
+.book li::before {
+  content: '·';
+  position: absolute;
+  left: 0.2rem;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.book--persona li::before { color: var(--accent-2); }
+
+@media (max-width: 700px) {
+  .two-books { grid-template-columns: 1fr; }
+  .hero { padding: 3.25rem 0 2.5rem; }
+}
+
+/* ─── disclaimer ─── */
+.disclaimer {
+  margin: 2.5rem 0 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  overflow: hidden;
+}
+
+.disclaimer summary {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 48px;
+  padding: 0.8rem 1.15rem;
+  cursor: pointer;
+  list-style: none;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+.disclaimer summary::-webkit-details-marker { display: none; }
+
+.disclaimer summary::before {
+  content: '+';
+  font-family: var(--font-mono);
+  color: var(--accent);
+}
+
+.disclaimer[open] summary::before { content: '−'; }
+
+.disclaimer .body {
+  padding: 0 1.15rem 1.2rem;
+  font-size: 0.93rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.disclaimer .body em { color: var(--text); font-style: italic; }

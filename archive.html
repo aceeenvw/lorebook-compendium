@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>(function(){var t,l;try{t=localStorage.getItem('ace-lc-theme')}catch(e){}if(!t){try{t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'}catch(e){t='light'}}document.documentElement.setAttribute('data-theme',t);try{l=localStorage.getItem('ace-lc-lang')}catch(e){}if(!l)l='en';document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; script-src 'self' 'sha256-k0ZV62wF+JSZREr890Ib63/PFbegl7l9/uZWp34oCj8='; base-uri 'none'; form-action 'none'; frame-ancestors 'none';">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Archive — The Lorebook Compendium</title>
+<meta name="description" content="The original 2025 version, preserved as written.">
+<meta property="og:title" content="Archive — The Lorebook Compendium">
+<meta property="og:description" content="The original 2025 version, preserved as written.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/archive.css">
+</head>
+<body>
+
+<a href="#main" class="sr-only"><span class="i18n"><span class="lang-en">Skip to content</span><span class="lang-ru">Перейти к содержанию</span></span></a>
+
+<nav class="nav" aria-label="Primary" data-label-ru="Основная навигация">
+  <a href="index.html" class="nav-logo">
+    <svg class="nav-logo-icon" viewBox="0 0 200 240" fill="currentColor" aria-hidden="true"><g transform="rotate(0 100 100)"><path d="M100 100C100 72 80 40 68 40C52 40 50 60 58 76C64 88 84 98 100 100Z"/><path d="M100 100C100 72 120 40 132 40C148 40 150 60 142 76C136 88 116 98 100 100Z"/></g><g transform="rotate(90 100 100)"><path d="M100 100C100 72 80 40 68 40C52 40 50 60 58 76C64 88 84 98 100 100Z"/><path d="M100 100C100 72 120 40 132 40C148 40 150 60 142 76C136 88 116 98 100 100Z"/></g><g transform="rotate(180 100 100)"><path d="M100 100C100 72 80 40 68 40C52 40 50 60 58 76C64 88 84 98 100 100Z"/><path d="M100 100C100 72 120 40 132 40C148 40 150 60 142 76C136 88 116 98 100 100Z"/></g><g transform="rotate(270 100 100)"><path d="M100 100C100 72 80 40 68 40C52 40 50 60 58 76C64 88 84 98 100 100Z"/><path d="M100 100C100 72 120 40 132 40C148 40 150 60 142 76C136 88 116 98 100 100Z"/></g><path d="M97 108Q92 148 90 190Q89 200 100 200Q111 200 110 190Q108 148 103 108Z" opacity="0.5"/></svg>
+    <span class="nav-logo-text">Lorebook Compendium</span>
+  </a>
+  <div class="nav-center">
+        <a href="index.html" class="nav-link"><span class="i18n"><span class="lang-en">Home</span><span class="lang-ru">Главная</span></span></a>
+    <a href="foundations.html" class="nav-link"><span class="i18n"><span class="lang-en">Foundations</span><span class="lang-ru">Основы</span></span></a>
+    <a href="architecture.html" class="nav-link"><span class="i18n"><span class="lang-en">Architecture</span><span class="lang-ru">Структура</span></span></a>
+    <a href="writing.html" class="nav-link"><span class="i18n"><span class="lang-en">Writing</span><span class="lang-ru">Текст</span></span></a>
+    <a href="mechanics.html" class="nav-link"><span class="i18n"><span class="lang-en">Mechanics</span><span class="lang-ru">Механика</span></span></a>
+    <a href="keywords.html" class="nav-link"><span class="i18n"><span class="lang-en">Keywords</span><span class="lang-ru">Ключи</span></span></a>
+    <a href="regex.html" class="nav-link"><span class="i18n"><span class="lang-en">Regex</span><span class="lang-ru">Регексы</span></span></a>
+    <a href="gating.html" class="nav-link"><span class="i18n"><span class="lang-en">Gating</span><span class="lang-ru">Гейтинг</span></span></a>
+    <a href="reference.html" class="nav-link"><span class="i18n"><span class="lang-en">Reference</span><span class="lang-ru">Справочник</span></span></a>
+  </div>
+  <div class="nav-right">
+    <a href="https://janitorai.com/profiles/895c6c07-6a53-4420-bff5-b874db870b32_profile-of-aceenvw" class="nav-author" target="_blank" rel="noopener noreferrer external">aceenvw</a>
+    <button class="icon-btn lang-toggle" id="langToggle" type="button" aria-label="Switch language">
+      <span class="i18n"><span class="lang-en">RU</span><span class="lang-ru">EN</span></span>
+    </button>
+    <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Toggle colour theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+    <button class="nav-burger" id="navBurger" type="button" aria-label="Menu" data-label-ru="Меню" aria-expanded="false" aria-controls="navMobile">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<nav class="nav-mobile" id="navMobile" aria-label="Mobile primary" data-label-ru="Основная мобильная навигация">
+    <a href="index.html"><span class="i18n"><span class="lang-en">Home</span><span class="lang-ru">Главная</span></span></a>
+  <a href="foundations.html"><span class="i18n"><span class="lang-en">Foundations</span><span class="lang-ru">Основы</span></span></a>
+  <a href="architecture.html"><span class="i18n"><span class="lang-en">Architecture</span><span class="lang-ru">Структура</span></span></a>
+  <a href="writing.html"><span class="i18n"><span class="lang-en">Writing</span><span class="lang-ru">Текст</span></span></a>
+  <a href="mechanics.html"><span class="i18n"><span class="lang-en">Mechanics</span><span class="lang-ru">Механика</span></span></a>
+  <a href="keywords.html"><span class="i18n"><span class="lang-en">Keywords</span><span class="lang-ru">Ключи</span></span></a>
+  <a href="regex.html"><span class="i18n"><span class="lang-en">Regex</span><span class="lang-ru">Регексы</span></span></a>
+  <a href="gating.html"><span class="i18n"><span class="lang-en">Gating</span><span class="lang-ru">Гейтинг</span></span></a>
+  <a href="reference.html"><span class="i18n"><span class="lang-en">Reference</span><span class="lang-ru">Справочник</span></span></a>
+</nav>
+
+
+
+<main class="page-content" id="main">
+
+  <header class="page-header">
+    <div class="container">
+      <span class="t-kicker"><span class="i18n"><span class="lang-en">Archive · first version, 2025</span><span class="lang-ru">Архив · первая версия, 2025</span></span></span>
+      <h1 class="page-title"><span class="i18n"><span class="lang-en">The first version</span><span class="lang-ru">Первая версия</span></span></h1>
+      <p class="page-lead i18n i18n--block">
+        <span class="lang-en">The original single-page compendium from 2025.</span>
+        <span class="lang-ru">Исходный одностраничный сборник 2025 года.</span>
+      </p>
+      <p class="archive-lang-note" lang="ru">Материал архива доступен только на английском.</p>
+    </div>
+  </header>
+
+  <div class="page-body">
+    <div class="container prose">
+
+      <div class="callout callout--warn">
+        <span class="callout-title"><span class="i18n"><span class="lang-en">Archived</span><span class="lang-ru">Архив</span></span></span>
+        <p class="i18n i18n--block">
+          <span class="lang-en">Everything below is preserved from the 2025 version and is <strong>no longer how I build lorebooks</strong>. It stays here because people linked to it, and because deleting the older version of an opinion is a way of pretending you never held it.</span>
+          <span class="lang-ru">Ниже сохранены материалы версии 2025 года, которые <strong>больше не отражают того, как я собираю лорбуки</strong>. Они остаются здесь, потому что на них ссылались, и потому что удалять прежнюю версию своего мнения — значит делать вид, будто его никогда не было.</span>
+        </p>
+        <p class="i18n i18n--block">
+          <span class="lang-en">Start at <a href="index.html">the current version</a> instead.</span>
+          <span class="lang-ru">Лучше начните с <a href="index.html">текущей версии</a>.</span>
+        </p>
+      </div>
+
+      <section id="what-changed" aria-labelledby="h-what-changed">
+      <h2 id="h-what-changed"><span class="i18n"><span class="lang-en">What changed since</span><span class="lang-ru">Что изменилось с тех пор</span></span></h2>
+      <hr class="rule">
+        <p class="i18n i18n--block"><span class="lang-en">In this version, I recommended three lorebooks, lots of entries, and a hard split between platforms. In practice, none of the three held up.</span><span class="lang-ru">В этой версии я предлагала три лорбука, много записей и жёсткое разделение между платформами. На практике ни один из этих трёх подходов не оправдал себя.</span></p>
+        <div class="changed-grid">
+          <div class="changed">
+            <span class="then"><span class="i18n"><span class="lang-en">Three lorebooks — world, character, user</span><span class="lang-ru">Три лорбука — мир, персонаж, пользователь</span></span></span>
+            <span class="now"><span class="i18n"><span class="lang-en">A merged lorebook when the bot needs one, plus optional additions</span><span class="lang-ru">Объединённый лорбук, если он нужен боту, плюс дополнительные по необходимости</span></span></span>
+            <span class="tagline"><span class="i18n"><span class="lang-en">Every fact now has exactly one home.</span><span class="lang-ru">У каждого факта теперь ровно одно место.</span></span></span>
+          </div>
+          <div class="changed">
+            <span class="then"><span class="i18n"><span class="lang-en">Up to a hundred entries</span><span class="lang-ru">До сотни записей</span></span></span>
+            <span class="now"><span class="i18n"><span class="lang-en">Far fewer, sized to the material</span><span class="lang-ru">Гораздо меньше — по объёму материала</span></span></span>
+            <span class="tagline"><span class="i18n"><span class="lang-en">A lorebook that never fires is just a text file.</span><span class="lang-ru">Лорбук, который не срабатывает, — просто текстовый файл.</span></span></span>
+          </div>
+          <div class="changed">
+            <span class="then"><span class="i18n"><span class="lang-en">SillyTavern has regex, JanitorAI has wildcards</span><span class="lang-ru">В SillyTavern регексы, в JanitorAI вайлдкарды</span></span></span>
+            <span class="now"><span class="i18n"><span class="lang-en">The two have converged</span><span class="lang-ru">Платформы сблизились</span></span></span>
+            <span class="tagline"><span class="i18n"><span class="lang-en">Craft transfers. Field names don't.</span><span class="lang-ru">Навык переносится. Названия полей — нет.</span></span></span>
+          </div>
+          <div class="changed">
+            <span class="then"><span class="i18n"><span class="lang-en">&ldquo;Use specific keywords&rdquo;</span><span class="lang-ru">«Используйте конкретные ключи»</span></span></span>
+            <span class="now"><span class="i18n"><span class="lang-en">A chapter on keywords, and another on regex</span><span class="lang-ru">Глава про ключи и ещё одна про регексы</span></span></span>
+            <span class="tagline"><span class="i18n"><span class="lang-en">This is where most lorebooks actually fail.</span><span class="lang-ru">Именно здесь чаще всего ломаются лорбуки.</span></span></span>
+          </div>
+        </div>
+        <p class="i18n i18n--block"><span class="lang-en">Inline notes in six sections link to their current replacements.</span><span class="lang-ru">В шести разделах пометки ведут к соответствующим главам текущей версии.</span></p>
+      </section>
+
+      <div class="v1" lang="en">
+        <div class="wrap">
+<!-- ─────────── §1 What lives where ─────────── -->
+    <section aria-labelledby="s1">
+      <h2 id="s1"><span class="num">§ 01</span>What is a lorebook?</h2>
+      <hr class="rule">
+      <p class="lead">
+        A lorebook is a <strong>library of small notes</strong> the AI only sees
+        when it needs them. Each note (an <em>entry</em>) is triggered by
+        keywords in the chat. This keeps the prompt short and the character
+        consistent — facts arrive <em>just-in-time</em>, not all at once.
+      </p>
+
+      <div class="intro-grid">
+        <article class="panel">
+          <span class="tag">Card</span>
+          <h3>Always-on identity</h3>
+          <p>The character's <strong>permanent self</strong>: name, look, voice,
+             personality, the dynamic with <code>{{user}}</code>. Loaded every
+             single turn.</p>
+          <p><small>If the AI must know it to stay in character — it goes here.</small></p>
+        </article>
+
+        <article class="panel alt">
+          <span class="tag">Lorebook</span>
+          <h3>Triggered context</h3>
+          <p>The <strong>world around them</strong>: places, NPCs, secrets,
+             events, kinks, backstory. Injected only when keywords fire.</p>
+          <p><small>If it's only relevant <em>sometimes</em> — it goes here.</small></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ─────────── §2 What goes where ─────────── -->
+    <section aria-labelledby="s2">
+      <h2 id="s2"><span class="num">§ 02</span>What belongs <em>where?</em></h2>
+      <hr class="rule">
+      <p class="lead">
+        The single most useful question to ask before writing a single word:
+        <em>does the AI need this on every turn, or only sometimes?</em>
+      </p>
+
+      <div class="split">
+        <div>
+          <h4>Always-on</h4>
+          <h3>Keep on the Card</h3>
+          <ul>
+            <li>Name, age, pronouns, occupation</li>
+            <li>Appearance (hair, eyes, build, voice, scent)</li>
+            <li>Core personality &amp; speech patterns</li>
+            <li>Default mood, defense mechanisms</li>
+            <li>Relationship with <code>{{user}}</code> — current dynamic</li>
+            <li>Sexuality summary &amp; hard limits</li>
+            <li>2–3 line backstory summary</li>
+            <li>One-line names of key people in their life</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Triggered</h4>
+          <h3>Move to a Lorebook</h3>
+          <ul>
+            <li>Full backstory events &amp; memories</li>
+            <li>Hidden traits (jealousy, drunk behavior, attraction tells)</li>
+            <li>Secrets &amp; reveals (with delay/cooldown)</li>
+            <li>NPCs — friends, family, rivals, exes</li>
+            <li>Locations — apartment, bar, workplace</li>
+            <li>Organizations &amp; factions</li>
+            <li>World setting, lore, culture</li>
+            <li>Detailed NSFW behavior (kinks, sounds, aftercare)</li>
+            <li>Recurring events &amp; their reactions</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="archive-aside">
+        Rule of thumb — if the card grows past <strong>~2,500 tokens</strong>,
+        the rest belongs in lorebook entries that <em>fire when relevant</em>.
+      </p>
+    </section>
+
+    <!-- ─────────── §3 Three layers ─────────── -->
+    <section aria-labelledby="s3">
+      <h2 id="s3"><span class="num">§ 03</span>The three layers</h2>
+      <hr class="rule">
+      <div class="v1-note"><span class="v1-note-tag">Superseded</span><span class="v1-note-text">The current model uses one merged world-and-character lorebook per bot, plus any optional additional lorebooks the chat needs. <a href="architecture.html">Current: Architecture &rarr;</a></span></div>
+
+      <p class="lead">
+        A clean setup uses <strong>three lorebooks</strong>, each looking at
+        the story from a different angle. SillyTavern keeps them as separate
+        files; on JanitorAI, the same logic lives inside one Advanced Script.
+      </p>
+
+      <div class="layers" role="list">
+        <div class="layer world" role="listitem">
+          <div class="label">World</div>
+          <div class="desc">
+            The <strong>setting</strong>. Encyclopedic, character-agnostic —
+            places, NPCs, factions, lore. The same world any character
+            could live in.
+          </div>
+          <div class="priority">global<br>scope</div>
+        </div>
+
+        <div class="layer char" role="listitem">
+          <div class="label">Character</div>
+          <div class="desc">
+            The character's <strong>personal experience</strong> of that world —
+            their friends, secrets, memories, hidden traits.
+            <code>{{char}}</code>-centric.
+          </div>
+          <div class="priority">linked to<br>the card</div>
+        </div>
+
+        <div class="layer user" role="listitem">
+          <div class="label">User / Persona</div>
+          <div class="desc">
+            What the character has <strong>noticed about <code>{{user}}</code></strong> —
+            family, backstory, observed traits. Written as things the
+            character can <em>see</em>, not as AI instructions.
+          </div>
+          <div class="priority">tied to<br>the persona</div>
+        </div>
+      </div>
+
+      <p class="archive-aside">
+        Not every bot needs all three. A simple OC can ship with just a
+        Character lorebook. Add layers when the world or <code>{{user}}</code>
+        get rich enough to deserve their own pages.
+      </p>
+    </section>
+
+    <!-- ─────────── §4 Entry categories ─────────── -->
+    <section aria-labelledby="s4">
+      <h2 id="s4"><span class="num">§ 04</span>Common entry categories</h2>
+      <hr class="rule">
+      <div class="v1-note"><span class="v1-note-tag">Revised</span><span class="v1-note-text">The category list still holds up. The current version adds a constant rules entry, a relationship web, and a grouped-NPC entry for minor cast. <a href="architecture.html#categories">Current: Architecture &rarr;</a></span></div>
+
+      <p class="lead">
+        Most lorebooks organize entries into a handful of repeatable
+        categories. You don't need all of them — pick what your story
+        actually needs and skip the rest.
+      </p>
+
+      <div class="cat-grid">
+        <article class="cat">
+          <div class="head">
+            <span class="glyph">NPC</span>
+            <span class="name">Character profile</span>
+          </div>
+          <p>One entry per supporting character. Name, role, look, quirks,
+             and how they relate to <code>{{char}}</code>.</p>
+          <span class="ex">Triggered by name, nickname, role.</span>
+        </article>
+
+        <article class="cat">
+          <div class="head">
+            <span class="glyph">Loc</span>
+            <span class="name">Location</span>
+          </div>
+          <p>A place that matters: home, workplace, school, hangout. Includes
+             atmosphere, who's usually there, what happens.</p>
+          <span class="ex">Triggered by place name and type.</span>
+        </article>
+
+        <article class="cat">
+          <div class="head">
+            <span class="glyph">Org</span>
+            <span class="name">Organization / Faction</span>
+          </div>
+          <p>Friend group, company, school, club, gang. Members, purpose,
+             reputation, internal dynamics.</p>
+          <span class="ex">Triggered by group name + member names.</span>
+        </article>
+
+        <article class="cat">
+          <div class="head">
+            <span class="glyph">Lore</span>
+            <span class="name">World / Culture</span>
+          </div>
+          <p>Setting facts: era, geography, technology, customs, slang.
+             Use one entry per theme — don't dump it all in one.</p>
+          <span class="ex">Triggered by topic words.</span>
+        </article>
+
+        <article class="cat">
+          <div class="head">
+            <span class="glyph">Past</span>
+            <span class="name">Backstory</span>
+          </div>
+          <p>Specific past events that shaped the character. What happened,
+             who was there, the lasting emotional mark.</p>
+          <span class="ex">Triggered by event-specific words.</span>
+        </article>
+
+        <article class="cat">
+          <div class="head">
+            <span class="glyph">Trait</span>
+            <span class="name">Hidden trait</span>
+          </div>
+          <p>Reactions the AI should know but only show on cue: jealousy,
+             drunkenness, vulnerability, attraction tells.</p>
+          <span class="ex">Triggered by emotional / situational words.</span>
+        </article>
+
+        <article class="cat">
+          <div class="head">
+            <span class="glyph">Event</span>
+            <span class="name">Event</span>
+          </div>
+          <p>A specific scene that fires when conditions align. Often gets a
+             cooldown so it doesn't repeat every turn.</p>
+          <span class="ex">Triggered by precise keywords.</span>
+        </article>
+
+        <article class="cat">
+          <div class="head">
+            <span class="glyph">Secret</span>
+            <span class="name">Secret</span>
+          </div>
+          <p>Something the character is hiding. Usually delayed — not
+             revealed in the first few messages of a chat.</p>
+          <span class="ex">Triggered by reveal-adjacent words.</span>
+        </article>
+
+        <article class="cat">
+          <div class="head">
+            <span class="glyph">NSFW</span>
+            <span class="name">Intimacy / NSFW</span>
+          </div>
+          <p>How the character behaves in intimate moments — sounds,
+             physical tells, kinks, aftercare. Always gate with explicit
+             secondary keywords.</p>
+          <span class="ex">Triggered only when clearly sexual.</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- ─────────── §5 Anatomy of an entry ─────────── -->
+    <section aria-labelledby="s5">
+      <h2 id="s5"><span class="num">§ 05</span>Anatomy of an entry</h2>
+      <hr class="rule">
+
+      <p class="platform-note">
+        <span class="pill">SillyTavern</span>
+        <span class="also">— field names below are ST's. JAI scripts use the
+        same writing logic, but keywords follow
+        <a href="#s6">wildcard syntax</a> instead.</span>
+      </p>
+
+      <p class="lead">
+        Every entry has the same three core parts:
+        <strong>a name</strong>, <strong>keywords</strong> that trigger it,
+        and <strong>content</strong> the AI sees when it fires.
+      </p>
+
+      <p>
+        Good entries lean on <strong>sensory specifics</strong> — brand names,
+        smells, what the room sounds like, who else is there. The AI uses
+        these as anchors to stay grounded in the scene. Vague entries
+        ("she is shy and kind") are mostly wasted tokens.
+      </p>
+
+      <div class="example" aria-label="Example NPC lorebook entry">
+        <div class="bar">
+          <span>Example A · NPC entry · World lorebook</span>
+          <span>≈ 180 tokens</span>
+        </div>
+        <div class="body"><span class="c">— Name (your reference — the AI doesn't read it)</span>
+<span class="k">comment:</span>  <span class="v">Margot Sable — bassist, ex-fiancée</span>
+
+<span class="c">— Keywords that fire this entry</span>
+<span class="k">keys:</span>     <span class="v">Margot, Sable, "the bassist", /\bex[- ]?fiancée?\b/i</span>
+
+<span class="c">— Content the AI sees when fired</span>
+<span class="k">content:</span>
+  <span class="k">[BASICS]</span>
+  Margot Sable, 29. Bassist for The Static Wives since '94.
+  Engaged to {{char}} for eleven months in '95 — called it
+  off the night the band signed with Polydor.
+
+  <span class="k">[APPEARANCE]</span>
+  Tall, sharp jaw, hair bleached and re-bleached until it
+  looks like brittle hay. Smells like Marlboro Reds and the
+  same drugstore vanilla she's worn since college.
+
+  <span class="k">[NOW]</span>
+  Speaks to {{char}} only in soundcheck and only about cues.
+  Sleeps with the light on in the bunk across from his.
+  Pretends she doesn't.</div>
+      </div>
+
+      <div class="example" aria-label="Example location lorebook entry">
+        <div class="bar">
+          <span>Example B · Location entry · Character lorebook</span>
+          <span>≈ 140 tokens</span>
+        </div>
+        <div class="body"><span class="c">— Personal angle on a place — what it means to {{char}}</span>
+<span class="k">comment:</span>  <span class="v">Echo Room (Detroit) — Personal</span>
+
+<span class="k">keys:</span>     <span class="v">Echo Room, Detroit, /\b(?:Detroit|Michigan)\b/i, "the basement venue"</span>
+
+<span class="k">content:</span>
+  <span class="k">[ECHO ROOM — PERSONAL]</span>
+  Detroit basement venue, 400 capacity. The first room
+  {{char}}'s band ever sold out, summer of '93.
+
+  <span class="k">[{{char}} HERE]</span>
+  Goes quiet in the loading dock for ten minutes before
+  doors. The smell — beer-soaked carpet, cold concrete,
+  someone's clove cigarette upstairs — undoes him every
+  time. Knows he was happier when this was the biggest
+  room he'd ever played.
+
+  <span class="k">[WITH {{user}}]</span>
+  Holds her wrist on the stairs down, not her hand.
+  Doesn't explain why.</div>
+      </div>
+
+      <p class="archive-aside">
+        Aim for <strong>80–300 tokens</strong> per entry. Bracketed section
+        headers (<code>[BASICS]</code>, <code>[NOW]</code>) help both you
+        and the AI parse the entry quickly when several fire at once.
+      </p>
+    </section>
+
+    <!-- ─────────── §6 Keywords ─────────── -->
+    <section aria-labelledby="s6">
+      <h2 id="s6"><span class="num">§ 06</span>Keywords — the trigger</h2>
+      <hr class="rule">
+      <div class="v1-note"><span class="v1-note-tag">Out of date</span><span class="v1-note-text">The regex-versus-wildcards split described here no longer matches either platform. JanitorAI scripts now accept regex. <a href="regex.html">Current: Regex &rarr;</a></span></div>
+
+      <p class="lead">
+        Keywords decide <em>when</em> an entry fires. Each platform handles
+        them differently, but the principles are the same: be specific,
+        cover plurals and synonyms, avoid words that show up everywhere.
+      </p>
+
+      <div class="split" aria-label="Keyword syntax — SillyTavern vs JanitorAI">
+        <div>
+          <h4>SillyTavern</h4>
+          <h3>Regex</h3>
+          <p>
+            Wrap a pattern in slashes — full regex syntax works, including
+            word boundaries and alternation.
+          </p>
+          <p class="syntax-row"><code>/\bbar\b/i</code> — exact word</p>
+          <p class="syntax-row"><code>/\bdrink(?:s|ing)?\b/i</code> — with suffixes</p>
+          <p class="syntax-row"><code>/\b(?:mom|mother|mama)\b/i</code> — synonyms</p>
+          <p class="split-note">
+            Plain text like <code>Margot</code> also works for proper nouns.
+          </p>
+        </div>
+        <div>
+          <h4>JanitorAI</h4>
+          <h3>Wildcards</h3>
+          <p>
+            No regex. Two options only: an exact word, or a stem ending
+            with <code>*</code> that matches anything starting with it.
+          </p>
+          <p class="syntax-row"><code>bar</code> — exact word</p>
+          <p class="syntax-row"><code>drink*</code> — stem (drinks, drinking, drunken…)</p>
+          <p class="syntax-row"><code>margot</code> — names match exactly</p>
+          <p class="split-note">
+            For synonyms, list each as a separate keyword.
+          </p>
+        </div>
+      </div>
+
+      <h3>Pick keywords that <em>only</em> mean what you want</h3>
+      <p>
+        The biggest beginner mistake is using broad words like
+        <code>look</code>, <code>feel</code>, <code>walk</code> as triggers —
+        they fire on every other message. Either use a specific word, or pair
+        a broad keyword with a <strong>secondary key</strong> (most
+        platforms support this) so both have to appear before the entry
+        fires.
+      </p>
+    </section>
+
+    <!-- ─────────── §7 Do / Don't ─────────── -->
+    <section aria-labelledby="s7">
+      <h2 id="s7"><span class="num">§ 07</span>Quick rules</h2>
+      <hr class="rule">
+      <div class="v1-note"><span class="v1-note-tag">Superseded</span><span class="v1-note-text">The hundred-entry ceiling is gone. Entry count now follows the density of the source material, and it is far smaller. <a href="architecture.html">Current: Architecture &rarr;</a></span></div>
+
+
+      <div class="do-dont">
+        <div class="col do">
+          <h4 class="do-h">Do</h4>
+          <ul>
+            <li>Keep the card focused on identity — everything else moves out</li>
+            <li>One entry per topic, per NPC, per location</li>
+            <li>Write content in plain language — the AI reads it like text</li>
+            <li>Use specific keywords (names, places, exact terms)</li>
+            <li>Set cooldowns on events and secrets so they don't repeat</li>
+            <li>Reference NPC names exactly the same across entries</li>
+          </ul>
+        </div>
+        <div class="col dont">
+          <h4 class="dont-h">Don't</h4>
+          <ul>
+            <li>Don't duplicate info between the card and lorebook</li>
+            <li>Don't write entries as instructions ("the AI should…")</li>
+            <li>Don't use common verbs as keywords without a gate</li>
+            <li>Don't gate NSFW entries on soft words alone — be explicit</li>
+            <li>Don't ship 100+ entries; consolidate aggressively</li>
+            <li>Don't forget — entries only fire if their keywords appear in chat</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="archive-aside archive-aside--center">
+        Start small. Five good entries beat fifty noisy ones.
+      </p>
+    </section>
+
+    <!-- ─────────── §8 Build order ─────────── -->
+    <section aria-labelledby="s8">
+      <h2 id="s8"><span class="num">§ 08</span>Build order</h2>
+      <hr class="rule">
+      <div class="v1-note"><span class="v1-note-tag">Revised</span><span class="v1-note-text">The current architecture uses a merged lorebook when a bot needs one, rather than requiring three separate lorebooks. <a href="architecture.html#h-the-two-books">Current: Architecture &rarr;</a></span></div>
+
+      <p class="lead">
+        The order you build things in matters. Each step depends on the
+        last — skipping ahead usually means rewriting later.
+      </p>
+
+      <div class="steps">
+        <div class="step">
+          <div>
+            <h3>Sketch the world (or skip)</h3>
+            <p>If your bot has a setting that matters — a tour, a school,
+               a fictional town — outline it first. If it's just two people
+               in a room, you can skip straight to the card.</p>
+            <p class="why">→ The world is the stage everything else stands on.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div>
+            <h3>Write the character card</h3>
+            <p>Identity, look, voice, personality, dynamic with
+               <code>{{user}}</code>. This is the always-on layer — the AI
+               sees it every single turn.</p>
+            <p class="why">→ Until the card holds together, no lorebook can rescue it.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div>
+            <h3>Build the character lorebook</h3>
+            <p>Pull anything from the card that's only relevant
+               <em>sometimes</em> — backstory events, hidden traits, NPCs,
+               kinks. Each becomes a triggered entry.</p>
+            <p class="why">→ This is where bots actually get their depth.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div>
+            <h3>Add the world lorebook (if needed)</h3>
+            <p>Locations, factions, lore, supporting NPCs. Only worth it
+               if the world is rich enough to deserve its own pages.</p>
+            <p class="why">→ Optional. Many bots ship without one.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div>
+            <h3>User / persona lorebook (advanced)</h3>
+            <p>What <code>{{char}}</code> has noticed about
+               <code>{{user}}</code>. Optional — most beginners skip this
+               and add it later when the dynamic gets specific.</p>
+            <p class="why">→ Skip this on your first bot. Come back later.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div>
+            <h3>Test &amp; trim</h3>
+            <p>Roleplay with the bot. Notice which entries never fire
+               (bad keywords) or fire constantly (broad keywords). Fix or
+               delete. Repeat until it feels right.</p>
+            <p class="why">→ The first draft is never the final one.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────── §9 Card field cheat-sheet ─────────── -->
+    <section aria-labelledby="s9">
+      <h2 id="s9"><span class="num">§ 09</span>Card field cheat-sheet</h2>
+      <hr class="rule">
+      <div class="v1-note"><span class="v1-note-tag">Revised</span><span class="v1-note-text">The card is now written as bracketed sections inside a character tag, with a short setting block. <a href="foundations.html#card-fields">Current: Foundations &rarr;</a></span></div>
+
+
+      <p class="platform-note">
+        <span class="pill">SillyTavern</span>
+        <span class="also">— field names below are ST's. JAI cards have
+        a similar split (Personality, Scenario, Example dialogues) — same
+        logic applies.</span>
+      </p>
+
+      <p class="lead">
+        A character card has several fields. Beginners constantly mix
+        them up — here's what each one is actually for.
+      </p>
+
+      <div class="field-table">
+        <div class="field-row">
+          <div class="name">Description<small>~1000–2000 tokens</small></div>
+          <div class="desc">
+            The <strong>main body</strong>. Identity, appearance, personality,
+            speech, sexuality, backstory, and the relationship with
+            <code>{{user}}</code>. <em>This is the bulk of the card.</em>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="name">Personality<small>~50–80 tokens</small></div>
+          <div class="desc">
+            A <strong>one-line distillation</strong> of who the character is.
+            Used by some prompt formats as a short-form reference. Don't
+            duplicate Description here — keep it tight.
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="name">Scenario<small>~50–100 tokens</small></div>
+          <div class="desc">
+            <strong>Where and when</strong> the chat opens. The setting,
+            the time, and <code>{{user}}</code>'s role in it. Two to five
+            sentences. <em>Not the whole story — just the entry point.</em>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="name">First message<small>varies</small></div>
+          <div class="desc">
+            The <strong>opening turn</strong> the AI sends. Sets the tone,
+            atmosphere, and writing style for the whole chat. Treat it
+            like the first paragraph of a novel.
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="name">Example dialogue<small>optional</small></div>
+          <div class="desc">
+            Sample exchanges that show <strong>how the character speaks</strong>.
+            Useful for distinctive voices, but eats tokens — skip it if
+            the Description already nails the voice.
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="name">Character's Note<small>~50–150 tokens</small></div>
+          <div class="desc">
+            A <strong>reminder</strong> injected near the bottom of the
+            prompt. Use for critical rules: <em>"{{char}} never breaks
+            character"</em>, <em>"{{char}} stays in 1996"</em>. Keep it short.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────── §10 Token budget visualization ─────────── -->
+    <section aria-labelledby="s10">
+      <h2 id="s10"><span class="num">§ 10</span>Where do tokens go?</h2>
+      <hr class="rule">
+      <p class="lead">
+        Every model has a context window — the total number of tokens it
+        can hold per turn. Lorebooks live inside that window, fighting
+        for space with everything else. Here's a rough split for a
+        typical 32k-token chat mid-conversation:
+      </p>
+
+      <div class="budget-wrap" aria-label="Approximate token budget split">
+        <div class="budget-label">
+          <span>Context window</span>
+          <span>≈ 32,000 tokens</span>
+        </div>
+        <div class="budget-bar" role="img" aria-label="System 12 percent, card 14 percent, lorebook 30 percent, chat history 38 percent, reply 6 percent">
+          <div class="b-system">Sys</div>
+          <div class="b-card">Card</div>
+          <div class="b-lore">Lorebook</div>
+          <div class="b-chat">Chat history</div>
+          <div class="b-reply">Reply</div>
+        </div>
+        <div class="budget-legend">
+          <div class="item"><span class="swatch swatch--system"></span>
+            <div><strong>System</strong> — prompt, format, jailbreak<br><small>fixed</small></div>
+          </div>
+          <div class="item"><span class="swatch swatch--card"></span>
+            <div><strong>Card</strong> — character description, persona<br><small>always loaded</small></div>
+          </div>
+          <div class="item"><span class="swatch swatch--lore"></span>
+            <div><strong>Lorebook</strong> — only entries that triggered<br><small>typically 25–35%</small></div>
+          </div>
+          <div class="item"><span class="swatch swatch--chat"></span>
+            <div><strong>Chat history</strong> — past messages<br><small>grows every turn</small></div>
+          </div>
+          <div class="item"><span class="swatch swatch--reply"></span>
+            <div><strong>Reply</strong> — space for the AI's response<br><small>reserved</small></div>
+          </div>
+        </div>
+      </div>
+
+      <p>
+        When the lorebook section overflows its budget, entries get
+        <strong>dropped</strong> — usually the lowest-priority ones first.
+        That's why <em>fewer good entries</em> beat <em>many bloated ones</em>:
+        a 600-token entry that fires twice a chat is worse than a
+        150-token one that fires every time it's needed.
+      </p>
+    </section>
+
+    <!-- ─────────── §11 Common mistakes ─────────── -->
+    <section aria-labelledby="s11">
+      <h2 id="s11"><span class="num">§ 11</span>Common mistakes</h2>
+      <hr class="rule">
+      <p class="lead">
+        Six things that go wrong on every beginner's first lorebook —
+        and how to fix them.
+      </p>
+
+      <div class="mistakes">
+        <details class="mistake">
+          <summary>My entry never fires.</summary>
+          <div class="body">
+            Almost always a <strong>keyword problem</strong>. The chat has
+            to actually contain a word that matches your trigger.
+            <div class="fix">
+              <strong>Fix —</strong> open the chat, find a message where
+              the entry <em>should</em> have fired, and check whether any
+              of your keywords appear in it. Add the words you actually
+              see being used. Common miss: typing <code>"jealous"</code>
+              as a keyword but the chat says <em>"can't stand seeing them
+              together"</em>. Add synonyms.
+            </div>
+          </div>
+        </details>
+
+        <details class="mistake">
+          <summary>My entry fires every single message.</summary>
+          <div class="body">
+            You used a <strong>broad keyword</strong> — something like
+            <code>look</code>, <code>walk</code>, <code>say</code> — that
+            shows up in nearly every message.
+            <div class="fix">
+              <strong>Fix —</strong> swap to specific words, or pair the
+              broad word with a <em>secondary key</em> so both have to
+              appear before the entry triggers. Most platforms support
+              this under names like <em>selective</em>, <em>secondary keys</em>,
+              or <em>and-any</em>.
+            </div>
+          </div>
+        </details>
+
+        <details class="mistake">
+          <summary>The bot keeps repeating the same scene.</summary>
+          <div class="body">
+            An <strong>event entry</strong> with no cooldown is firing
+            every turn its keywords appear. The AI keeps re-describing the
+            same beat.
+            <div class="fix">
+              <strong>Fix —</strong> add a <em>cooldown</em> (3–10
+              messages) and <em>sticky</em> (so it stays for 2–3 turns
+              once fired). Events should hit, linger, then go silent.
+            </div>
+          </div>
+        </details>
+
+        <details class="mistake">
+          <summary>My context is full and the bot forgot everything.</summary>
+          <div class="body">
+            Too many entries firing at once, or entries are too long. The
+            chat history gets <strong>truncated</strong> to make room.
+            <div class="fix">
+              <strong>Fix —</strong> shrink your longest entries to 80–300
+              tokens. Tighten or merge any entry over 400 tokens. Lower
+              the lorebook budget to 25–30% of the context. Quality over
+              quantity always wins here.
+            </div>
+          </div>
+        </details>
+
+        <details class="mistake">
+          <summary>The AI keeps mixing up two NPCs.</summary>
+          <div class="body">
+            Their entries probably share too many keywords, and they fire
+            together when only one is meant.
+            <div class="fix">
+              <strong>Fix —</strong> use <strong>full names</strong> as
+              the primary triggers (<code>Margot Sable</code>, not just
+              <code>Margot</code> if there's a Margot Lin too). Reserve
+              role keywords for genuinely shared contexts.
+            </div>
+          </div>
+        </details>
+
+        <details class="mistake">
+          <summary>My NSFW entry leaks into normal scenes.</summary>
+          <div class="body">
+            The trigger words are too soft — words like <code>kiss</code>
+            or <code>touch</code> appear in non-sexual contexts all the
+            time.
+            <div class="fix">
+              <strong>Fix —</strong> always gate NSFW entries with
+              <em>explicit</em> secondary keys (genitalia, sexual verbs,
+              moans). Both the soft and the explicit word should be
+              required before the entry fires.
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ─────────── §12 Glossary ─────────── -->
+    <section aria-labelledby="s12">
+      <h2 id="s12"><span class="num">§ 12</span>Glossary</h2>
+      <hr class="rule">
+      <p class="lead">
+        Quick definitions for the terms you'll see in lorebook editors.
+        Names vary slightly between platforms — the <em>concept</em> is
+        usually the same.
+      </p>
+
+      <dl class="glossary">
+        <dt>Token</dt>
+        <dd>A chunk of text the AI counts. Roughly ¾ of a word in English.
+            "Hello world" is about 2 tokens.</dd>
+
+        <dt>Context window</dt>
+        <dd>The total tokens an AI can hold at once — system prompt, card,
+            lorebook, chat history, and reply combined.</dd>
+
+        <dt>Entry</dt>
+        <dd>One note inside a lorebook. Has a name, keywords, and
+            content. Fires when its keywords appear in chat.</dd>
+
+        <dt>Keyword / key</dt>
+        <dd>The trigger word(s). When any of them appears in recent
+            messages, the entry activates.</dd>
+
+        <dt>Secondary key</dt>
+        <dd>An extra word that <em>also</em> has to appear for the entry
+            to fire. Used to gate broad keywords.</dd>
+
+        <dt>Order / priority</dt>
+        <dd>Which entries get dropped first when the budget is tight.
+            Higher order = survives longer.</dd>
+
+        <dt>Depth</dt>
+        <dd>How far back into the chat the entry's content gets injected.
+            Lower = closer to the AI's reply = stronger influence.</dd>
+
+        <dt>Constant</dt>
+        <dd>An entry that fires <em>every turn</em> regardless of
+            keywords. Use sparingly — it's expensive.</dd>
+
+        <dt>Sticky</dt>
+        <dd>Once fired, the entry stays active for N more turns, even if
+            its keywords disappear. Good for ongoing events.</dd>
+
+        <dt>Cooldown</dt>
+        <dd>After firing, the entry can't fire again for N turns. Stops
+            scenes from repeating.</dd>
+
+        <dt>Delay</dt>
+        <dd>The entry can't fire at all until N messages have happened.
+            Useful for secrets that shouldn't surface immediately.</dd>
+
+        <dt>Recursion</dt>
+        <dd>When a fired entry's content contains keywords that trigger
+            <em>more</em> entries. Powerful, but easy to spiral.</dd>
+
+        <dt>Selective</dt>
+        <dd>Mode where a primary key plus a secondary key are both
+            required to fire. Used to prevent broad-keyword pollution.</dd>
+
+        <dt>Probability</dt>
+        <dd>Chance (0–100%) that a triggered entry actually fires.
+            Useful for variant outcomes.</dd>
+
+        <dt>Scenario</dt>
+        <dd>A short setup field on the character card describing where
+            and when the chat opens.</dd>
+
+        <dt>Persona</dt>
+        <dd>The <code>{{user}}</code> identity layer. ST has a dedicated
+            slot for it; JAI keeps it in the chat setup.</dd>
+      </dl>
+    </section>
+
+    <!-- ─────────── §13 Resources ─────────── -->
+    <section aria-labelledby="s13">
+      <h2 id="s13"><span class="num">§ 13</span>Further reading</h2>
+      <hr class="rule">
+      <p class="lead">
+        This compendium covers the basics. For everything else,
+        <strong>read the official docs</strong> — they're more accurate,
+        more current, and more thorough than any third-party guide
+        (mine included).
+      </p>
+
+      <div class="resources">
+        <article class="resource">
+          <h4>SillyTavern Documentation</h4>
+          <p>The official wiki. Covers world info, scripts, regex,
+             extensions, and every checkbox in the UI. Genuinely worth
+             reading top-to-bottom once.</p>
+          <a href="https://docs.sillytavern.app/"
+             target="_blank" rel="noopener noreferrer external">docs.sillytavern.app →</a>
+        </article>
+
+        <article class="resource warm">
+          <h4>JanitorAI Help Center</h4>
+          <p>JAI's official guides — character creation, advanced scripts,
+             lorebook setup. Their script docs are essential if you're
+             building anything beyond a basic bot.</p>
+          <a href="https://help.janitorai.com/en/category/user-guides-vtspde/"
+             target="_blank" rel="noopener noreferrer external">help.janitorai.com →</a>
+        </article>
+
+        <article class="resource">
+          <h4>Community guides &amp; Discord</h4>
+          <p>Both platforms have active communities sharing prompts,
+             tips, and lorebook examples. Search for the ST or JAI Discord
+             — that's where the working knowledge actually lives.</p>
+          <a href="https://discord.gg/sillytavern"
+             target="_blank" rel="noopener noreferrer external">SillyTavern Discord →</a>
+        </article>
+
+      </div>
+    </section>
+
+        </div>
+      </div>
+    <nav class="pager" aria-label="Chapter navigation" data-label-ru="Навигация по главам">
+      <a class="prev" href="index.html"><span class="dir"><span class="i18n"><span class="lang-en">Current version</span><span class="lang-ru">Текущая версия</span></span></span><span class="name"><span class="i18n"><span class="lang-en">The Lorebook Compendium</span><span class="lang-ru">Сборник по лорбукам</span></span></span></a>
+      <a class="next" href="foundations.html"><span class="dir"><span class="i18n"><span class="lang-en">Start reading</span><span class="lang-ru">Начать чтение</span></span></span><span class="name"><span class="i18n"><span class="lang-en">Foundations</span><span class="lang-ru">Основы</span></span></span></a>
+    </nav>
+    </div>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <svg class="footer-clover" viewBox="0 0 200 240" fill="currentColor" aria-hidden="true"><g transform="rotate(0 100 100)"><path d="M100 100C100 72 80 40 68 40C52 40 50 60 58 76C64 88 84 98 100 100Z"/><path d="M100 100C100 72 120 40 132 40C148 40 150 60 142 76C136 88 116 98 100 100Z"/></g><g transform="rotate(90 100 100)"><path d="M100 100C100 72 80 40 68 40C52 40 50 60 58 76C64 88 84 98 100 100Z"/><path d="M100 100C100 72 120 40 132 40C148 40 150 60 142 76C136 88 116 98 100 100Z"/></g><g transform="rotate(180 100 100)"><path d="M100 100C100 72 80 40 68 40C52 40 50 60 58 76C64 88 84 98 100 100Z"/><path d="M100 100C100 72 120 40 132 40C148 40 150 60 142 76C136 88 116 98 100 100Z"/></g><g transform="rotate(270 100 100)"><path d="M100 100C100 72 80 40 68 40C52 40 50 60 58 76C64 88 84 98 100 100Z"/><path d="M100 100C100 72 120 40 132 40C148 40 150 60 142 76C136 88 116 98 100 100Z"/></g><path d="M97 108Q92 148 90 190Q89 200 100 200Q111 200 110 190Q108 148 103 108Z" opacity="0.5"/></svg>
+  <p class="footer-title">The Lorebook Compendium</p>
+  <p class="footer-text">
+    <span class="i18n"><span class="lang-en">written by</span><span class="lang-ru">автор</span></span>
+    <a href="https://janitorai.com/profiles/895c6c07-6a53-4420-bff5-b874db870b32_profile-of-aceenvw" target="_blank" rel="noopener noreferrer external">aceenvw</a>
+  </p>
+  <p class="footer-meta"><a href="archive.html"><span class="i18n"><span class="lang-en">Archive</span><span class="lang-ru">Архив</span></span></a></p>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
