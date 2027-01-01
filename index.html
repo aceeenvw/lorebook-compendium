@@ -1,221 +1,761 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<script>(function(){var t,l;try{t=localStorage.getItem('ace-lc-theme')}catch(e){}if(!t){try{t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'}catch(e){t='light'}}document.documentElement.setAttribute('data-theme',t);try{l=localStorage.getItem('ace-lc-lang')}catch(e){}if(!l)l='en';document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l})()</script>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; script-src 'self' 'sha256-k0ZV62wF+JSZREr890Ib63/PFbegl7l9/uZWp34oCj8='; base-uri 'none'; form-action 'none'; frame-ancestors 'none';">
-<meta name="referrer" content="no-referrer">
-<meta name="color-scheme" content="light dark">
-<title>The Lorebook Compendium</title>
-<meta name="description" content="A working reference for building lorebooks — what goes in them, how entries trigger, and how to write keywords that fire when they should.">
-<meta property="og:title" content="The Lorebook Compendium">
-<meta property="og:description" content="A working reference for building lorebooks — what goes in them, how entries trigger, and how to write keywords that fire when they should.">
-<meta property="og:type" content="website">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/home.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="aceenvw">
+  <meta name="description" content="A practical guide to writing lorebooks for SillyTavern and JanitorAI. Choose useful details, write entries and test your keywords.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Lorebook Compendium</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script src="js/main.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&amp;family=Inter:wght@400;500;600&amp;display=swap">
 </head>
-<body data-page="home">
-
-<a href="#main" class="sr-only"><span class="i18n"><span class="lang-en">Skip to content</span><span class="lang-ru">Перейти к содержанию</span></span></a>
-
-<nav class="nav" aria-label="Primary" data-label-ru="Основная навигация">
-  <a href="index.html" class="nav-logo">
-    <svg class="nav-logo-icon" viewBox="0 0 200 240" fill="currentColor" aria-hidden="true"><g transform="rotate(0 100 100)"><path d="M100 100C100 72 80 40 68 40C52 40 50 60 58 76C64 88 84 98 100 100Z"/><path d="M100 100C100 72 120 40 132 40C148 40 150 60 142 76C136 88 116 98 100 100Z"/></g><g transform="rotate(90 100 100)"><path d="M100 100C100 72 80 40 68 40C52 40 50 60 58 76C64 88 84 98 100 100Z"/><path d="M100 100C100 72 120 40 132 40C148 40 150 60 142 76C136 88 116 98 100 100Z"/></g><g transform="rotate(180 100 100)"><path d="M100 100C100 72 80 40 68 40C52 40 50 60 58 76C64 88 84 98 100 100Z"/><path d="M100 100C100 72 120 40 132 40C148 40 150 60 142 76C136 88 116 98 100 100Z"/></g><g transform="rotate(270 100 100)"><path d="M100 100C100 72 80 40 68 40C52 40 50 60 58 76C64 88 84 98 100 100Z"/><path d="M100 100C100 72 120 40 132 40C148 40 150 60 142 76C136 88 116 98 100 100Z"/></g><path d="M97 108Q92 148 90 190Q89 200 100 200Q111 200 110 190Q108 148 103 108Z" opacity="0.5"/></svg>
-    <span class="nav-logo-text">Lorebook Compendium</span>
-  </a>
-  <div class="nav-center">
-        <a href="index.html" class="nav-link active" aria-current="page"><span class="i18n"><span class="lang-en">Home</span><span class="lang-ru">Главная</span></span></a>
-    <a href="foundations.html" class="nav-link"><span class="i18n"><span class="lang-en">Foundations</span><span class="lang-ru">Основы</span></span></a>
-    <a href="architecture.html" class="nav-link"><span class="i18n"><span class="lang-en">Architecture</span><span class="lang-ru">Структура</span></span></a>
-    <a href="writing.html" class="nav-link"><span class="i18n"><span class="lang-en">Writing</span><span class="lang-ru">Текст</span></span></a>
-    <a href="mechanics.html" class="nav-link"><span class="i18n"><span class="lang-en">Mechanics</span><span class="lang-ru">Механика</span></span></a>
-    <a href="keywords.html" class="nav-link"><span class="i18n"><span class="lang-en">Keywords</span><span class="lang-ru">Ключи</span></span></a>
-    <a href="regex.html" class="nav-link"><span class="i18n"><span class="lang-en">Regex</span><span class="lang-ru">Регексы</span></span></a>
-    <a href="gating.html" class="nav-link"><span class="i18n"><span class="lang-en">Gating</span><span class="lang-ru">Гейтинг</span></span></a>
-    <a href="reference.html" class="nav-link"><span class="i18n"><span class="lang-en">Reference</span><span class="lang-ru">Справочник</span></span></a>
-  </div>
-  <div class="nav-right">
-    <a href="https://janitorai.com/profiles/895c6c07-6a53-4420-bff5-b874db870b32_profile-of-aceenvw" class="nav-author" target="_blank" rel="noopener noreferrer external">aceenvw</a>
-    <button class="icon-btn lang-toggle" id="langToggle" type="button" aria-label="Switch language">
-      <span class="i18n"><span class="lang-en">RU</span><span class="lang-ru">EN</span></span>
-    </button>
-    <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Toggle colour theme">
-      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
-      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-    </button>
-    <button class="nav-burger" id="navBurger" type="button" aria-label="Menu" data-label-ru="Меню" aria-expanded="false" aria-controls="navMobile">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</nav>
-
-<nav class="nav-mobile" id="navMobile" aria-label="Mobile primary" data-label-ru="Основная мобильная навигация">
-    <a href="index.html" class="active" aria-current="page"><span class="i18n"><span class="lang-en">Home</span><span class="lang-ru">Главная</span></span></a>
-  <a href="foundations.html"><span class="i18n"><span class="lang-en">Foundations</span><span class="lang-ru">Основы</span></span></a>
-  <a href="architecture.html"><span class="i18n"><span class="lang-en">Architecture</span><span class="lang-ru">Структура</span></span></a>
-  <a href="writing.html"><span class="i18n"><span class="lang-en">Writing</span><span class="lang-ru">Текст</span></span></a>
-  <a href="mechanics.html"><span class="i18n"><span class="lang-en">Mechanics</span><span class="lang-ru">Механика</span></span></a>
-  <a href="keywords.html"><span class="i18n"><span class="lang-en">Keywords</span><span class="lang-ru">Ключи</span></span></a>
-  <a href="regex.html"><span class="i18n"><span class="lang-en">Regex</span><span class="lang-ru">Регексы</span></span></a>
-  <a href="gating.html"><span class="i18n"><span class="lang-en">Gating</span><span class="lang-ru">Гейтинг</span></span></a>
-  <a href="reference.html"><span class="i18n"><span class="lang-en">Reference</span><span class="lang-ru">Справочник</span></span></a>
-</nav>
-
-
-
-<main class="page-content" id="main">
-
-  <header class="hero">
-    <div class="container hero-inner">
-      <p class="ornament"><span class="i18n"><span class="lang-en">For SillyTavern &amp; JanitorAI</span><span class="lang-ru">Для SillyTavern и JanitorAI</span></span></p>
-      <h1 class="t-display"><span class="i18n"><span class="lang-en">The Lorebook<br><em>Compendium.</em></span><span class="lang-ru">Сборник<br><em>по лорбукам.</em></span></span></h1>
-      <p class="hero-lead i18n i18n--block">
-        <span class="lang-en">A working reference for what belongs <strong>inside</strong> a lorebook, what stays on the character card, and how to write keywords that fire when they should — and stay quiet when they shouldn't.</span>
-        <span class="lang-ru">Рабочий справочник: что должно быть <strong>внутри</strong> лорбука, что остаётся в карточке персонажа и как писать ключи, которые срабатывают в нужный момент — и молчат, когда срабатывать не должны.</span>
-      </p>
-
-      <div class="chip-row">
-        <span class="chip"><span class="dot"></span>SillyTavern</span>
-        <span class="chip"><span class="dot"></span>JanitorAI</span>
-        <span class="chip chip--warm"><span class="dot"></span><span class="i18n"><span class="lang-en">regex essentials</span><span class="lang-ru">основы регексов</span></span></span>
-      </div>
-
-      <details class="disclaimer">
-        <summary><span class="i18n"><span class="lang-en">a small disclaimer · click me</span><span class="lang-ru">небольшой дисклеймер · нажмите сюда</span></span></summary>
-        <div class="body i18n i18n--block">
-          <span class="lang-en">i'm <strong>not</strong> a professional!! this guide comes from building my own bots through trial and error, and it reflects my current method, not gospel. <em>take what helps, leave what doesn't!!</em></span>
-          <span class="lang-ru">я <strong>не</strong> профессионал!! это руководство выросло из проб и ошибок при создании моих ботов и отражает мой нынешний подход, а не истину в последней инстанции. <em>берите то, что полезно, а остальное оставьте!!</em></span>
-        </div>
-      </details>
+<body>
+  <svg id="symbols" aria-hidden="true" width="0" height="0">
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></symbol>
+    <symbol id="menu-icon" viewBox="0 0 24 24"><line x1="4" x2="20" y1="12" y2="12" /><line x1="4" x2="20" y1="6" y2="6" /><line x1="4" x2="20" y1="18" y2="18" /></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></symbol>
+    <symbol id="arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></symbol>
+    <symbol id="arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></symbol>
+    <symbol id="arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+  </svg>
+  <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="ru">К содержанию</span></a>
+  <header class="bar">
+    <a class="brand" href="#home"><img src="assets/favicon.svg" width="30" height="30" alt="">Compendium</a>
+    <button id="menu" aria-controls="chapters" aria-expanded="false" hidden><svg aria-hidden="true"><use href="#menu-icon"/></svg></button>
+    <nav id="chapters"></nav>
+    <div class="header-controls" hidden>
+      <button id="language"><span>EN</span><span>RU</span></button>
+      <button id="theme"><svg aria-hidden="true"><use href="#moon"/></svg></button>
     </div>
   </header>
-
-  <div class="page-body">
-    <div class="container prose">
-
-      <section id="two-books" aria-labelledby="h-two-books">
-      <h2 id="h-two-books"><span class="i18n"><span class="lang-en">One lorebook or several?</span><span class="lang-ru">Один лорбук или несколько?</span></span></h2>
-      <hr class="rule">
-        <p class="i18n i18n--block"><span class="lang-en">Not every character needs a lorebook. When one does, I keep the world and the character in the same file. Splitting them means every shared fact has to be written twice and kept in sync; together, each fact has exactly one home.</span><span class="lang-ru">Лорбук нужен не каждому персонажу. Когда он всё же нужен, я храню материал о мире и персонаже в одном файле. Если разделить их, каждый общий факт приходится писать дважды и синхронизировать; вместе у каждого факта остаётся одно место.</span></p>
-        <div class="two-books">
-          <article class="book">
-            <span class="tag"><span class="i18n"><span class="lang-en">My default when needed</span><span class="lang-ru">Мой основной вариант, когда лорбук нужен</span></span></span>
-            <h3><span class="i18n"><span class="lang-en">World + Character</span><span class="lang-ru">Мир + персонаж</span></span></h3>
-             <p class="i18n i18n--block"><span class="lang-en">One lorebook holding both halves — what things <em>are</em>, and how the character <em>reacts</em> to them.</span><span class="lang-ru">Один лорбук с обеими половинами: что всё это <em>собой представляет</em> и как персонаж на это <em>реагирует</em>.</span></p>
-            <ul>
-              <li><span class="i18n"><span class="lang-en">Setting, culture, organisations</span><span class="lang-ru">Сеттинг, культура, организации</span></span></li>
-              <li><span class="i18n"><span class="lang-en">Locations and the people in them</span><span class="lang-ru">Локации и люди в них</span></span></li>
-              <li><span class="i18n"><span class="lang-en">Backstory as present behaviour</span><span class="lang-ru">Прошлое как поведение в настоящем</span></span></li>
-              <li><span class="i18n"><span class="lang-en">Hidden traits, secrets, intimacy</span><span class="lang-ru">Скрытые черты, секреты, близость</span></span></li>
-            </ul>
-          </article>
-
-          <article class="book book--persona">
-            <span class="tag"><span class="i18n"><span class="lang-en">Optional · attached separately</span><span class="lang-ru">По желанию · подключается отдельно</span></span></span>
-            <h3><span class="i18n"><span class="lang-en">Separate lorebooks</span><span class="lang-ru">Отдельные лорбуки</span></span></h3>
-            <p class="i18n i18n--block"><span class="lang-en">A separate lorebook often holds a persona, but it can just as easily cover an NPC, a shared setting, a campaign, or another self-contained subject. More than one can be used when needed.</span><span class="lang-ru">В отдельном лорбуке часто хранится персона, но туда же можно вынести NPC, общий сеттинг, кампанию или другую самостоятельную тему. При необходимости таких лорбуков может быть несколько.</span></p>
-            <ul>
-              <li><span class="i18n"><span class="lang-en">A persona</span><span class="lang-ru">Персона</span></span></li>
-              <li><span class="i18n"><span class="lang-en">An NPC or another self-contained subject</span><span class="lang-ru">NPC или другая самостоятельная тема</span></span></li>
-              <li><span class="i18n"><span class="lang-en">Flexible structure based on what is needed</span><span class="lang-ru">Плавающая структура в зависимости от того, что именно нужно</span></span></li>
-            </ul>
-          </article>
+  <main id="main" tabindex="-1">
+    <div id="home">
+      <div class="cover">
+        <div class="wrap">
+          <p class="label">SillyTavern &amp; JanitorAI</p>
+          <h1>Lorebook <em>Compendium</em></h1>
+          <p class="caption" lang="en">A chill, practical guide to writing lorebooks.</p>
+          <p class="caption" lang="ru">Спокойный и понятный гайд по лорбукам без заумной воды.</p>
         </div>
-        <p class="i18n i18n--block"><span class="lang-en">See <a href="architecture.html">Architecture</a> for the full arrangement and SillyTavern terminology.</span><span class="lang-ru">Полная схема и термины SillyTavern разобраны в главе <a href="architecture.html">«Структура»</a>.</span></p>
-      </section>
-
-      <section id="chapters" aria-labelledby="h-chapters">
-      <h2 id="h-chapters"><span class="i18n"><span class="lang-en">Chapters</span><span class="lang-ru">Главы</span></span></h2>
-      <hr class="rule">
-        <div class="card-grid">
-          <a class="chapter-card" href="foundations.html">
-            <span class="num">01</span>
-            <h3><span class="i18n"><span class="lang-en">Foundations</span><span class="lang-ru">Основы</span></span></h3>
-            <p class="i18n i18n--block"><span class="lang-en">What a lorebook does, what stays on the character card, and when information belongs in an entry.</span><span class="lang-ru">Что делает лорбук, что остаётся в карточке персонажа и когда информацию стоит вынести в отдельную запись.</span></p>
-            <span class="go"><span class="i18n"><span class="lang-en">Read &rarr;</span><span class="lang-ru">Читать &rarr;</span></span></span>
-          </a>
-          <a class="chapter-card" href="architecture.html">
-            <span class="num">02</span>
-            <h3><span class="i18n"><span class="lang-en">Architecture</span><span class="lang-ru">Структура</span></span></h3>
-            <p class="i18n i18n--block"><span class="lang-en">How to combine world and character lore, decide when separate lorebooks help, choose useful entry types, and keep the structure manageable.</span><span class="lang-ru">Как объединить лор мира и персонажа, понять, когда нужны отдельные лорбуки, выбрать полезные типы записей и не перегружать структуру.</span></p>
-            <span class="go"><span class="i18n"><span class="lang-en">Read &rarr;</span><span class="lang-ru">Читать &rarr;</span></span></span>
-          </a>
-          <a class="chapter-card" href="writing.html">
-            <span class="num">03</span>
-            <h3><span class="i18n"><span class="lang-en">Writing</span><span class="lang-ru">Текст</span></span></h3>
-            <p class="i18n i18n--block"><span class="lang-en">How to turn facts and backstory into concise entries that shape behaviour in a scene.</span><span class="lang-ru">Как превращать факты и предысторию в краткие записи, которые направляют поведение в сцене.</span></p>
-            <span class="go"><span class="i18n"><span class="lang-en">Read &rarr;</span><span class="lang-ru">Читать &rarr;</span></span></span>
-          </a>
-          <a class="chapter-card" href="mechanics.html">
-            <span class="num">04</span>
-            <h3><span class="i18n"><span class="lang-en">Mechanics</span><span class="lang-ru">Механика</span></span></h3>
-            <p class="i18n i18n--block"><span class="lang-en">How entries activate, where their text appears, what happens when several fire together, and how to control timing.</span><span class="lang-ru">Как записи активируются, куда вставляется их текст, что происходит, когда несколько срабатывают одновременно, и как управлять моментом активации.</span></p>
-            <span class="go"><span class="i18n"><span class="lang-en">Read &rarr;</span><span class="lang-ru">Читать &rarr;</span></span></span>
-          </a>
-          <a class="chapter-card" href="keywords.html">
-            <span class="num">05</span>
-            <h3><span class="i18n"><span class="lang-en">Keywords</span><span class="lang-ru">Ключи</span></span></h3>
-            <p class="i18n i18n--block"><span class="lang-en">How to choose specific, natural keywords, avoid overly broad terms, and prevent unrelated entries from colliding.</span><span class="lang-ru">Как выбирать точные и естественные ключи, избегать слишком общих слов и случайных пересечений между записями.</span></p>
-            <span class="go"><span class="i18n"><span class="lang-en">Read &rarr;</span><span class="lang-ru">Читать &rarr;</span></span></span>
-          </a>
-          <a class="chapter-card" href="regex.html">
-            <span class="num">06</span>
-            <h3><span class="i18n"><span class="lang-en">Regex</span><span class="lang-ru">Регексы</span></span></h3>
-            <p class="i18n i18n--block"><span class="lang-en">The regex essentials: word boundaries, useful variants, special characters, testing, and regexes for Latin and Cyrillic text.</span><span class="lang-ru">Основы регексов: границы слов, полезные варианты, специальные символы, тестирование и регексы для латиницы и кириллицы.</span></p>
-            <span class="go"><span class="i18n"><span class="lang-en">Read &rarr;</span><span class="lang-ru">Читать &rarr;</span></span></span>
-          </a>
-          <a class="chapter-card" href="gating.html">
-            <span class="num">07</span>
-            <h3><span class="i18n"><span class="lang-en">Gating</span><span class="lang-ru">Гейтинг</span></span></h3>
-            <p class="i18n i18n--block"><span class="lang-en">How to keep secrets from surfacing too early, isolate sensitive entries, and keep explicit material out of ordinary scenes.</span><span class="lang-ru">Как не раскрывать секреты слишком рано, изолировать чувствительные записи и не допускать откровенный контент в обычные сцены.</span></p>
-            <span class="go"><span class="i18n"><span class="lang-en">Read &rarr;</span><span class="lang-ru">Читать &rarr;</span></span></span>
-          </a>
-          <a class="chapter-card" href="reference.html">
-            <span class="num">08</span>
-            <h3><span class="i18n"><span class="lang-en">Reference</span><span class="lang-ru">Справочник</span></span></h3>
-            <p class="i18n i18n--block"><span class="lang-en">Quick fixes for common problems, a plain-language glossary, and links to official documentation.</span><span class="lang-ru">Краткие решения распространённых проблем, понятный глоссарий и ссылки на официальную документацию.</span></p>
-            <span class="go"><span class="i18n"><span class="lang-en">Read &rarr;</span><span class="lang-ru">Читать &rarr;</span></span></span>
-          </a>
+      </div>
+      <section class="wrap directory" id="contents" hidden>
+        <div class="heading">
+          <h2><span lang="en">Chapters</span><span lang="ru">Главы</span></h2>
+          <label class="search"><svg aria-hidden="true"><use href="#search"/></svg><input id="query" type="search" autocomplete="off"></label>
         </div>
+        <p id="status" role="status"></p>
+        <ol id="list"></ol>
       </section>
-
-      <section id="reading-path" aria-labelledby="h-reading-path">
-      <h2 id="h-reading-path"><span class="i18n"><span class="lang-en">Where to start</span><span class="lang-ru">С чего начать</span></span></h2>
-      <hr class="rule">
-        <p class="i18n i18n--block"><span class="lang-en">The chapters build on each other, but for a specific question, start with the matching route below.</span><span class="lang-ru">Главы дополняют друг друга, но с конкретным вопросом можно сразу перейти к подходящему разделу ниже.</span></p>
-        <ol class="path">
-          <li class="i18n i18n--block"><span class="lang-en">Never built one before — start at <a href="foundations.html">Foundations</a> and read straight through.</span><span class="lang-ru">Никогда не делали лорбук — начните с <a href="foundations.html">Основ</a> и читайте подряд.</span></li>
-          <li class="i18n i18n--block"><span class="lang-en">Entries never fire — go to <a href="keywords.html">Keywords</a>, then <a href="regex.html">Regex</a>.</span><span class="lang-ru">Записи не срабатывают — идите в <a href="keywords.html">Ключи</a>, затем в <a href="regex.html">Регексы</a>.</span></li>
-          <li class="i18n i18n--block"><span class="lang-en">Entries fire constantly — check for <a href="keywords.html#h-ambient">overly broad keys</a>.</span><span class="lang-ru">Записи срабатывают постоянно — проверьте, не используются ли <a href="keywords.html#h-ambient">слишком общие ключи</a>.</span></li>
-          <li class="i18n i18n--block"><span class="lang-en">Explicit content leaks into ordinary scenes — <a href="gating.html">Gating</a>, immediately.</span><span class="lang-ru">Откровенный контент лезет в обычные сцены — сразу в <a href="gating.html">Гейтинг</a>.</span></li>
-          <li class="i18n i18n--block"><span class="lang-en">The bot forgets things mid-chat — <a href="mechanics.html#h-budget">Mechanics</a> explains what gets dropped and why.</span><span class="lang-ru">Бот забывает детали посреди чата — в <a href="mechanics.html#h-budget">Механике</a> объясняется, что и почему выпадает.</span></li>
-        </ol>
-      </section>
-
-<nav class="pager" aria-label="Chapter navigation" data-label-ru="Навигация по главам">
-      <div class="spacer"></div>
-      <a class="next" href="foundations.html"><span class="dir i18n"><span class="lang-en">Next</span><span class="lang-ru">Далее</span></span><span class="name i18n"><span class="lang-en">Foundations</span><span class="lang-ru">Основы</span></span></a>
-    </nav>
     </div>
-  </div>
+    <div class="wrap reader">
+      <nav id="topics" hidden></nav>
+      <div class="prose">
 
-</main>
+        <article id="start">
+          <h2><span lang="en">Getting started</span><span lang="ru">С чего начать</span></h2>
+          <p lang="en">What a lorebook even is, how an entry wakes up, and what should stay on the card.</p>
+          <p lang="ru">Зачем вообще нужен лорбук, как триггерятся записи и что лучше оставить на карточке.</p>
+          <section id="what-is-a-lorebook">
+            <h3><span lang="en">How an entry works</span><span lang="ru">Как устроена запись</span></h3>
+            <p lang="en">Most of what’s in here works the same on both JanitorAI and SillyTavern. I build my lorebooks in SillyTavern, so that’s where the detailed settings screenshots come from, and you can just <a href="#import">import the JSON straight into JanitorAI</a> whenever you’re ready.</p>
+            <p lang="ru">Почти всё отсюда одинаково работает и в JanitorAI, и в SillyTavern. Сами лорбуки я собираю в SillyTavern, поэтому подробные настройки показываю на ней, а готовый JSON потом можно просто <a href="#import">закинуть прямо в JanitorAI</a>.</p>
+            <p lang="en">Basically, a lorebook is just a folder of notes, and each note is an entry. You give it <strong>keys</strong> (words that wake it up when they show up in chat) and <strong>content</strong> (the info the model gets once it fires).</p>
+            <p lang="ru">По сути, лорбук — это просто папка с отдельными записями (энтри). У каждой есть <strong>ключи</strong> (слова, которые её триггерят, когда всплывают в чате) и <strong>контент</strong> (текст, который получает модель, когда энтри стриггерилась).</p>
+            <p lang="en">Let me explain how all this works using real examples from the lorebook I made for <a href="https://janitorai.com/characters/f80b1ba9-b722-4c3b-8309-ef3a52cdf566_character-gabi-foul-play" target="_blank" rel="noopener noreferrer">Gabi</a>. Here’s one of her entries: I tossed the flat she shares with Elise and her work schedule into the same note because they always come up together anyway. If someone asks how Gabi even pays rent, the bot immediately has her café and store shifts right there.</p>
+            <p lang="ru">Давайте объясню на реальных примерах из лорбука, который я делала для <a href="https://janitorai.com/characters/f80b1ba9-b722-4c3b-8309-ef3a52cdf566_character-gabi-foul-play" target="_blank" rel="noopener noreferrer">Габи</a>. Вот одна из её энтри: я закинула в один контент и квартиру, где она живёт с Элис, и её рабочий график, потому что эти темы всё равно постоянно всплывают вместе. Спросит кто-нибудь, откуда у Габи деньги на аренду, а у бота уже под рукой её смены в кофейне и минимаркете.</p>
+            <p lang="en">For keys, I use <strong>regular expressions</strong> (regex). Sounds scary, honestly isn’t: it’s just a neat little pattern that catches a bunch of word forms at once. Like <code>/\bsofas?\b/i</code>: the <code>?</code> makes the last <code>s</code> optional, so it catches both “sofa” and “sofas”. The <code>\b</code> on both ends keeps it to a whole word, and <code>i</code> means capitalization doesn’t matter.</p>
+            <p lang="ru">В качестве ключей я использую <strong>регулярные выражения</strong> (регексы). Звучит страшно, но на деле штука простая: один шаблон сразу ловит кучу форм слова. Например, в <code>/\bsofas?\b/i</code> знак <code>?</code> делает последнюю <code>s</code> необязательной, так что сработают и «sofa», и «sofas». По краям стоят границы слова <code>\b</code>, а <code>i</code> вообще игнорирует заглавные буквы. С кириллицей <a href="#cyrillic">границы задаются чуть хитрее</a>: для слова «диван» по краям проверяем, чтобы рядом не было русских букв, а в скобках просто перечисляем окончания.</p>
+            <div class="platforms">
+              <div class="jai">
+                <h4>JanitorAI</h4>
+                <figure>
+                  <a href="images/janitor.webp" aria-haspopup="dialog">
+                    <img src="images/janitor-preview.webp" width="960" height="600" loading="lazy" decoding="async" alt="JanitorAI editor for the flat entry" data-en="JanitorAI editor for the flat entry" data-ru="Запись о квартире в JanitorAI">
+                    <span lang="en">Enlarge image</span><span lang="ru">Увеличить изображение</span>
+                  </a>
+                  <figcaption><span lang="en">The entry text goes in <strong>Lore</strong>, and all the regexes that wake it up live right below in <strong>Trigger keys</strong>.</span><span lang="ru">Сам текст идёт в <strong>Lore</strong>, а прямо под ним в <strong>Trigger keys</strong> лежат слова и регексы, которые её триггерят.</span></figcaption>
+                </figure>
+                <p lang="en">Here <strong>Active</strong> is ticked and <strong>Always on</strong> is off, so the entry only wakes up when a key matches. Under <strong>Advanced</strong>, <strong>Depth 3</strong> just means it looks through the last three messages.</p>
+                <p lang="ru">Внизу стоит галочка <strong>Active</strong>, а <strong>Always on</strong> выключено, то есть запись ждёт свой ключ. В <strong>Advanced</strong> стоит <strong>Depth 3</strong>: значит, поиск бежит по трём последним сообщениям.</p>
+              </div>
+              <div>
+                <h4>SillyTavern</h4>
+                <figure>
+                  <a href="images/entry-light.webp" data-light="images/entry-light.webp" data-dark="images/entry-dark.webp" aria-haspopup="dialog">
+                    <img src="images/entry-light-preview.webp" data-light="images/entry-light-preview.webp" data-dark="images/entry-dark-preview.webp" width="960" height="600" loading="lazy" decoding="async" alt="SillyTavern World Info editor for the flat entry" data-en="SillyTavern World Info editor for the flat entry" data-ru="Запись о квартире в World Info">
+                    <span lang="en">Enlarge image</span><span lang="ru">Увеличить изображение</span>
+                  </a>
+                  <figcaption><span lang="en">Same exact regexes up top in <strong>Primary Keywords</strong>, and the entry text sits right below in <strong>Content</strong>.</span><span lang="ru">Те же самые регексы наверху слева в <strong>Primary Keywords</strong>, а текст самой записи лежит ниже в <strong>Content</strong>.</span></figcaption>
+                </figure>
+                <p lang="en">The green dot means it’s keyword-triggered. That top row reads <strong>@D ⚙️ · 3 · 70 · 100</strong>: Position, <a href="#depth">Depth and Order</a>, and Trigger %. Here the 3 tells SillyTavern where in the chat to drop the text.</p>
+                <p lang="ru">Зелёная точка значит, что запись триггерится по ключам. Верхняя строчка <strong>@D ⚙️ · 3 · 70 · 100</strong> — это по порядку Position, <a href="#depth">Depth и Order</a>, и Trigger %. Тройка здесь подсказывает SillyTavern, куда именно воткнуть текст.</p>
+              </div>
+            </div>
+            <h4><span lang="en">Regex keys · Both platforms</span><span lang="ru">Регексы для обеих платформ</span></h4>
+            <p lang="en">Any single key from the list is enough to wake the entry up. I mostly stick to single words, though I kept “night shift” together because “night” on its own would drag in Gabi’s work schedule every time someone just says good night. <a href="#regex">More on regexes</a>.</p>
+            <p lang="ru">На скриншотах английские ключи, а в списке ниже я докинула и русские. Чтобы запись стриггерилась, хватит любого одного совпадения. Обычно я беру по одному слову, но в английском «night shift» оставила целиком, иначе график Габи вылезал бы каждый раз, когда кто-то просто желает спокойной ночи («good night»). <a href="#regex">Подробнее о регексах</a>.</p>
+            <details lang="en">
+              <summary>All 16 keys · English</summary>
+              <pre><code>/\bapartments?\b/i, /\bflats?\b/i, /\bflatmates?\b/i, /\broommates?\b/i, /\bsofas?\b/i, /\bfold[ -]?outs?\b/i, /\bboilers?\b/i, /\brent(?:s|ed|ing)?\b/i, /\bconvenience\s+stores?\b/i, /\bnight\s+shifts?\b/i, /\blate\s+shifts?\b/i, /\bclos(?:e|es|ed|ing)\s+shifts?\b/i, /\bbaristas?\b/i, /\bespressos?\b/i, /\blast\s+bus(?:es)?\b/i, /\bmidnight\s+bus(?:es)?\b/i</code></pre>
+            </details>
+            <details lang="ru">
+              <summary>Все 30 ключей · английский и русский</summary>
+              <pre><code>/\bapartments?\b/i, /\bflats?\b/i, /\bflatmates?\b/i, /\broommates?\b/i, /\bsofas?\b/i, /\bfold[ -]?outs?\b/i, /\bboilers?\b/i, /\brent(?:s|ed|ing)?\b/i, /\bconvenience\s+stores?\b/i, /\bnight\s+shifts?\b/i, /\blate\s+shifts?\b/i, /\bclos(?:e|es|ed|ing)\s+shifts?\b/i, /\bbaristas?\b/i, /\bespressos?\b/i, /\blast\s+bus(?:es)?\b/i, /\bmidnight\s+bus(?:es)?\b/i, /(?&lt;![А-Яа-яЁё])квартир(?:а|ы|е|у|ой|ою|ам|ами|ах)(?![А-Яа-яЁё])/i, /(?&lt;![А-Яа-яЁё])сосед(?:а|у|ом|е|и|ей|ям|ями|ях|ка|ки|ке|ку|кой|кам|ками|ках)?(?![А-Яа-яЁё])/i, /(?&lt;![А-Яа-яЁё])диван(?:а|у|ом|е|ы|ов)?(?![А-Яа-яЁё])/i, /(?&lt;![А-Яа-яЁё])расклад(?:ной|ная|ное|ные|ного|ную|ному?|ных|ными?|ушка|ушки|ушке|ушку|ушкой)(?![А-Яа-яЁё])/i, /(?&lt;![А-Яа-яЁё])бойлер(?:а|у|ом|е|ы|ов)?(?![А-Яа-яЁё])/i, /(?&lt;![А-Яа-яЁё])кот[её]л(?![А-Яа-яЁё])/i, /(?&lt;![А-Яа-яЁё])котл(?:а|у|ом|е)(?![А-Яа-яЁё])/i, /(?&lt;![А-Яа-яЁё])аренд(?:а|ы|е|у|ой|овать|овал[аи]?|ую|уешь|ует|уем|уете|уют)(?![А-Яа-яЁё])/i, /(?&lt;![А-Яа-яЁё])круглосуточн(?:ый|ая|ое|ые|ого|ой|ую|ому?|ых|ыми?)(?![А-Яа-яЁё])/i, /(?&lt;![А-Яа-яЁё])минимаркет(?:а|у|ом|е|ы|ов)?(?![А-Яа-яЁё])/i, /(?&lt;![А-Яа-яЁё])смен(?:а|ы|е|у|ой|ам|ами|ах)(?![А-Яа-яЁё])/i, /(?&lt;![А-Яа-яЁё])бариста(?![А-Яа-яЁё])/i, /(?&lt;![А-Яа-яЁё])эспрессо(?![А-Яа-яЁё])/i, /(?&lt;![А-Яа-яЁё])автобус(?:а|у|ом|е|ы|ов)?(?![А-Яа-яЁё])/i</code></pre>
+            </details>
+            <h4><span lang="en">The entry text</span><span lang="ru">Текст записи</span> · Lore / Content</h4>
+            <p lang="ru">В русской версии лорбука ключи на двух языках, а сам текст я оставила на английском. Писать энтри лучше на английском, чтобы экономить токены и не захламлять контекст. Вот оригинал:</p>
+            <p lang="en">In the Russian version of the lorebook, I used both English and Russian keys but kept the entry text in English. I recommend writing entries in English because it can save tokens and leave more room for the chat. Here’s the original:</p>
+            <pre><code>&lt;flat_and_daily_shifts&gt;
+The sisters' flat: Elise offered to trade weeks in the living room on moving day, so Gabriela swore she preferred the fold-out sofa and unpacked Elise's bedroom early. Elise's digital keyboard crowds the sofa close enough for Gabriela to reach from bed and twist the volume down, which taught Elise to use headphones quick. Thin walls carry every sound; Gabriela once blessed the neighbor through the bathroom window after a sneeze, so now she latches it and takes fast showers. Elise thinks Gabi has a magic eye for sales, while Gabriela quietly peels off the real price tags and funnels every spare coin into Elise's music costs and savings.
+Weekday hustle: Mornings start behind the campus café espresso machine before Gabriela sprints to lectures, once sleepwalking a classmate's iced latte straight into the hall after a late close. Several weeknights belong to the convenience store by the tram stop, where she props textbooks under the counter before catching the midnight bus.
+&lt;/flat_and_daily_shifts&gt;</code></pre>
+            <p lang="en">Those little headers make it obvious why both parts share one note: the first paragraph is where Gabi’s money goes, and the second is how she makes it.</p>
+            <details lang="ru">
+              <summary>Прочитать перевод записи</summary>
+              <p>Из заголовков видно, почему эти детали в одной записи: первый абзац рассказывает, на что Габи тратит деньги, а второй — как она их зарабатывает.</p>
+              <blockquote>
+              <p><strong>Квартира сестёр:</strong> В день переезда Элис предложила по очереди спать в гостиной, меняясь каждую неделю. Габриэла заверила её, что больше любит раскладной диван, и тут же разобрала вещи Элис в спальне. Синтезатор Элис стоит так близко к дивану, что Габриэла может убавить громкость, не вставая с постели. Элис быстро привыкла играть в наушниках. Через тонкие стены слышно всё. Как-то раз Габриэла через окно ванной пожелала здоровья чихнувшему соседу. Теперь она закрывает окно на щеколду и быстро принимает душ. Элис думает, что у Габи особый нюх на распродажи. А Габриэла потихоньку отклеивает настоящие ценники и все свободные деньги тратит на занятия Элис музыкой или откладывает для неё.</p>
+              <p><strong>Будни:</strong> По утрам Габриэла варит кофе в университетском кафе, а потом бежит на лекции. Однажды после поздней смены она спросонья унесла айс-латте однокурсника прямо в коридор. Несколько вечеров в неделю Габриэла работает в минимаркете у трамвайной остановки. Под прилавком держит раскрытые учебники, а домой уезжает на полуночном автобусе.</p>
+              </blockquote>
+            </details>
+            <p lang="en">Both “Can I sleep on the <strong>sofa</strong>?” and “Are you working the <strong>night shift</strong>?” pull up this exact same entry, just through different keys on Gabi’s list.</p>
+            <p lang="ru">И «Можно я посплю на <strong>диване</strong>?», и «Ты сегодня на <strong>смене</strong>?» стриггерят одну и ту же запись, просто по разным ключам из списка Габи.</p>
+            <p lang="en">Meanwhile, “Can I borrow your keyboard?” won’t trigger it at all. The keyboard is right there in <strong>Lore</strong> / <strong>Content</strong>, sure, but I never put it in the keys, so the entry stays asleep.</p>
+            <p lang="ru">А вот «Можно взять твой синтезатор?» запись не стриггерит. Синтезатор в тексте (<strong>Lore</strong> / <strong>Content</strong>) вроде бы есть, но в ключи я его не добавила, так что запись спокойно промолчит.</p>
+            <div class="platforms">
+              <div class="jai">
+                <h4>JanitorAI</h4>
+                <p lang="en">On the Lorebooks page you can link a lorebook to a character and test right there which entries fire. I also still love this old-school chat check (for Gabi, I’d swap <code>{{keyword}}</code> for <code>sofa</code>):</p>
+                <p lang="ru">На странице Lorebooks можно привязать лорбук к персонажу и сразу потыкать, какие записи триггерятся. А ещё я до сих пор обожаю старый добрый тест прямо в чате (для Габи вместо <code>{{keyword}}</code> я бы вписала <code>диван</code>):</p>
+                <pre><code>&lt;ooc&gt;Pause the roleplay, answer the question: What is the information about {{keyword}}?&lt;/ooc&gt;</code></pre>
+              </div>
+              <div>
+                <h4>SillyTavern</h4>
+                <p lang="en">I use my <a href="https://github.com/aceeenvw/ace-entry-track" target="_blank" rel="noopener noreferrer">ace-entry-track</a> extension so I can see right away what fired and when. That’s how I’d check if asking about the sofa actually pulled up Gabi’s flat.</p>
+                <p lang="ru">У меня стоит своё расширение <a href="https://github.com/aceeenvw/ace-entry-track" target="_blank" rel="noopener noreferrer">ace-entry-track</a>, где сразу видно, какие записи стриггерились и когда. Так я бы и проверила, стриггерил ли вопрос про диван запись о квартире Габи.</p>
+              </div>
+            </div>
+          </section>
+          <section id="card">
+            <h3><span lang="en">Card, greeting, or lorebook?</span><span lang="ru">Карточка, приветствие или лорбук?</span></h3>
+            <p lang="en">When I’m sorting my notes, I mostly just go by when the bot actually needs each piece. Here’s how I’d split Gabi’s stuff up:</p>
+            <p lang="ru">Когда разбираю заметки, я просто смотрю, в какой момент боту реально нужна каждая штука. Вот как я раскидала всё про Габи:</p>
+            <p lang="en"><strong>The card</strong> gets everything the bot needs 24/7: who <code>{{char}}</code> is, what they look like, how they talk, how they feel about <code>{{user}}</code>, plus a quick paragraph on the setting.</p>
+            <p lang="ru">На <strong>карточке</strong> остаётся всё, что бот должен помнить всегда: кто <code>{{char}}</code>, как выглядит, как разговаривает, как относится к <code>{{user}}</code>, плюс короткий абзац про сеттинг.</p>
+            <p lang="en"><strong>The greeting / intro</strong> is just for setting the starting scene. Like, maybe Gabi missed her tram because she lingered to hear <code>{{user}}</code> play: great for a greeting at the arts center, totally wrong if another chat starts at the café that morning while the tram ride is still hours away.</p>
+            <p lang="ru"><strong>Приветствие / интро</strong> нужны, чтобы задать стартовую сцену. Например, Габи заслушалась выступлением <code>{{user}}</code> и пропустила свой трамвай: для сцены в центре искусств отлично, а вот если другой чат начинается утром в кофейне, до того трамвая ещё полдня.</p>
+            <p lang="en"><strong>The lorebook</strong> holds the extra stuff that can happily wait until someone brings it up: the flat layout, side characters, local spots, old grudges, secrets. And honestly? If everything fits cleanly on the card and matters all the time, you don’t even need a lorebook!</p>
+            <p lang="ru">В <strong>лорбук</strong> уходит всё, что спокойно подождёт своего часа: планировка квартиры, NPC, знакомые локации, старые обиды, секреты. И если честно, когда всё важное спокойно влезает на карточку и нужно в каждой сцене, лорбук вам вообще не обязателен!</p>
+          </section>
+          <section id="filter">
+            <h3><span lang="en">How to decide what actually stays</span><span lang="ru">Как понять, что вообще стоит оставить</span></h3>
+            <p lang="en">Whenever I’m staring at a giant pile of worldbuilding notes, I just go through them and cut anything that wouldn’t actually change how the bot replies. Pretty lore is fun, you know, whatever works for your own brain, just don’t feed the model five paragraphs it’ll never use.</p>
+            <p lang="ru">Когда передо мной гора заметок по миру, я просто выкидываю всё, что никак не повлияет на ответы бота. Красивый лор писать весело, тут уж кому как нравится, главное не скармливать модели пять абзацев, которые ей никогда не пригодятся.</p>
+            <p lang="en">Like in the competition entry: Gabi only read far enough down the travel sheet to see the train fare was covered, and completely missed the runner-up stipend on the back. That one tiny detail gives the bot a real reason for Gabi to stress about money, even if the player already knows about the stipend.</p>
+            <p lang="ru">Вот в энтри про конкурс: Габи дочитала памятку только до строчки, что проезд на поезде оплатят, а про стипендию за второе место на обороте даже не увидела. Одна мелкая деталь, а у бота сразу есть реальный повод переживать из-за денег, даже если юзер про стипендию уже в курсе.</p>
+            <p lang="en">Once you’ve got a draft, do one quick skim of your original notes. Anything cool you forgot gets dropped into its best spot, and if you accidentally wrote the same fact twice in different words, just keep whichever version reads better.</p>
+            <p lang="ru">Когда черновик готов, ещё разок пробегитесь по исходным заметкам. Забыли что-то классное? Кидайте туда, где оно лучше всего смотрится. А если один и тот же факт случайно проскочил дважды разными словами, просто оставьте тот вариант, который звучит лучше.</p>
+          </section>
+        </article>
 
-<footer class="footer">
-  <svg class="footer-clover" viewBox="0 0 200 240" fill="currentColor" aria-hidden="true"><g transform="rotate(0 100 100)"><path d="M100 100C100 72 80 40 68 40C52 40 50 60 58 76C64 88 84 98 100 100Z"/><path d="M100 100C100 72 120 40 132 40C148 40 150 60 142 76C136 88 116 98 100 100Z"/></g><g transform="rotate(90 100 100)"><path d="M100 100C100 72 80 40 68 40C52 40 50 60 58 76C64 88 84 98 100 100Z"/><path d="M100 100C100 72 120 40 132 40C148 40 150 60 142 76C136 88 116 98 100 100Z"/></g><g transform="rotate(180 100 100)"><path d="M100 100C100 72 80 40 68 40C52 40 50 60 58 76C64 88 84 98 100 100Z"/><path d="M100 100C100 72 120 40 132 40C148 40 150 60 142 76C136 88 116 98 100 100Z"/></g><g transform="rotate(270 100 100)"><path d="M100 100C100 72 80 40 68 40C52 40 50 60 58 76C64 88 84 98 100 100Z"/><path d="M100 100C100 72 120 40 132 40C148 40 150 60 142 76C136 88 116 98 100 100Z"/></g><path d="M97 108Q92 148 90 190Q89 200 100 200Q111 200 110 190Q108 148 103 108Z" opacity="0.5"/></svg>
-  <p class="footer-title">The Lorebook Compendium</p>
-  <p class="footer-text">
-    <span class="i18n"><span class="lang-en">written by</span><span class="lang-ru">автор</span></span>
-    <a href="https://janitorai.com/profiles/895c6c07-6a53-4420-bff5-b874db870b32_profile-of-aceenvw" target="_blank" rel="noopener noreferrer external">aceenvw</a>
-  </p>
-  <p class="footer-meta"><a href="archive.html"><span class="i18n"><span class="lang-en">Archive</span><span class="lang-ru">Архив</span></span></a></p>
-</footer>
+        <article id="structure">
+          <h2><span lang="en">Structure</span><span lang="ru">Структура</span></h2>
+          <p lang="en">Keeping everything in one lorebook, grouping entries cleanly, and not repeating the same fact three times.</p>
+          <p lang="ru">Как держать всё в одном лорбуке, грамотно объединять темы и не повторять одно и то же по три раза.</p>
+          <section id="one-book">
+            <h3><span lang="en">One lorebook for both the world and the character</span><span lang="ru">Один лорбук для мира и для персонажа</span></h3>
+            <p lang="en">A while back, I used to run multiple lorebooks (one for the setting and another for the character), but honestly, it’s way better to just keep everything in one small, tidy lorebook! I still build it in two quick passes so I don’t miss anything: first the world stuff (places, local habits, NPCs), and then the personal <code>{{char}}</code> stuff (old scars, mood shifts, secrets, private stuff).</p>
+            <p lang="ru">Какое-то время назад я использовала по несколько лорбуков, разграничивая информацию для сеттинга и для персонажа, но теперь считаю, что лучше иметь один небольшой лорбук! Я просто собираю его в два захода, чтобы ничего не упустить: сначала мир (места, местные привычки и NPC), а потом личное про <code>{{char}}</code> (старые раны, перемены в реакциях, секреты и личные темы).</p>
+            <aside class="note">
+              <p lang="en"><strong>Notice:</strong> that’s just my recommendation, you can obviously add as many lorebooks as you want!!</p>
+              <p lang="ru"><strong>Примечание:</strong> это просто моя рекомендация, вы, конечно, можете подключать сколько угодно лорбуков!!</p>
+            </aside>
+          </section>
+          <section id="grouping">
+            <h3><span lang="en">When to merge entries (and when to split them)</span><span lang="ru">Когда объединять записи, а когда делить</span></h3>
+            <p lang="en">When a key triggers an entry, the bot gets the whole thing. I group short bits of lore that come up in the same scenes. If one topic comes up a lot on its own, I give it a separate entry.</p>
+            <p lang="ru">Когда энтри триггерится, бот получает весь её текст. Поэтому я объединяю короткие описания, которые пригодятся в одних и тех же сценах. А если какая-то тема часто всплывает сама по себе, выделяю ей отдельную энтри.</p>
+            <p lang="en">In Gabi’s lorebook, Nadia and Sam share one entry called <strong>Campus &amp; Shift Friends</strong>, each with their own little paragraph and name header. Nadia sneaks leftover pastries into Gabi’s bag at the café; Sam takes her Friday store shifts in exchange for energy drinks. Basically, both are the people who bail Gabi out when work clashes with classes.</p>
+            <p lang="ru">В лорбуке Габи Надя и Сэм сидят в одной общей записи про друзей по учёбе и работе, просто у каждого свой абзац с именем в начале. Надя подкидывает Габи в сумку оставшуюся в кофейне выпечку, а Сэм забирает её пятничные смены в магазине за энергетики. Короче, оба выручают Габи, когда работа накладывается на пары.</p>
+            <p lang="en">Sure, mentioning Nadia also pulls in Sam’s paragraph, and honestly I’m totally fine with that while both are short. Elise gets her own entry because she comes up everywhere: home, rehearsals, the competition. No point burning tokens on the whole café crew every single time Gabi brings up her sister.</p>
+            <p lang="ru">Да, при упоминании Нади заодно подтянется и абзац про Сэма, но пока оба короткие, меня это вообще не парит. А у Элис своя запись, потому что о ней говорят везде: и дома, и на репетициях, и на конкурсе. Незачем тратить токены на коллег из кофейни каждый раз, когда Габи вспоминает про сестру.</p>
+            <p lang="en">Most of my lorebooks land somewhere around <strong>5 to 12 entries</strong>. If three cover everything, great, stop at three. Bigger cast or heavier worldbuilding? You’ll probably need more, whatever works.</p>
+            <p lang="ru">Обычно у меня выходит где-то <strong>от 5 до 12 записей</strong>. Хватает трёх? Супер, останавливайтесь на трёх. Если персонажей толпа или мир огромный, записей будет больше, тут уж как пойдёт.</p>
+          </section>
+          <section id="duplicates">
+            <h3><span lang="en">How to avoid repeating yourself</span><span lang="ru">Как избежать повторов</span></h3>
+            <p lang="en">I usually mention each fact <strong>once</strong>. If you want to bring it up again, give the bot something new each time. Rephrasing the same fact in three entries just eats up context when they all trigger together.</p>
+            <p lang="ru">Обычно я упоминаю каждый факт <strong>один раз</strong>. Если хочется вернуться к нему ещё где-то, каждый раз добавляйте что-нибудь новое. Иначе, когда несколько энтри стриггерятся вместе, вы потратите токены на одно и то же.</p>
+            <p lang="en">With siblings, for instance, I’d use the card to say how close they are. Then I’d use the lorebook to show what they do for each other or how they joke around when they’re alone.</p>
+            <p lang="ru">Возьмём отношения между сёстрами. В карточке я бы коротко написала, насколько они близки, а в лорбуке показала бы, как они выручают друг друга или о чём шутят наедине.</p>
+            <p lang="en">Here’s how that looks for Gabi. Her little sister Elise and <code>{{user}}</code> both made it to the instrumental semifinals, and Gabi’s rooting for Elise. The first excerpt is from Gabi’s card. The next two are from the lorebook:</p>
+            <p lang="ru">Вот как это получилось у меня с Габи. Её младшая сестра Элис и <code>{{user}}</code> вышли в полуфинал конкурса инструменталистов, и Габи болеет за сестру. Первый отрывок — из карточки Габи, а следующие два — из лорбука:</p>
+            <blockquote>
+              <p lang="en"><strong>Elise Varga:</strong> her quiet, bone-dry little sister and fellow instrumental semifinalist on piano; the two have each other's backs, and Elise can pull Gabi back from her own worst ideas.</p>
+              <p lang="ru"><strong>Элис Варга:</strong> тихая младшая сестра Габи с очень сухим чувством юмора. Элис — пианистка. Как и <code>{{user}}</code>, она вышла в полуфинал конкурса инструменталистов. Сёстры всегда горой друг за друга, и Элис умеет отговорить Габи даже от самых дурацких затей.</p>
+              <p lang="en"><strong>The sisters’ flat:</strong> Elise offered to trade weeks in the living room on moving day, so Gabriela swore she preferred the fold-out sofa and unpacked Elise's bedroom early.</p>
+              <p lang="ru"><strong>Квартира сестёр:</strong> В день переезда Элис предложила по очереди спать в гостиной, меняясь каждую неделю. Габриэла заверила её, что больше любит раскладной диван, и тут же разобрала вещи Элис в спальне.</p>
+              <p lang="en"><strong>Elise’s entry:</strong> Loud voices still make her flinch, so she keeps replies brief around strangers and saves her sharpest deadpan comebacks strictly for Gabi.</p>
+              <p lang="ru"><strong>Запись про Элис:</strong> От громких голосов Элис до сих пор вздрагивает. Незнакомым людям отвечает коротко, а самые едкие шуточки с невозмутимым видом выдаёт только Габи.</p>
+            </blockquote>
+            <p lang="en">The card says the sisters have each other’s backs. The flat entry shows how Gabi made sure Elise got the bedroom. Elise’s own entry gives the bot a detail it can use in dialogue: she saves her sharpest comebacks for Gabi.</p>
+            <p lang="ru">В карточке я написала, что сёстры горой друг за друга. В энтри про квартиру видно, как Габи позаботилась о том, чтобы спальня досталась Элис. А в энтри самой Элис есть деталь, которую бот может обыграть в диалоге: самые едкие шуточки она приберегает для Габи.</p>
+            <p lang="en">I do the same thing with intimacy: a line on the card, then the specifics in a <a href="#gates">filtered entry</a>.</p>
+            <p lang="ru">С 18+ я делаю так же: пара слов в карточке, а подробности — в <a href="#gates">энтри с фильтром</a>.</p>
+          </section>
+        </article>
 
-<script src="js/main.js"></script>
+        <article id="writing">
+          <h2><span lang="en">Writing entries</span><span lang="ru">Текст записей</span></h2>
+          <p lang="en">Plain wording, avoiding pink elephants, sentence variety, NPCs, and describing shifts instead of scripts.</p>
+          <p lang="ru">Простой язык без пафоса, «розовые слоны», ритм текста, описание NPC и реакции вместо сценариев.</p>
+          <section id="voice">
+            <h3><span lang="en">Write like you’re telling a friend, not filling out a wiki</span><span lang="ru">Пишите как в разговоре с другом, а не как для википедии</span></h3>
+            <p lang="en">When I describe a personality trait, I give the bot a little habit it can use in a scene. Here’s how I turned “generous, nosy, playful” into a typical morning shift for Nadia and Gabi:</p>
+            <p lang="ru">Когда описываю характер, я стараюсь подметить какую-нибудь привычку, которую бот сможет обыграть в сцене. Вот как из «щедрая, любопытная и любит пошутить» у меня получилась обычная утренняя смена Нади и Габи:</p>
+            <div class="compare">
+              <div class="no">
+                <span class="tag"><span lang="en">Don’t · Trait list</span><span lang="ru">Не надо · Список черт</span></span>
+                <p lang="en">Nadia is generous, nosy and playful. She cares a lot about her friends.</p>
+                <p lang="ru">Надя щедрая, любопытная, любит шутить и очень заботится о друзьях.</p>
+              </div>
+              <div class="yes">
+                <span class="tag"><span lang="en">Do · Visible habit</span><span lang="ru">Лучше · Конкретная привычка</span></span>
+                <p lang="en">Nadia slips leftover pastries into Gabi’s bag. If <code>{{user}}</code> comes up, the coffee can wait. Nadia wants to hear everything.</p>
+                <p lang="ru">Надя украдкой кладёт Габи в сумку оставшиеся булочки. Стоит Габи упомянуть <code>{{user}}</code>, и кофе подождёт. Наде нужны все подробности.</p>
+              </div>
+            </div>
+            <p lang="en">Now the bot actually has something for Nadia to do if Gabi walks in hungry, plus a topic she’ll happily drop everything for. All those bland adjectives can go straight in the bin.</p>
+            <p lang="ru">Вот теперь боту сразу понятно, что Надя сделает, если Габи придёт голодной, и ради каких сплетен бросит кофемашину. А сухой список качеств можно смело выкидывать.</p>
+            <p lang="en">If a description starts sounding stiff or dramatic, I read it out loud and rewrite it the way I’d actually tell a friend about the place.</p>
+            <p lang="ru">Если описание начинает звучать пафосно или деревянно, я читаю его вслух и переписываю так, как реально рассказала бы про это место подруге.</p>
+            <div class="compare">
+              <div class="no">
+                <span class="tag"><span lang="en">Don’t · Pompous / wiki</span><span lang="ru">Не надо · Пафос / вики</span></span>
+                <p lang="en">Within the venerable halls of the Municipal Arts Center, the aspirations of young performers fill the air.</p>
+                <p lang="ru">В величественных залах городского центра искусств витает дух юных талантов, устремлённых к мечте.</p>
+              </div>
+              <div class="yes">
+                <span class="tag"><span lang="en">Do · Plain &amp; lived-in</span><span lang="ru">Лучше · Просто и естественно</span></span>
+                <p lang="en">Dancers hang out by the snack machine in the hall. It takes your coins without a problem, but it usually needs a good kick to actually drop the snack.</p>
+                <p lang="ru">В коридоре у автомата с едой постоянно тусуются танцоры. Монеты он жрёт охотно, а вот батончик отдаст, только если как следует пнуть.</p>
+              </div>
+            </div>
+            <p lang="en">Same with measurements. “Close enough to turn the volume down without getting up” tells the bot something Gabriela can actually do, whereas an exact distance in centimetres is just another random number for the bot to repeat.</p>
+            <p lang="ru">С цифрами та же история. «Можно убавить громкость, не вставая с дивана» сразу даёт боту конкретное действие для Габриэлы, а точное расстояние в сантиметрах — это просто лишняя цифра, которую бот начнёт повторять где попало.</p>
+          </section>
+          <section id="pink-elephant">
+            <h3><span lang="en">Don’t plant pink elephants</span><span lang="ru">Не подкидывайте «розовых слонов»</span></h3>
+            <p lang="en">If a secret needs to stay hidden for now, leave the details out of the bot’s context until they’re relevant. A warning like “don’t mention what’s in Gabi’s notebook” can put the notebook on the bot’s mind before anyone’s even seen it.</p>
+            <p lang="ru">Если секрет пока рано раскрывать, лучше придержать подробности до нужной сцены. Стоит написать «не упоминай, что у Габи в блокноте», и бот уже может заговорить про блокнот, хотя его ещё никто в глаза не видел.</p>
+            <aside class="note pink">
+              <p lang="en"><strong>Notice:</strong> why “pink elephant”? If I tell you <em>“whatever you do, don’t picture a pink elephant!”</em>, congrats, you’re totally picturing one right now! Bots work the exact same way: tell them what <em>not</em> to mention, and it’s suddenly the main thing on their mind.</p>
+              <p lang="ru"><strong>Примечание:</strong> почему именно «розовый слон»? Если сказать вам <em>«ни в коем случае не думай о розовом слоне!»</em>, поздравляю, вы уже представили розового слона! С ботами ровно та же история: стоит написать, о чём <em>нельзя</em> говорить, и они сразу зациклятся именно на этом.</p>
+            </aside>
+            <div class="compare">
+              <div class="no">
+                <span class="tag"><span lang="en">Don’t · Pink elephant</span><span lang="ru">Не надо · Розовый слон</span></span>
+                <p lang="en">Gabi never admits that she’s been taking notes on <code>{{user}}</code>. She never mentions how many pages are about <code>{{user}}</code>.</p>
+                <p lang="ru">Габи никогда не признаётся, что ведёт записи о <code>{{user}}</code>. Никогда не говорит, сколько страниц посвящено <code>{{user}}</code>.</p>
+              </div>
+              <div class="yes">
+                <span class="tag"><span lang="en">Do · Positive behaviour</span><span lang="ru">Лучше · Нужная реакция</span></span>
+                <p lang="en">When Elise asks about <code>{{user}}</code> or the other competitors, Gabi casually changes the subject, bringing up the rehearsal schedule or asking how practice went instead.</p>
+                <p lang="ru">Когда Элис спрашивает про <code>{{user}}</code> или других участников, Габи быстро переводит тему: переключается на расписание репетиций или спрашивает, как прошло занятие.</p>
+              </div>
+            </div>
+            <p lang="en">That way Gabi actually has something to say even if the notebook entry never fires. The notes themselves stay tucked in their own entry, and if you want it locked down tighter, just slap a <a href="#gates">second condition</a> on it.</p>
+            <p lang="ru">Так у Габи есть нормальная реакция, даже если запись про блокнот вообще не сработала. А что именно там написано, пусть лежит в отдельной записи. Хочется спрятать надёжнее? Просто повесьте на неё <a href="#gates">второе условие</a>.</p>
+          </section>
+          <section id="sentence-variety">
+            <h3><span lang="en">Don’t flood with pronouns</span><span lang="ru">Не засыпайте текст местоимениями</span></h3>
+            <p lang="en">Bots love copying your sentence rhythm. If every line starts with “He… He… He…”, “She… She… She…” or “They… They… They…”, the bot’s replies start doing it too. Mix it up a bit: start a couple sentences with a time of day, a sound, or whatever’s happening in the room.</p>
+            <p lang="ru">Боты обожают перенимать ритм вашего текста. Если каждая строчка начинается с «Он… Он… Он…», «Она… Она… Она…» или «Они… Они… Они…», бот быстро начнёт писать так же. Разбавьте текст: начните пару предложений со времени дня, звука или какой-нибудь детали вокруг.</p>
+            <div class="compare">
+              <div class="no">
+                <span class="tag"><span lang="en">Don’t · Pronoun flood</span><span lang="ru">Не надо · Сплошные местоимения</span></span>
+                <p lang="en">She works at the café before class. She runs to lectures. She studies at the store. She takes the midnight bus home.</p>
+                <p lang="ru">Она работает в кофейне до занятий. Она бежит на лекции. Она учится в магазине. Она едет домой на полуночном автобусе.</p>
+              </div>
+              <div class="yes">
+                <span class="tag"><span lang="en">Do · Varied structure</span><span lang="ru">Лучше · Разный ритм</span></span>
+                <p lang="en">Most mornings Gabi goes straight from the espresso machine to lectures. On late shifts at the store, she keeps a textbook open under the counter until it’s time to catch the midnight bus.</p>
+                <p lang="ru">По утрам Габи бежит на лекции прямо из-за кофемашины. На вечерней смене в магазине держит под прилавком открытый учебник, пока не придёт пора бежать на полуночный автобус.</p>
+              </div>
+            </div>
+            <p lang="en">You don’t need to ban pronouns or anything, just keep “she” where it feels natural. Opening with “Most mornings” and “On late shifts” also makes Gabi’s day way easier to picture.</p>
+            <p lang="ru">Местоимения никто не запрещает, спокойно оставляйте их там, где они звучат нормально. А заход с «по утрам» и «на вечерней смене» заодно помогает сразу представить, как у Габи проходит день.</p>
+          </section>
+          <section id="portrait">
+            <h3><span lang="en">Writing supporting characters (NPCs)</span><span lang="ru">Как описывать NPC</span></h3>
+            <p lang="en">Yes, I still describe what every NPC looks like! I stick their name at the top as a quick header (super handy when a few people share an entry), then cover how they know <code>{{char}}</code>, their build, hair, eyes, clothes, and one little habit you’d actually notice.</p>
+            <p lang="ru">Внешность NPC я, конечно, всё равно описываю! Ставлю имя в начале абзаца как короткий заголовок (особенно спасает, когда в одной записи сидит пара-тройка человек), а дальше пишу, откуда они знают <code>{{char}}</code>, телосложение, волосы, глаза, одежду и какую-нибудь заметную привычку.</p>
+            <p lang="en">One quirk I’ve run into a lot: bots love repeating a character’s exact height every time they walk into a room. So I describe Nadia’s <strong>age and height relative to <code>{{char}}</code></strong> instead (the numbers on the left are just made up for comparison):</p>
+            <p lang="ru">Есть у ботов смешная привычка: если дать им точный рост в сантиметрах, они потом будут повторять его при каждом входе в комнату. Поэтому <strong>возраст и рост Нади я даю в сравнении с <code>{{char}}</code></strong> (цифры слева я просто придумала для контраста):</p>
+            <div class="compare">
+              <div class="no">
+                <span class="tag"><span lang="en">Don’t · Stat sheet &amp; noisy formatting</span><span lang="ru">Не надо · Анкета и лишний синтаксис</span></span>
+                <p lang="en">[Name: "Nadia Kowalski";]<br>[Gender: "Female";]<br>[Age: "22";]<br>[Height: "158 cm";]<br>[Hair: "dark-brown" + "curly" + "shoulder-length";]<br>[Eyes: "amber" + "winged liner";]<br>[Personality: "loud" + "nosy" + "friendly" + "teasing";]</p>
+                <p lang="ru">[Имя: "Надя Ковальски";]<br>[Пол: "женский";]<br>[Возраст: "22";]<br>[Рост: "158 см";]<br>[Волосы: "тёмно-каштановые" + "кудрявые" + "до плеч";]<br>[Глаза: "янтарные" + "стрелки";]<br>[Характер: "громкая" + "любопытная" + "дружелюбная";]</p>
+              </div>
+              <div class="yes">
+                <span class="tag"><span lang="en">Do · Natural prose in XML tags</span><span lang="ru">Лучше · Обычный текст в XML-тегах</span></span>
+                <p lang="en"><code>&lt;nadia_and_sam&gt;</code><br><strong>Nadia Kowalski:</strong> Gabriela's campus café coworker is a fellow final-year student right around her age and half a head shorter with a curvy, compact build. Shoulder-length dark-brown curls stay piled in a claw clip above olive skin and winged-liner amber eyes, paired with a silver nose ring and a coffee-stained apron.<br><code>&lt;/nadia_and_sam&gt;</code></p>
+                <p lang="ru"><code>&lt;nadia_and_sam&gt;</code><br><strong>Надя Ковальски:</strong> Надя работает с Габриэлой в университетской кофейне. Обе на последнем курсе и примерно одного возраста. Надя на полголовы ниже Габи, миниатюрная, с пышными формами. Тёмно-каштановые кудри до плеч собраны крабиком. У Нади оливковая кожа, янтарные глаза со стрелками, серебряное колечко в носу и фартук в пятнах от кофе.<br><code>&lt;/nadia_and_sam&gt;</code></p>
+              </div>
+            </div>
+            <p lang="en">That’s the start of Nadia’s actual paragraph. A bit further down it mentions she let both sisters crash on her floor when they moved out, which immediately explains why sneaking Gabi pastries feels like an old-friend thing.</p>
+            <p lang="ru">Это начало настоящего абзаца про Надю. Чуть ниже там ещё есть про то, как она пустила обеих сестёр ночевать у себя на полу после переезда, и сразу становится ясно, почему она так по-свойски подкидывает Габи булочки.</p>
+          </section>
+          <section id="example">
+            <h3><span lang="en">Describe the shift, don’t write a screenplay</span><span lang="ru">Описывайте реакцию, а не сценарий</span></h3>
+            <p lang="en">When a scene could change how <code>{{char}}</code> feels, I describe what sets off that change and leave the next move open. That gives the player room to steer the scene.</p>
+            <p lang="ru">Если в какой-то сцене чувства <code>{{char}}</code> могут измениться, я описываю, что именно на них повлияет. А дальше оставляю юзеру возможность повернуть сцену по-своему.</p>
+            <p lang="en">For example, <code>{{user}}</code> is competing against Gabi’s little sister Elise. Gabi’s been rooting for Elise all along. Then she hears <code>{{user}}</code> play.</p>
+            <p lang="ru">Например, <code>{{user}}</code> соперничает на конкурсе с Элис, младшей сестрой Габи. Габи с самого начала болеет за сестру. А потом слышит, как играет <code>{{user}}</code>.</p>
+            <div class="compare">
+              <div class="no">
+                <span class="tag"><span lang="en">Don’t · Scripted scene</span><span lang="ru">Не надо · Готовый сценарий</span></span>
+                <p lang="en">As soon as <code>{{user}}</code> finishes playing, Gabi hands over the notebook, confesses her crush and asks <code>{{user}}</code> out.</p>
+                <p lang="ru">Как только выступление <code>{{user}}</code> заканчивается, Габи отдаёт блокнот, признаётся в своих чувствах и предлагает сходить на свидание.</p>
+              </div>
+              <div class="yes">
+                <span class="tag"><span lang="en">Do · Trigger → shift</span><span lang="ru">Лучше · Триггер → реакция</span></span>
+                <p lang="en">Gabi still wants Elise to win. After hearing <code>{{user}}</code> play, though, she catches herself cheering for both of them.</p>
+                <p lang="ru">Габи по-прежнему хочет, чтобы победила Элис. Но после выступления <code>{{user}}</code> она ловит себя на том, что болеет за обеих.</p>
+              </div>
+            </div>
+            <p lang="en">Here’s the full entry straight from Gabi’s lorebook. I usually aim for 2–4 short paragraphs in third person, present tense, wrapped in a lowercase XML tag. The two little headers keep what’s in the notebook separate from how Gabi’s feelings are shifting.</p>
+            <p lang="ru">Вот полная запись из лорбука Габи в переводе. Обычно я пишу 2–4 коротких абзаца в третьем лице и настоящем времени внутри XML-тега в нижнем регистре. Первый абзац про сам блокнот, второй — про то, как у Габи всё перепуталось в голове.</p>
+            <pre lang="en"><code>&lt;notebook_and_rooting&gt;
+The pocket notebook: Gabriela keeps a cheap pocket notebook to track the bracket, jotting down brisk one-liners on other performers, though {{user}}'s section has quietly ballooned past everyone else's, drifting from serious scouting into petty margin scribbles and half-baked comebacks. Elise has no idea Gabriela has been snooping on the competition and would grill her in terrifying silence if she ever found it.
+Rooting for both girls: Trading barbs with {{user}} fast becomes the highlight of Gabriela's afternoon, keeping her lingering at the arts center long past her tram home. Hearing {{user}} actually play knocks the cynicism right out of her; she works every bit as hard as Elise, and Gabi knows it. Gabriela still badly wants Elise to win, yet finds herself wanting to root for {{user}} too, leaving her torn between loyalty to her sister and a growing crush.
+&lt;/notebook_and_rooting&gt;</code></pre>
+            <pre lang="ru"><code>&lt;notebook_and_rooting&gt;
+Карманный блокнот: Габриэла следит за турнирной сеткой и черкает в дешёвом блокноте по строчке о каждом участнике. Только про {{user}} записей уже куда больше, чем про остальных. Вместо разбора выступлений на полях теперь мелкие придирки и наброски остроумных ответов. Элис понятия не имеет, что сестра разузнаёт всё о соперниках. Найди она блокнот, одного её молчаливого взгляда хватило бы для допроса.
+Болеет за обеих: Перепалки с {{user}} быстро становятся любимой частью дня Габриэлы. Ради них Габи задерживается в центре искусств и упускает свой трамвай. Но стоит услышать, как играет {{user}}, и язвить уже не хочется. Габи понимает, что та старается ничуть не меньше Элис. Габриэла всё ещё отчаянно хочет победы сестры, но теперь ей хочется болеть и за {{user}}. С каждым днём та нравится ей всё больше.
+&lt;/notebook_and_rooting&gt;</code></pre>
+            <p lang="en">One of the keys here is <code>/\bnotebooks?\b/i</code>, so just bringing up the notebook can pull in both paragraphs. And using the <code>{{user}}</code> macro lets your persona use any name.</p>
+            <p lang="ru">Один из ключей тут <code>/\bnotebooks?\b/i</code>, так что стоит упомянуть блокнот по-английски, и в контекст подтянутся оба абзаца. А макрос <code>{{user}}</code> подставит любое имя персоны.</p>
+          </section>
+        </article>
+
+        <article id="keywords">
+          <h2><span lang="en">Keywords</span><span lang="ru">Ключи</span></h2>
+          <p lang="en">Picking words people actually type, catching annoying false matches, and writing English and Russian regex.</p>
+          <p lang="ru">Какие слова реально пишут в чате, как поймать лишние срабатывания и как писать регексы на двух языках.</p>
+          <section id="triggers">
+            <h3><span lang="en">Pick words people actually type</span><span lang="ru">Берите слова, которые реально напишут в чате</span></h3>
+            <p lang="en">I start with a line someone might actually send in chat. Then I pick out the words that would still point to this entry on their own.</p>
+            <p lang="ru">Я сначала прикидываю, как могла бы звучать обычная реплика в чате. Потом выбираю слова, по которым даже без остальной фразы понятно, о ком или о чём речь.</p>
+            <p lang="en">Take “Did Nadia bring the croissants?” Only <strong>Nadia</strong> and, in this story, <strong>croissants</strong> actually point to Gabi’s coworker. “Bring” could show up in literally any chat.</p>
+            <p lang="ru">Возьмём фразу «Надя принесла круассаны?». На коллегу Габи тут реально указывают <strong>Надя</strong> и, конкретно в этой истории, <strong>круассаны</strong>. А «принесла» может всплыть вообще в любом разговоре.</p>
+            <p lang="en">Most of the time I give every <strong>standalone word</strong> its own regex. Someone might only type a first name, a surname, a nickname, or a job title. Real multi-word names like “Sugar Spoon” stay together, obviously. For places, I also toss in what people actually do there. Skip pronouns, <code>{{user}}</code>, and <code>{{char}}</code>’s own name though, since those show up literally everywhere.</p>
+            <p lang="ru">Обычно я делаю отдельный регекс под каждое <strong>самостоятельное слово</strong>: в чате могут написать только имя, только фамилию, прозвище или должность. Названия вроде «Sugar Spoon», понятное дело, оставляю целиком. Для локаций ещё докидываю слова про то, чем там занимаются. А вот местоимения, <code>{{user}}</code> и имя <code>{{char}}</code> смело пропускайте, они и так мелькают в каждом сообщении.</p>
+            <p lang="en">I usually land around 10–20 keys per entry (Nadia and Sam’s shared one has 15 in English). And if a word has two spellings, like “coworker” and “co-worker”, I just mash them into one regex: <code>-?</code> makes the hyphen optional.</p>
+            <p lang="ru">У меня обычно выходит где-то по 10–20 ключей на запись (у Нади и Сэма в общей записи их 15 на английском). Если у слова два написания, вроде «coworker» и «co-worker», просто склеиваю их в один регекс: <code>-?</code> делает дефис необязательным.</p>
+            <div class="compare">
+              <div class="no">
+                <span class="tag"><span lang="en">Don’t · Phrases or noisy keys</span><span lang="ru">Не надо · Фразы и шумные ключи</span></span>
+                <p lang="en"><code>bring the croissants</code>, <code>Nadia Kowalski</code> as the only name key, <code>bring</code>, <code>she</code>, <code>Gabriela</code>.</p>
+                <p lang="ru"><code>принесла круассаны</code>, полное имя <code>Надя Ковальски</code> как единственный ключ на имя, <code>принесла</code>, <code>она</code>, <code>Габриэла</code>.</p>
+              </div>
+              <div class="yes">
+                <span class="tag"><span lang="en">Do · Single natural words</span><span lang="ru">Лучше · Обычные одиночные слова</span></span>
+                <p lang="en"><code>/\bNadia\b/i</code>, <code>/\bKowalski\b/i</code>, <code>/\bco-?workers?\b/i</code>, <code>/\bcroissants?\b/i</code>.</p>
+                <p lang="ru"><code>/\bco-?workers?\b/i</code> для обоих написаний. В русском варианте отдельные регексы для <code>Надя</code>, <code>Ковальски</code>, <code>коллега</code> и <code>круассан</code> с учётом падежей.</p>
+              </div>
+            </div>
+          </section>
+          <section id="collisions">
+            <h3><span lang="en">Common words and overlapping keys</span><span lang="ru">Частые слова и пересечения ключей</span></h3>
+            <p lang="en">Quick sanity check I like: jot down five random messages from different scenes and circle any word that shows up in <strong>three or more</strong>. If you wouldn’t want the same entry popping up in all of them, drop that word.</p>
+            <p lang="ru">Быстрая проверка, которой я пользуюсь: накидайте пять обычных реплик из разных сцен и обведите слова, которые встретились <strong>хотя бы в трёх</strong>. Если вам не нужна одна и та же запись во всех этих сценах, смело убирайте такое слово.</p>
+            <p lang="en">Of course, if the entry is super short, makes sense in all those scenes, actually helps the bot, and won’t leak a secret or random 18+ stuff, you can totally keep the key.</p>
+            <p lang="ru">Ну а если запись коротенькая, везде в тему, реально помогает боту и точно не сольёт никакой секрет или случайный 18+, такой ключ можно спокойно оставить.</p>
+            <p lang="en">A <strong>collision</strong> is when one word accidentally wakes up two different entries at once. Gabi works at both a campus café and a maid café, so her coworkers’ entry has a café pattern that skips “maid café”. That way, asking about her weekend job doesn’t randomly drag Nadia into the scene. Oh, and I clean out duplicate keys inside the same entry too.</p>
+            <p lang="ru"><strong>Пересечение</strong> — это когда одно слово случайно триггерит сразу несколько энтри. Габи работает и в университетской кофейне, и в мейд-кафе, поэтому в английской записи о коллегах регекс для «café» специально обходит «maid café». В итоге вопрос про работу на выходных не притащит за собой Надю. Ну и дубли ключей внутри одной энтри я тоже вычищаю.</p>
+          </section>
+          <section id="regex">
+            <h3><span lang="en">How to read an English regex</span><span lang="ru">Как читать английский регекс</span></h3>
+            <p lang="en">A regex lets one key catch several spellings or word forms. I start by finding the part of the word that stays the same, then look at which letters can change or disappear.</p>
+            <p lang="ru">С регексом один ключ может ловить сразу несколько вариантов написания или форм слова. Я сначала нахожу общую часть, а потом смотрю, какие буквы могут меняться или выпадать.</p>
+            <aside class="note">
+              <p lang="en">Wanna know how we found out regex works in JanitorAI too? I was helping <a href="https://janitorai.com/profiles/75bd5226-92af-4b66-8cde-2fbcb816db25_profile-of-permanent">Puppy</a> tidy up the lorebook keys for <a href="https://janitorai.com/characters/7c034045-8ac2-42ab-80a3-b0f3fc146149_character-whitney-marshall-jay-obsessed-demi-roommates">Whitney, Marshall &amp; Jay</a>. Puppy imported the whole thing into JanitorAI exactly as it was, and… wait a minute. The regex keys were working?? And here I was using wildcards this whole time. <em>Oops.</em></p>
+              <p lang="ru">А знаете, как мы выяснили, что в JanitorAI тоже работают регексы? Я помогала <a href="https://janitorai.com/profiles/75bd5226-92af-4b66-8cde-2fbcb816db25_profile-of-permanent">Паппи</a> поправить ключи в лорбуке для <a href="https://janitorai.com/characters/7c034045-8ac2-42ab-80a3-b0f3fc146149_character-whitney-marshall-jay-obsessed-demi-roommates">Whitney, Marshall &amp; Jay</a>. Паппи загружает лорбук в JanitorAI как есть, а мы смотрим и… стоп, а что, регексы всё это время работали?? А я сидела со своими вайлдкартами. <em>Упс.</em></p>
+              <p lang="en"><strong>ILYSM PUPPY!!</strong> very proud of your work hehe &lt;33</p>
+              <p lang="ru"><strong>ПАППИ, Я ТЕБЯ ОЧЕНЬ ЛЮБЛЮ!!</strong> очень горжусь твоей работой хехе &lt;33</p>
+            </aside>
+            <p lang="en">Here’s that sofa key from <a href="#what-is-a-lorebook">Gabi’s flat</a>. The slashes wrap the pattern, <code>i</code> ignores caps, <code>?</code> makes the “s” optional, and <code>\b</code> marks the edges of the word. Result: “SOFAS” matches, “sofabed” gets ignored:</p>
+            <p lang="ru">Вот тот самый ключ из <a href="#what-is-a-lorebook">записи о квартире Габи</a>. Слеши обрамляют шаблон, <code>i</code> не смотрит на регистр, <code>?</code> делает последнюю «s» необязательной, а <code>\b</code> держит границы слова. В итоге «SOFAS» сработает, а «sofabed» пролетит мимо:</p>
+            <pre><code>/\bsofas?\b/i</code></pre>
+            <p lang="en">I put boundaries on names too, and for short ones I just write the whole thing out like <code>/\bSam\b/i</code>. When endings change, I try to keep at least four solid letters at the front: <code>/\bpastr(?:y|ies)\b/i</code> grabs both “pastry” and “pastries”. Mostly it’s <strong>one standalone word</strong> per regex, except for actual multi-word names like <code>/\bSugar\s+Spoon\b/i</code>, where <code>\s+</code> just means “space between the words”.</p>
+            <p lang="ru">На имена я тоже ставлю границы, а короткие пишу целиком, например <code>/\bSam\b/i</code>. Когда у слова меняются окончания, стараюсь оставлять в начале хотя бы четыре твёрдые буквы: <code>/\bpastr(?:y|ies)\b/i</code> поймает и «pastry», и «pastries». Почти всегда это <strong>одно отдельное слово</strong> на регекс, кроме составных названий вроде <code>/\bSugar\s+Spoon\b/i</code>, где <code>\s+</code> просто означает пробел между словами.</p>
+            <p lang="en">Quick heads-up: in both editors you just type <code>\b</code>. If you ever see <code>\\b</code> in a raw JSON file, that’s just how JSON stores a backslash.</p>
+            <p lang="ru">Маленький нюанс: в обоих редакторах пишем обычный <code>\b</code>. Если вдруг увидите <code>\\b</code> в самом JSON, не пугайтесь, просто JSON так хранит обратный слеш.</p>
+          </section>
+          <section id="cyrillic">
+            <h3><span lang="en">Russian endings and Cyrillic boundaries</span><span lang="ru">Русские окончания и границы для кириллицы</span></h3>
+            <p lang="en">JavaScript’s <code>\b</code> doesn’t play nice with Cyrillic, so <code>/\bдиван\b/i</code> will straight-up miss “диван”. Instead, Gabi’s bilingual entry checks that there aren’t any Russian letters (including <code>Ёё</code>) touching either side. That catches “диван”, “дивана” and “диване”, while ignoring “диванчик”:</p>
+            <p lang="ru">С кириллицей джаваскриптовый <code>\b</code> не дружит: <code>/\bдиван\b/i</code> просто пропустит слово «диван». Поэтому в двуязычной записи Габи по краям стоит проверка, чтобы рядом не было других русских букв (включая <code>Ёё</code>). Так ловятся «диван», «дивана» и «диване», а «диванчик» проходит мимо:</p>
+            <pre><code>/(?&lt;![А-Яа-яЁё])диван(?:а|у|ом|е|ы|ов)?(?![А-Яа-яЁё])/i</code></pre>
+            <p lang="en">Each word gets its own pattern with the endings people actually type in chat. If a word gets spelled with both <code>е</code> and <code>ё</code>, I cover both. And when I’m translating a lorebook, I make sure to update local names, nicknames, and secondary keys too.</p>
+            <p lang="ru">Под каждое слово я делаю отдельный регекс с теми окончаниями, которые реально пишут в чате. Если слово пишут и через <code>е</code>, и через <code>ё</code>, закладываю оба варианта. А когда перевожу лорбук, заодно прохожусь по местным названиям, прозвищам и дополнительным ключам.</p>
+            <p lang="en">You can <a href="#constructor">build regexes</a> or <a href="#checker">check your keys</a> right here. If you use Ace Entry Track, here’s where to find the same tools in SillyTavern.</p>
+            <p lang="ru">Прямо здесь можно <a href="#constructor">собрать регексы</a> или <a href="#checker">проверить ключи</a>. А вот как эти инструменты выглядят в расширении Ace Entry Track для SillyTavern.</p>
+            <details>
+              <summary>SillyTavern · Ace Entry Track · <span lang="en">Regex tools</span><span lang="ru">Инструменты для регексов</span></summary>
+              <div class="regex-previews">
+                <figure>
+                  <a href="images/construct-light.webp" data-light="images/construct-light.webp" data-dark="images/construct-dark.webp" aria-haspopup="dialog">
+                    <img src="images/construct-light.webp" width="1206" height="926" loading="lazy" decoding="async" alt="Construct Regex with Latin selected" data-en="Construct Regex with Latin selected" data-ru="Окно Construct Regex с выбранной латиницей">
+                    <span lang="en">Enlarge image</span><span lang="ru">Увеличить изображение</span>
+                  </a>
+                  <figcaption><span lang="en"><strong>Open constructor</strong> turns a plain word list into regexes. Notice both “meadow” and “meadows” are typed in: it only wraps the exact forms you feed it.</span><span lang="ru"><strong>Open constructor</strong> превращает обычный список слов в регексы. Тут вбиты и «meadow», и «meadows», потому что конструктор собирает только те формы, которые вы ему дали.</span></figcaption>
+                </figure>
+                <figure>
+                  <a href="images/check-light.webp" data-light="images/check-light.webp" data-dark="images/check-dark.webp" aria-haspopup="dialog">
+                    <img src="images/check-light.webp" width="1211" height="755" loading="lazy" decoding="async" alt="Check Regex before a check" data-en="Check Regex before a check" data-ru="Окно Check Regex до проверки">
+                    <span lang="en">Enlarge image</span><span lang="ru">Увеличить изображение</span>
+                  </a>
+                  <figcaption><span lang="en"><strong>Open checker</strong> lets you test keys you already have. You can see plain words like “dream” sitting next to a regex here (the check just hasn’t been run yet).</span><span lang="ru"><strong>Open checker</strong> проверяет уже готовые ключи. Тут рядом с обычными словами вроде «dream» лежит регекс, саму проверку просто ещё не запускали.</span></figcaption>
+                </figure>
+              </div>
+            </details>
+          </section>
+        </article>
+
+        <article id="mechanics">
+          <h2><span lang="en">Mechanics</span><span lang="ru">Механика</span></h2>
+          <p lang="en">Depth, Order, token budgets, recursion, secondary keys, and timing settings.</p>
+          <p lang="ru">Глубина, порядок, лимит токенов, рекурсия, дополнительные ключи и таймеры.</p>
+          <section id="depth">
+            <h3><span lang="en">Scan Depth, Position and Depth</span><span lang="ru">Глубина поиска, позиция и глубина вставки</span></h3>
+            <p lang="en">There are two separate settings to keep track of here: how far back the platform looks for keys and where it puts the entry text once it finds a match.</p>
+            <p lang="ru">Тут важно различать две вещи: как далеко платформа заглядывает в историю чата в поисках ключей и куда потом вставляет текст энтри, если ключ нашёлся.</p>
+            <div class="platforms">
+              <div class="jai">
+                <h4>JanitorAI</h4>
+                <p lang="en">Under <strong>Advanced</strong>, <strong>Depth</strong> sits right below Placement and Position. In <a href="#what-is-a-lorebook">Gabi’s entry</a> it’s 3, meaning any key in the last three messages counts. Leave it blank if you just want the lorebook’s default.</p>
+                <p lang="ru">В <strong>Advanced</strong> прямо под Placement и Position есть поле <strong>Depth</strong>. В <a href="#what-is-a-lorebook">записи Габи</a> там стоит 3, значит, ключ может сработать в любой из трёх последних реплик. Оставьте пустым, и подтянется общая настройка лорбука.</p>
+              </div>
+              <div>
+                <h4>SillyTavern</h4>
+                <p lang="en"><strong>Scan Depth</strong> is how many recent messages SillyTavern looks through for keys. I usually start at <strong>2</strong>. Both sides count, so the bot’s own last reply can wake an entry up too. On individual entries I just leave it blank so it follows the global setting.</p>
+                <p lang="ru"><strong>Scan Depth</strong> — это сколько последних сообщений SillyTavern просматривает в поисках ключей. Я обычно начинаю с <strong>2</strong>. Считаются обе стороны, так что последний ответ бота тоже может стриггерить запись. В самих записях оставляю поле пустым, чтобы работала общая настройка.</p>
+              </div>
+            </div>
+            <span class="platform-label">SillyTavern</span>
+            <p lang="en">Turn on <strong>Include Names</strong> and it’ll check the speaker’s name on each message too.</p>
+            <p lang="ru">Если включено <strong>Include Names</strong>, поиск заодно смотрит и на имена отправителей.</p>
+            <p lang="en">For keyword entries in SillyTavern, I set <strong>Position</strong> to <strong>@D ⚙️</strong> (at Depth, System) so the note drops right into the chat history as a system message. Lower <strong>Depth</strong> means closer to the latest reply: the competition setting hangs out at Depth 4, while Gabi’s feelings about <code>{{user}}</code> sit closer at Depth 2, right next to the chat that triggered them.</p>
+            <p lang="ru">Для записей по ключам в SillyTavern я ставлю <strong>Position → @D ⚙️</strong> (at Depth, System), чтобы энтри падала прямо в историю чата как системное сообщение. Чем меньше <strong>Depth</strong>, тем ближе она к последней реплике: описание конкурса у меня лежит на глубине 4, а чувства Габи к <code>{{user}}</code> поближе, на глубине 2, рядом с разговором, который их задел.</p>
+            <figure>
+              <a href="images/world-light.webp" data-light="images/world-light.webp" data-dark="images/world-dark.webp" aria-haspopup="dialog">
+                <img src="images/world-light-preview.webp" data-light="images/world-light-preview.webp" data-dark="images/world-dark-preview.webp" width="1200" height="734" loading="lazy" decoding="async" alt="Worlds/Lorebooks sorted by Priority" data-en="Worlds/Lorebooks sorted by Priority" data-ru="Список Worlds/Lorebooks с сортировкой по Priority">
+                <span lang="en">Enlarge image</span><span lang="ru">Увеличить изображение</span>
+              </a>
+              <figcaption><span lang="en">The flat is second from the bottom: <strong>Depth 3, Order 70</strong>. Right underneath, the arts center is <strong>Depth 4, Order 40</strong>. The table below has my usual ranges.</span><span lang="ru">Квартира тут вторая снизу: <strong>Depth 3, Order 70</strong>. Прямо под ней центр искусств: <strong>Depth 4, Order 40</strong>. В табличке ниже мои обычные диапазоны.</span></figcaption>
+            </figure>
+            <table>
+              <thead><tr><th>Depth</th><th>Order</th><th><span lang="en">What I use it for</span><span lang="ru">Для каких записей</span></th></tr></thead>
+              <tbody>
+                <tr><td>4</td><td>20–40</td><td><span lang="en">Setting and local routines, like the competition setting</span><span lang="ru">Сеттинг и местный распорядок, например обстановка на конкурсе</span></td></tr>
+                <tr><td>4</td><td>45–60</td><td><span lang="en">Local customs and organisations</span><span lang="ru">Местные обычаи и организации</span></td></tr>
+                <tr><td>3</td><td>65–85</td><td><span lang="en">Individual locations, like the sisters’ flat</span><span lang="ru">Отдельные места, например квартира сестёр</span></td></tr>
+                <tr><td>3</td><td>90–120</td><td><span lang="en">Groups of NPCs</span><span lang="ru">Группы NPC</span></td></tr>
+                <tr><td>3</td><td>100–135</td><td><span lang="en">Key NPCs, like Elise</span><span lang="ru">Важные NPC, например Элис</span></td></tr>
+                <tr><td>3</td><td>145–165</td><td><span lang="en">Past events that still affect <code>{{char}}</code></span><span lang="ru">События из прошлого, которые до сих пор влияют на <code>{{char}}</code></span></td></tr>
+                <tr><td>2</td><td>175–230</td><td><span lang="en">Current events and changes in behaviour</span><span lang="ru">Текущие события и перемены в поведении</span></td></tr>
+                <tr><td>3</td><td>240–255</td><td><span lang="en">Secrets with a secondary key</span><span lang="ru">Секреты с дополнительным ключом</span></td></tr>
+                <tr><td>1</td><td>270–290</td><td><span lang="en">Filtered 18+ entries (my highest Order)</span><span lang="ru">Записи 18+ с фильтром (самый высокий Order)</span></td></tr>
+              </tbody>
+            </table>
+            <p lang="en">Permanent stuff usually just lives on the card. If a world rule really needs its own always-on entry, I set it to <strong>🔵 Constant · Position ↑Char · Order 10</strong>. That puts it right above the character definition and keeps the recent chat together (Depth doesn’t do anything there).</p>
+            <p lang="ru">Постоянные вещи я обычно держу на карточке. Но если для какого-то правила мира всё-таки нужна отдельная запись на каждый ход, ставлю <strong>🔵 Constant · Position ↑Char · Order 10</strong>. Оно ляжет перед описанием персонажа и не разобьёт последние реплики (Depth тут вообще ни на что не влияет).</p>
+          </section>
+          <section id="budget">
+            <h3><span lang="en">Context %, Budget Cap, and Order</span><span lang="ru">Лимит контекста и зачем нужен Order</span></h3>
+            <span class="platform-label">SillyTavern</span>
+            <p lang="en"><strong>Context %</strong> is how much room active entries are allowed to eat up. At <a href="#settings">17%</a> of an 8,000-token context, that’s roughly 1,360 tokens. <strong>Budget Cap</strong> puts a hard ceiling on it even if your context is huge.</p>
+            <p lang="ru"><strong>Context %</strong> решает, какую долю контекста вообще могут съесть сработавшие записи. При <a href="#settings">17%</a> от 8 000 токенов это примерно 1 360 токенов. А <strong>Budget Cap</strong> ставит жёсткий потолок сверху, даже если сам контекст огромный.</p>
+            <p lang="en">For <strong>Order</strong>, I just go with whichever entry I’d rather keep if the budget gets tight. When Gabi hears <code>{{user}}</code> perform, her mixed feelings (215) matter way more to the reply than the layout of the arts center (40). All else being equal, SillyTavern checks higher numbers against the budget first. If both fit at the same Position, Depth and role, the lower number shows up earlier in the prompt.</p>
+            <p lang="ru">С <strong>Order</strong> всё просто: ставлю число повыше тому, что жальче потерять, если лимит вдруг закончится. Когда Габи слышит выступление <code>{{user}}</code>, её противоречивые чувства (215) куда важнее для ответа, чем планировка центра искусств (40). При прочих равных SillyTavern сначала выделяет место записям с большим Order. Если обе поместились и у них совпадают позиция, глубина и роль, в промпте первой идёт запись с меньшим Order.</p>
+          </section>
+          <section id="recursion">
+            <h3><span lang="en">Recursive Scan: why half the town suddenly showed up</span><span lang="ru">Recursive Scan: почему вдруг прибежал весь город</span></h3>
+            <span class="platform-label">SillyTavern</span>
+            <p lang="en">When <strong>Recursive Scan</strong> is on, SillyTavern can scan the text of entries that just fired too. Imagine the flat entry was allowed to trigger other entries: asking about rent pulls in the flat text, which mentions Elise, and boom, suddenly Elise’s own entry wakes up too.</p>
+            <p lang="ru">Когда включён <strong>Recursive Scan</strong>, SillyTavern может искать ключи ещё и внутри текста записей, которые только что стриггерились. Представьте, что квартире разрешили триггерить другие записи: спросили про аренду, вылез текст квартиры, там мелькнуло имя Элис, и бац, следом стриггерилась ещё и запись про Элис.</p>
+            <p lang="en">To keep that chain reaction from getting messy, I tick <strong>Non-recursable</strong> (other entries can’t trigger this one) and <strong>Prevent further recursion</strong> (its text can’t trigger others). Under <strong>Additional Matching Sources</strong>, I leave everything unticked, including Scenario and Persona Description.</p>
+            <p lang="ru">Чтобы не ловить такую цепную реакцию, я ставлю <strong>Non-recursable</strong> (другие записи не триггерят эту) и <strong>Prevent further recursion</strong> (её текст не триггерит другие). В <strong>Additional Matching Sources</strong> вообще всё оставляю пустым, включая Scenario и Persona Description.</p>
+            <p lang="en">“Does Elise pay rent?” is a whole different deal: both keys are already right there in the message, so both entries can fire just fine even with recursion turned off.</p>
+            <p lang="ru">А вот с вопросом «Элис платит за аренду?» всё иначе: оба ключа уже есть в самой реплике, так что обе записи спокойно сработают даже без рекурсии.</p>
+          </section>
+          <section id="gates">
+            <h3><span lang="en">AND ANY: locking secrets and 18+ behind a second clue</span><span lang="ru">AND ANY: как закрыть секреты и 18+ вторым ключом</span></h3>
+            <p lang="en">Use <strong>AND ANY</strong> when one clue feels too vague. Put your main keys in one list and the extra clues in another. The platform needs to find at least one key from each list in the messages it scans.</p>
+            <p lang="ru">Если одного ключа маловато, попробуйте <strong>AND ANY</strong>. В первый список впишите основные ключи, а во второй слова, которые уточняют тему. В пределах глубины поиска должно встретиться хотя бы по одному ключу из каждого списка.</p>
+            <p lang="en">In Gabi’s lorebook, “notebook” alone triggers the entry. If I wanted to keep the contents hidden until the competition came up too, here’s how I’d set it up:</p>
+            <p lang="ru">В лорбуке Габи энтри триггерится на одно слово «блокнот». Если бы я хотела придержать содержимое до разговора о конкурсе, то настроила бы ключи так:</p>
+            <div class="platforms">
+              <div class="jai">
+                <h4>JanitorAI</h4>
+                <p lang="en"><strong>Trigger keys</strong>: <code>notebook, notes</code><br><strong>Secondary Keys</strong>: AND ANY · <code>competition, semifinal</code><br><strong>Min Messages</strong>: 0 for testing.</p>
+                <p lang="ru"><strong>Trigger keys</strong>: <code>блокнот, заметки</code><br><strong>Secondary Keys</strong>: AND ANY · <code>конкурс, полуфинал</code><br><strong>Min Messages</strong>: 0 для проверки.</p>
+              </div>
+              <div>
+                <h4>SillyTavern</h4>
+                <p lang="en"><strong>Primary Keywords</strong>: <code>notebook, notes</code><br><strong>Logic</strong>: AND ANY<br><strong>Optional Filter</strong>: <code>competition, semifinal</code><br><strong>Delay</strong>: 0 for testing.</p>
+                <p lang="ru"><strong>Primary Keywords</strong>: <code>блокнот, заметки</code><br><strong>Logic</strong>: AND ANY<br><strong>Optional Filter</strong>: <code>конкурс, полуфинал</code><br><strong>Delay</strong>: 0 для проверки.</p>
+              </div>
+            </div>
+            <p lang="en">Here’s how that filter reacts to each line on its own (in a real chat, the two keys can totally show up in different messages):</p>
+            <p lang="ru">Вот как фильтр отреагирует на каждую фразу по отдельности (в реальном чате эти два ключа спокойно могут встретиться в разных сообщениях):</p>
+            <blockquote>
+              <p lang="en">“Where’s my notebook?” <strong class="warning">→ No match</strong></p>
+              <p lang="ru">«Где мой блокнот?» <strong class="warning">→ Не сработает</strong></p>
+              <p lang="en">“When is the semifinal?” <strong class="warning">→ No match</strong></p>
+              <p lang="ru">«Когда полуфинал?» <strong class="warning">→ Не сработает</strong></p>
+              <p lang="en">“Are those your notes on the competition?” <strong>→ Match</strong></p>
+              <p lang="ru">«Это твои заметки про конкурс?» <strong>→ Сработает</strong></p>
+            </blockquote>
+            <p lang="en">For 18+ entries I always put an obvious 18+ cue in the secondary keys, just so a casual hug doesn’t suddenly derail the whole scene.</p>
+            <p lang="ru">В записях 18+ я всегда кладу в дополнительные ключи однозначные маркеры 18+, чтобы обычные обнимашки вдруг не унесли сцену не туда.</p>
+          </section>
+          <section id="timing">
+            <h3><span lang="en">When entries activate</span><span lang="ru">Когда триггерятся записи</span></h3>
+            <div class="platforms">
+              <div class="jai">
+                <h4>JanitorAI</h4>
+                <p lang="en"><strong>Min Messages</strong> is how many messages need to pass before an entry is even allowed to fire. I keep it at 0 while testing, and for secrets I pair it with a <a href="#gates">second condition</a> too.</p>
+                <p lang="ru"><strong>Min Messages</strong> — это сколько сообщений должно пройти, прежде чем запись вообще сможет сработать. На тестах ставлю 0, а для секретов добавляю ещё и <a href="#gates">второе условие</a>.</p>
+              </div>
+              <div>
+                <h4>SillyTavern</h4>
+                <p lang="en">I leave <strong>Sticky</strong>, <strong>Cooldown</strong> and <strong>Delay</strong> at 0 to start. Heads up: SillyTavern counts messages from both sides.</p>
+                <p lang="ru">Поначалу я оставляю <strong>Sticky</strong>, <strong>Cooldown</strong> и <strong>Delay</strong> на нулях. И имейте в виду: SillyTavern считает сообщения с обеих сторон.</p>
+              </div>
+            </div>
+            <span class="platform-label">SillyTavern</span>
+            <p lang="en"><strong>Sticky</strong> keeps an entry awake for N extra messages after the keyword scrolls out of Scan Depth. If an entry drops out too fast, I usually bump it to <strong>2–3</strong> for an event or <strong>5</strong> for an intimate scene.</p>
+            <p lang="ru"><strong>Sticky</strong> держит запись включённой ещё N сообщений после того, как ключ уже уехал за пределы Scan Depth. Если запись отваливается слишком рано, я обычно ставлю <strong>2–3</strong> на событие и <strong>5</strong> на 18+.</p>
+            <p lang="en"><strong>Cooldown</strong> puts an entry in timeout for N messages after it turns off, so a recurring event doesn’t keep firing back-to-back (usually <strong>3–5</strong> does the trick).</p>
+            <p lang="ru"><strong>Cooldown</strong> отправляет запись на кулдаун на N сообщений после отключения, чтобы одно и то же событие не триггерилось подряд без паузы (обычно хватает <strong>3–5</strong>).</p>
+            <p lang="en"><strong>Delay</strong> is how many messages a chat needs before the entry can fire at all. For a secret, I might throw on <strong>Delay 15–25</strong> and <strong>Cooldown 10</strong> on top of a keyword filter. A chatty scene can hit 20 messages before anyone even finds a clue, which is why I never drop the filter.</p>
+            <p lang="ru"><strong>Delay</strong> задаёт, сколько сообщений должно набраться в чате до первого срабатывания. На секрет я могу повесить <strong>Delay 15–25</strong> и <strong>Cooldown 10</strong> поверх фильтра по ключам. В болтливом чате двадцать сообщений набегают ещё до первой улики, так что фильтр я не убираю.</p>
+          </section>
+        </article>
+
+        <article id="reference">
+          <h2><span lang="en">Reference</span><span lang="ru">Справочник</span></h2>
+          <p lang="en">My starting SillyTavern settings, importing JSON into both platforms, and fixing the usual hiccups.</p>
+          <p lang="ru">Мои стартовые настройки SillyTavern, импорт JSON на обе платформы и разбор частых проблем.</p>
+          <section id="settings">
+            <h3><span lang="en">World Info settings I start with</span><span lang="ru">Стартовые настройки World Info</span></h3>
+            <span class="platform-label">SillyTavern</span>
+            <p lang="en">These live in SillyTavern’s global World Info panel, which means they affect every active lorebook at once. If a bunch of lorebooks suddenly start acting weird together, check here before editing entries one by one!</p>
+            <p lang="ru">Эти параметры лежат в общей панели World Info в SillyTavern и влияют сразу на все активные лорбуки. Если вдруг несколько лорбуков одновременно начали вести себя странно, первым делом загляните сюда, а не правьте записи по одной.</p>
+            <figure>
+              <a href="images/activation-light.webp" data-light="images/activation-light.webp" data-dark="images/activation-dark.webp" aria-haspopup="dialog">
+                <img src="images/activation-light.webp" width="1010" height="540" loading="lazy" decoding="async" alt="Global World Info activation settings" data-en="Global World Info activation settings" data-ru="Общие настройки активации World Info">
+                <span lang="en">Enlarge image</span><span lang="ru">Увеличить изображение</span>
+              </a>
+              <figcaption><span lang="en"><strong>Scan Depth 2</strong> checks the last two messages, and <strong>Include Names</strong> is on so speaker names count too. Budget is <strong>17%</strong>, capped at <strong>8,192 tokens</strong>.</span><span lang="ru"><strong>Scan Depth 2</strong> смотрит два последних сообщения, плюс включено <strong>Include Names</strong>, так что имена отправителей тоже считаются. Лимит тут <strong>17%</strong>, но не больше <strong>8 192 токенов</strong>.</span></figcaption>
+            </figure>
+            <p lang="en"><strong>Recursive Scan</strong> is checked here, yeah, but <strong>Max Recursion Steps</strong> is set to 1, so the first scan uses up that single step anyway. You’d only get a second pass with a higher limit and entries that <a href="#recursion">allow recursion</a>.</p>
+            <p lang="ru">Галочка <strong>Recursive Scan</strong> тут стоит, но в <strong>Max Recursion Steps</strong> указана единица, так что первый поиск сразу и тратит этот единственный шаг. Второй проход случится только при большем лимите и на записях, которые <a href="#recursion">допускают рекурсию</a>.</p>
+            <p lang="en">On every 🟢 Normal entry I go with <strong>Position @D ⚙️</strong>, pick <a href="#depth">Depth and Order by topic</a>, and set <strong>Trigger %</strong> to 100 so tests aren’t rolling dice. Scan Depth stays on Use global setting, and I tick <a href="#recursion">Non-recursable and Prevent further recursion</a>.</p>
+            <p lang="ru">На каждой обычной записи (🟢 Normal) я ставлю <strong>Position @D ⚙️</strong>, подбираю <a href="#depth">Depth и Order по теме</a> и выставляю <strong>Trigger %</strong> на 100, чтобы тесты не играли в рулетку. Scan Depth остаётся на Use global setting, а <a href="#recursion">Non-recursable и Prevent further recursion</a> включены.</p>
+          </section>
+          <section id="import">
+            <h3><span lang="en">Importing into SillyTavern and JanitorAI</span><span lang="ru">Импорт в SillyTavern и JanitorAI</span></h3>
+            <div class="platforms">
+              <div class="jai">
+                <h4>JanitorAI</h4>
+                <p lang="en">Upload the lorebook JSON in the Lorebooks editor and link it to your character. Only have a character card? Export the lorebook separately from World Info first.</p>
+                <p lang="ru">Закидывайте JSON в редактор Lorebooks и привязывайте к персонажу. На руках только карточка? Сначала выгрузите лорбук отдельно из World Info.</p>
+              </div>
+              <div>
+                <h4>SillyTavern</h4>
+                <p lang="en">I import standalone lorebooks through <strong>World Info</strong> and link them to the character. If SillyTavern asks whether to import a lorebook bundled with a card, I always check that I don’t already have a copy first.</p>
+                <p lang="ru">Отдельный лорбук я загружаю через <strong>World Info</strong> и привязываю к персонажу. Если SillyTavern предлагает импортировать лорбук вместе с карточкой, я сначала проверяю, нет ли у меня уже такого же.</p>
+              </div>
+            </div>
+            <p lang="en">After importing, I pop open a familiar entry just to make sure the text and keys came through intact. For Gabi’s flat, “sofa” and “sofas” should match, while “sofabed” stays quiet.</p>
+            <p lang="ru">После импорта я открываю знакомую запись и просто смотрю, что текст и ключи на месте. Для квартиры Габи «sofa» и «sofas» должны сработать, а «sofabed» — промолчать.</p>
+          </section>
+          <section id="fields">
+            <h3><span lang="en">Which entry actually activated?</span><span lang="ru">Какая запись стриггерилась?</span></h3>
+            <p lang="en">A bot can get a detail right just from the chat history. To see whether the lorebook helped, check the list of active entries for that reply.</p>
+            <p lang="ru">Бот может правильно ответить и по истории чата. Чтобы узнать, подтянулась ли нужная энтри из лорбука, посмотрите список активных записей для этого ответа.</p>
+            <div class="platforms">
+              <div class="jai">
+                <h4>JanitorAI</h4>
+                <p lang="en">On the Lorebooks page, open <strong>Test</strong>. Here I used the <a href="#what-is-a-lorebook">OOC prompt</a> with <code>Nadia</code>. Gabi got the café job right, but I still check the list under her reply.</p>
+                <p lang="ru">На странице Lorebooks откройте <strong>Test</strong>. Я взяла <a href="#what-is-a-lorebook">тот самый OOC-промпт</a> и подставила <code>Nadia</code>. Габи верно ответила, что Надя работает в кофейне. Теперь глянем, какие энтри подтянулись.</p>
+                <figure>
+                  <a href="images/janitor-test.webp" aria-haspopup="dialog">
+                    <img src="images/janitor-test-preview.webp" width="900" height="987" loading="lazy" decoding="async" alt="JanitorAI Test: Gabi’s reply about Nadia and four active entries" data-en="JanitorAI Test: Gabi’s reply about Nadia and four active entries" data-ru="Test в JanitorAI: ответ Габи про Надю и четыре активные энтри">
+                    <span lang="en">Enlarge image</span><span lang="ru">Увеличить изображение</span>
+                  </a>
+                  <figcaption><span lang="en">Open <strong>What the script did</strong>. Under <strong>Entries that came up</strong>, Nadia and Sam’s shared entry is first on the list.</span><span lang="ru">Раскройте <strong>What the script did</strong>. В списке <strong>Entries that came up</strong> первой идёт общая запись про Надю и Сэма.</span></figcaption>
+                </figure>
+                <details>
+                  <summary><span lang="en">See the full entry in Debug</span><span lang="ru">Как посмотреть энтри целиком в Debug</span></summary>
+                  <p lang="en">Open the side panel at the top right and choose <strong>Debug</strong>.</p>
+                  <p lang="ru">Откройте боковую панель кнопкой справа вверху и выберите <strong>Debug</strong>.</p>
+                  <figure>
+                    <a href="images/janitor-debug.webp" aria-haspopup="dialog">
+                      <img src="images/janitor-debug-preview.webp" width="900" height="661" loading="lazy" decoding="async" alt="JanitorAI Debug showing the keywords and content for Nadia and Sam" data-en="JanitorAI Debug showing the keywords and content for Nadia and Sam" data-ru="Debug в JanitorAI: ключи и контент энтри про Надю и Сэма">
+                      <span lang="en">Enlarge image</span><span lang="ru">Увеличить изображение</span>
+                    </a>
+                    <figcaption><span lang="en">Four entries came up. The first shows all its keywords and the full text for both coworkers. That’s why Gabi gets Sam’s details even when I only ask about Nadia.</span><span lang="ru">Тут стриггерились четыре энтри. У первой видны все ключи и весь текст про обоих коллег. Вот откуда у Габи инфа про Сэма, хотя я спросила только про Надю.</span></figcaption>
+                  </figure>
+                </details>
+              </div>
+              <div>
+                <h4>SillyTavern</h4>
+                <p lang="en">In <a href="https://github.com/aceeenvw/ace-entry-track" target="_blank" rel="noopener noreferrer">Ace Entry Track</a>, I look for <strong>Confirmed Active</strong>. Here SillyTavern confirmed the arts center entry, and under <strong>Source Scan → Chat</strong> the tracker spotted “Alderford” when it re-scanned the chat.</p>
+                <p lang="ru">В <a href="https://github.com/aceeenvw/ace-entry-track" target="_blank" rel="noopener noreferrer">Ace Entry Track</a> я смотрю на <strong>Confirmed Active</strong>. Здесь SillyTavern подтвердил запись про центр искусств, а в <strong>Source Scan → Chat</strong> трекер нашёл «Alderford» при повторном проходе по чату.</p>
+                <figure>
+                  <a href="images/tracker-light.webp" data-light="images/tracker-light.webp" data-dark="images/tracker-dark.webp" aria-haspopup="dialog">
+                    <img src="images/tracker-light.webp" width="538" height="390" loading="lazy" decoding="async" alt="Confirmed Active and the Alderford match" data-en="Confirmed Active and the Alderford match" data-ru="Confirmed Active и совпадение по Alderford">
+                    <span lang="en">Enlarge image</span><span lang="ru">Увеличить изображение</span>
+                  </a>
+                  <figcaption><span lang="en"><strong>Key Found</strong> gives you a solid clue why it fired.</span><span lang="ru"><strong>Key Found</strong> сразу подсказывает, почему запись стриггерилась.</span></figcaption>
+                </figure>
+                <details>
+                  <summary><span lang="en">Ace Entry Track settings</span><span lang="ru">Настройки Ace Entry Track</span></summary>
+                  <figure>
+                    <a href="images/tracker-settings-light.webp" data-light="images/tracker-settings-light.webp" data-dark="images/tracker-settings-dark.webp" aria-haspopup="dialog">
+                      <img src="images/tracker-settings-light.webp" width="990" height="940" loading="lazy" decoding="async" alt="Ace Entry Track settings with Compact selected" data-en="Ace Entry Track settings with Compact selected" data-ru="Настройки Ace Entry Track с выбранным Compact">
+                      <span lang="en">Enlarge image</span><span lang="ru">Увеличить изображение</span>
+                    </a>
+                    <figcaption><span lang="en"><strong>Enable Ace Entry Track</strong> is on, <strong>Panel layout</strong> is set to Compact, and leaving <strong>Monitored lorebooks</strong> blank just watches all of them.</span><span lang="ru"><strong>Enable Ace Entry Track</strong> включён, в <strong>Panel layout</strong> стоит Compact, а пустое поле <strong>Monitored lorebooks</strong> значит, что трекер следит сразу за всеми лорбуками.</span></figcaption>
+                  </figure>
+                </details>
+              </div>
+            </div>
+          </section>
+          <section id="checklist">
+            <h3><span lang="en">Quick sanity check before you share</span><span lang="ru">Быстрая проверка перед публикацией</span></h3>
+            <p lang="en">Before sharing, skim the card and lorebook together once: cut anything that isn’t pulling its weight, make sure your greetings still line up, and double-check that no secret snuck onto the always-active card. Toss out any messy draft notes too, because anyone who downloads the file can open it and read everything.</p>
+            <p lang="ru">Перед публикацией пробегитесь глазами по карточке и лорбуку вместе: выкиньте лишнее, убедитесь, что все приветствия нормально стыкуются, и проверьте, не просочился ли какой-нибудь секрет на всегда активную карточку. Черновые заметки тоже лучше вычистить, потому что любой, кто скачает файл, сможет открыть его и прочитать вообще всё.</p>
+            <p lang="en">Give the saved copy a spin in a fresh chat: try an exact match, a close word, and something totally off-topic. If it’s a filtered entry, test each key list on its own first, then both together.</p>
+            <p lang="ru">Прогоните сохранённую копию в новом чате: закиньте точный ключ, похожее слово и что-нибудь вообще не по теме. Если запись с фильтром, проверьте каждый список ключей отдельно, а потом оба вместе.</p>
+            <div class="platforms">
+              <div class="jai">
+                <h4>JanitorAI</h4>
+                <p lang="en">Check which entries fired on the Lorebooks page.</p>
+                <p lang="ru">Гляньте на странице Lorebooks, какие записи реально стриггерились.</p>
+              </div>
+              <div>
+                <h4>SillyTavern</h4>
+                <p lang="en">I check <a href="#fields">Confirmed Active</a> in Ace Entry Track, or just peek inside the prompt for the entry text.</p>
+                <p lang="ru">Я смотрю <a href="#fields">Confirmed Active</a> в Ace Entry Track или просто проверяю, попал ли текст записи в промпт.</p>
+              </div>
+            </div>
+          </section>
+          <section id="troubleshooting">
+            <h3><span lang="en">When an entry won’t behave</span><span lang="ru">Если запись ведёт себя странно</span></h3>
+            <div class="platforms">
+              <div class="jai">
+                <h4>JanitorAI</h4>
+                <p lang="en"><strong>Nothing fires at all.</strong> On the Lorebooks page, make sure the right character is linked and the entry is Active. For a clean test I go with Standard, Min Messages 0 and Probability 100, then test a word from Trigger keys on its own. If <a href="#gates">AND ANY</a> has Secondary Keys filled in, include one of those too.</p>
+                <p lang="ru"><strong>Вообще ничего не триггерится.</strong> На странице Lorebooks проверьте, к тому ли персонажу привязан лорбук и включена ли запись (Active). Для чистого теста я беру Standard, Min Messages 0 и Probability 100, потом проверяю слово из Trigger keys само по себе. Если при <a href="#gates">AND ANY</a> заполнены Secondary Keys, добавьте и слово оттуда.</p>
+                <p lang="en"><strong>It fires on every single turn.</strong> Check Always on first, then <a href="#depth">Depth</a> under Advanced. One mention of “sofa” can still hang around in the scan window for a few messages. If the bot itself keeps repeating the word, swap in a <a href="#collisions">more specific key</a> or tighten the search window.</p>
+                <p lang="ru"><strong>Триггерится на каждом ходу.</strong> Сначала гляньте Always on, потом <a href="#depth">Depth</a> в Advanced. Одно слово «диван» может ещё пару-тройку сообщений висеть в окне поиска. Если бот сам без конца его повторяет, подберите <a href="#collisions">ключ поточнее</a> или уменьшите глубину поиска.</p>
+                <p lang="en"><strong>The scene drags on forever.</strong> Check the Lorebooks tester to see if the flat entry is even still firing. If it’s quiet and Gabi still won’t drop the sofa topic, try the same unrelated message in a fresh chat. When it only sticks around in the old chat, it’s usually the recent dialogue carrying it, not your keys.</p>
+                <p lang="ru"><strong>Сцена тянется бесконечно.</strong> Гляньте в тестере на странице Lorebooks, вообще триггерится ли ещё запись о квартире. Если она молчит, а Габи всё равно не отлипает от темы дивана, киньте ту же постороннюю реплику в новый чат. Когда тема тянется только в старом чате, обычно виновата сама переписка, а не ключи.</p>
+              </div>
+              <div>
+                <h4>SillyTavern</h4>
+                <p lang="en"><strong>Nothing fires at all.</strong> First check the basics: the lorebook is linked, the entry is enabled, and one of your Primary Keywords is actually in the latest message. If that’s all fine, check <a href="#depth">Scan Depth</a>, Optional Filter, Cooldown, Delay and the <a href="#budget">token budget</a>.</p>
+                <p lang="ru"><strong>Вообще ничего не триггерится.</strong> Сначала проверьте базу: лорбук привязан, запись включена, а одно из слов из Primary Keywords реально есть в последнем сообщении. Если тут всё чисто, смотрите <a href="#depth">Scan Depth</a>, Optional Filter, Cooldown, Delay и <a href="#budget">лимит токенов</a>.</p>
+                <p lang="en"><strong>It fires on every single turn.</strong> Check Constant and Include Names first: a speaker’s name can match a key on every single reply. If the keyword isn’t even in the recent messages, check Additional Matching Sources and <a href="#recursion">Recursive Scan</a>.</p>
+                <p lang="ru"><strong>Триггерится на каждом ходу.</strong> Сначала проверьте Constant и Include Names: имя отправителя может совпадать с ключом вообще в каждом ответе. А если ключа в последних репликах и близко нет, смотрите Additional Matching Sources и <a href="#recursion">Recursive Scan</a>.</p>
+                <p lang="en"><strong>The scene drags on forever.</strong> Check <a href="#timing">Sticky</a> and the last few messages, then peek at the prompt. If the entry isn’t even in there anymore and Gabi is still talking about the sofa, it’s probably the chat history or something on the card steering her back to it.</p>
+                <p lang="ru"><strong>Сцена тянется бесконечно.</strong> Проверьте <a href="#timing">Sticky</a> и последние реплики, а потом загляните в промпт. Если записи там уже нет, а Габи всё ещё говорит про диван, значит, к этой теме её возвращает сама история чата или что-то в карточке.</p>
+              </div>
+            </div>
+          </section>
+        </article>
+        <article id="tools" hidden>
+          <h2><span lang="en">Regex tools</span><span lang="ru">Регексы</span></h2>
+          <p lang="en">Build regexes from words, then check which forms your keys cover. Everything runs in your browser.</p>
+          <p lang="ru">Соберите регексы из списка слов и проверьте, какие формы они ловят. Всё работает прямо в браузере.</p>
+          <section id="constructor">
+            <h3><span lang="en">Regex constructor</span><span lang="ru">Конструктор регексов</span></h3>
+            <p lang="en">Enter the forms you want, separated by commas or line breaks. Keep names like Sugar Spoon together. Choose the alphabet of your words.</p>
+            <p lang="ru">Впишите нужные формы слов через запятую или с новой строки. Названия вроде Sugar Spoon оставляйте целиком. Выберите алфавит для ваших слов.</p>
+            <fieldset class="alphabet">
+              <legend><span lang="en">Alphabet</span><span lang="ru">Алфавит</span></legend>
+              <label><input type="radio" name="alphabet" value="latin" checked> <span lang="en">Latin</span><span lang="ru">Латиница</span></label>
+              <label><input type="radio" name="alphabet" value="cyrillic"> <span lang="en">Cyrillic</span><span lang="ru">Кириллица</span></label>
+            </fieldset>
+            <label class="key-input"><span lang="en">Words and names</span><span lang="ru">Слова и имена</span><textarea rows="4" spellcheck="false" autocomplete="off" placeholder="sofa, sofas, pastry, pastries"></textarea></label>
+            <div class="tool-actions">
+              <button class="run" disabled><span lang="en">Build regexes</span><span lang="ru">Собрать регексы</span></button>
+              <button class="sample"><span lang="en">Try example</span><span lang="ru">Пример</span></button>
+              <button class="clear"><span lang="en">Clear</span><span lang="ru">Очистить</span></button>
+            </div>
+            <p role="status"></p>
+            <div class="results" hidden>
+              <pre><code></code></pre>
+              <button id="transfer"><span lang="en">Check these keys ↓</span><span lang="ru">Проверить эти ключи ↓</span></button>
+            </div>
+            <div class="issues" hidden></div>
+            <details hidden>
+              <summary><span lang="en">Optional English forms</span><span lang="ru">Другие формы английских слов</span></summary>
+              <p lang="en">These are guesses. Tick only the ones you want to include.</p>
+              <p lang="ru">Это подсказки, тут бывают ошибки. Отметьте только те варианты, которые вам подходят.</p>
+              <div id="forms"></div>
+            </details>
+          </section>
+          <section id="checker">
+            <h3><span lang="en">Regex checker</span><span lang="ru">Проверка регексов</span></h3>
+            <p lang="en">Mix plain keys and regexes to check for typos and missing endings. In chat, boundaries, filters and context still matter.</p>
+            <p lang="ru">Можно смешивать обычные ключи и регексы. Так проще заметить опечатки и пропущенные окончания. В чате ещё важны границы слов, фильтры и контекст.</p>
+            <p class="batch-tip" lang="en">Check up to 256 keys at once. The checker handles long lists in small batches and combines the results for you.</p>
+            <p class="batch-tip" lang="ru">За раз можно проверить до 256 ключей. Длинный список автоматически разобьётся на части, а результаты вы получите одним списком.</p>
+            <label class="key-input"><span lang="en">Keys to check</span><span lang="ru">Ключи для проверки</span><textarea rows="4" spellcheck="false" autocomplete="off" placeholder="/\bsofas?\b/i, /\bpastr(?:y|ies)\b/i, Nadia"></textarea></label>
+            <div class="tool-actions">
+              <button class="run" disabled><span lang="en">Check keys</span><span lang="ru">Проверить ключи</span></button>
+              <button class="sample"><span lang="en">Try example</span><span lang="ru">Пример</span></button>
+              <button class="clear"><span lang="en">Clear</span><span lang="ru">Очистить</span></button>
+            </div>
+            <p role="status"></p>
+            <div class="results" hidden><pre><code></code></pre></div>
+            <div class="issues" hidden></div>
+            <p><a href="https://github.com/aceeenvw/ace-entry-track" target="_blank" rel="noopener noreferrer">Ace Entry Track · GitHub</a></p>
+          </section>
+        </article>
+        <nav id="pager" hidden></nav>
+      </div>
+    </div>
+  </main>
+  <dialog id="lightbox" aria-labelledby="shot-title">
+    <div class="shot-bar">
+      <span id="shot-title"></span>
+      <button id="shot-zoom" type="button" aria-pressed="false">2×</button>
+      <button id="shot-close" type="button" autofocus><svg aria-hidden="true"><use href="#x"></use></svg></button>
+    </div>
+    <div class="shot-view" tabindex="0"></div>
+  </dialog>
+  <footer class="wrap">
+    <span>Lorebook Compendium · <a href="https://janitorai.com/profiles/895c6c07-6a53-4420-bff5-b874db870b32_profile-of-aceenvw" target="_blank" rel="noopener noreferrer">made by ace!</a></span>
+    <a href="#home" id="index-link"><span lang="en">All chapters</span><span lang="ru">Все главы</span></a>
+    <a href="https://docs.sillytavern.app/usage/core-concepts/worldinfo/" target="_blank" rel="noopener noreferrer"><span lang="en">World Info docs</span><span lang="ru">Документация World Info</span> ↗</a>
+  </footer>
 </body>
 </html>

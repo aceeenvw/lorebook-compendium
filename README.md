@@ -1,28 +1,22 @@
-# The Lorebook Compendium
+# Lorebook Compendium
 
-A bilingual English/Russian guide to building lorebooks for SillyTavern and JanitorAI.
+A guide to writing and testing lorebooks for JanitorAI and SillyTavern, available in English and Russian.
 
-The site covers:
+Open `index.html` in your browser. Browse by chapter or search for a topic. Use **EN / RU** to switch languages and the sun or moon to switch themes.
 
-- deciding what belongs in a character card or lorebook;
-- combining world and character material while keeping optional subjects separate;
-- writing entries as usable behavior rather than encyclopedia prose;
-- trigger mechanics, context budgets, recursion, and timed effects;
-- keywords, regular expressions, collisions, secrets, and content gating;
-- troubleshooting, shared terminology, and selected resources;
-- an archive of the original single-page version.
+## What’s inside
 
-This is a static site and requires no server-side runtime or package installation.
+- **Writing:** Choose what belongs in the card, intro and lorebook with examples from Gabi’s lorebook.
+- **Setup and testing:** Configure keys and filters, import JSON and see which entries triggered in JanitorAI’s Test and Debug panels or SillyTavern’s [Ace Entry Track](https://github.com/aceeenvw/ace-entry-track).
+- **Regex tools:** Build patterns from Latin or Cyrillic words and check up to 256 keys at once. Long lists run in batches right in your browser.
 
-The interface supports English and Russian, light and dark themes, keyboard navigation, reduced motion, responsive layouts, and an accessible character gallery.
+## License & Credit
 
-## Disclaimer
+Guide, translation and website by **aceenvw**. No general reuse license is specified for the project. Please keep the copyright, license and credit notices and link back to this project in any permitted fork or redistribution.
 
-This is one creator's working method, not a universal standard. Platform documentation remains the source of truth:
+> [Lorebook Compendium](https://github.com/aceeenvw/lorebook-compendium) by **aceenvw**.
 
-- [SillyTavern Documentation](https://docs.sillytavern.app/)
-- [JanitorAI Help Center](https://help.janitorai.com/en/category/user-guides-vtspde/)
+### Artwork & Icons
 
-## Author
-
-aceenvw
+- **Cover:** Detail from John James Audubon’s [Ruby-throated Humming Bird, plate 47](https://www.audubon.org/birds-of-america/ruby-throated-humming-bird), *The Birds of America*. Public domain. Image via the National Audubon Society.
+- **Icons:** [Lucide](https://lucide.dev/), under the [ISC and MIT licenses](assets/lucide-license.txt).
